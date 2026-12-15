@@ -93,8 +93,8 @@ export const adLanding = {
   headline: "Stop being the middleman on every callback.",
   subhead:
     "Homeowners send the request with photos through your portal. It goes straight to the sub for that trade, and you’re only pulled in when something needs you. All under your name.",
-  videoUrl: "",
-  videoDuration: "",
+  videoUrl: "/videos/afterkey-demo.mp4",
+  videoDuration: "1:15",
   videoPoster: "/images/hero-colonial-dusk.webp",
   bookCallUrl: "https://cal.com/joseph-kelly-afterkey/demo",
 } as const;
