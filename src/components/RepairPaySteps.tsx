@@ -4,15 +4,24 @@ import { repairPaySteps } from "@/lib/content";
 export function RepairPaySteps({
   className = "",
   tone = "light",
+  layout = "list",
 }: {
   className?: string;
   tone?: "light" | "dark";
+  /** list = one step per row; grid = steps side by side on wider screens. */
+  layout?: "list" | "grid";
 }) {
   const number =
     tone === "dark" ? "bg-brass text-ink" : "bg-ink text-paper";
   const text = tone === "dark" ? "text-slate-300" : "text-slate-700";
   return (
-    <ol className={`space-y-3 ${className}`.trim()}>
+    <ol
+      className={`${
+        layout === "grid"
+          ? "grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3"
+          : "space-y-3"
+      } ${className}`.trim()}
+    >
       {repairPaySteps.map((step, i) => (
         <li key={step} className="flex gap-3">
           <span
@@ -20,7 +29,9 @@ export function RepairPaySteps({
           >
             {i + 1}
           </span>
-          <span className={`text-sm leading-relaxed sm:text-base ${text}`}>
+          <span
+            className={`text-sm leading-relaxed ${layout === "grid" ? "" : "sm:text-base"} ${text}`}
+          >
             {step}
           </span>
         </li>

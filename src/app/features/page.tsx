@@ -97,26 +97,28 @@ export default function FeaturesPage() {
                     {group.id === "ai-binder" && (
                       <BinderMockup className="mt-6" />
                     )}
+                  </div>
+                  <div className="self-start">
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      {group.points.map((point) => (
+                        <Card key={point.title} className="h-full p-5">
+                          <h3 className="text-base font-semibold text-slate-900">
+                            {point.title}
+                          </h3>
+                          <p className="mt-1.5 text-sm text-slate-600">
+                            {point.description}
+                          </p>
+                        </Card>
+                      ))}
+                    </div>
                     {group.id === "repair-billing" && (
-                      <div className="mt-6 rounded-[6px] border border-drywall bg-white p-5">
+                      <div className="mt-5 rounded-[6px] border border-drywall bg-white p-5 sm:p-6">
                         <h3 className="text-base font-semibold text-ink">
                           How a repair gets paid
                         </h3>
-                        <RepairPaySteps className="mt-3" />
+                        <RepairPaySteps className="mt-4" layout="grid" />
                       </div>
                     )}
-                  </div>
-                  <div className="grid gap-5 self-start sm:grid-cols-2">
-                    {group.points.map((point) => (
-                      <Card key={point.title} className="h-full p-5">
-                        <h3 className="text-base font-semibold text-slate-900">
-                          {point.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm text-slate-600">
-                          {point.description}
-                        </p>
-                      </Card>
-                    ))}
                   </div>
                 </div>
               </Reveal>
