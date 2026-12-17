@@ -875,6 +875,11 @@ export const featureGroups: FeatureGroup[] = [
         title: dailyBrief.title,
         description: dailyBrief.body,
       },
+      {
+        title: "QR stickers in the home",
+        description:
+          "Print a sheet of stickers for each home and put them by the water heater, the panel and the sinks. The homeowner scans one with their phone camera to report a problem or open their binder. Anyone else who scans it only sees your name and phone number.",
+      },
     ],
   },
   {
@@ -1496,6 +1501,10 @@ export const coreFaqs: Faq[] = [
   {
     q: "Does Afterkey give homeowners a home binder or handoff packet?",
     a: "Yes. Every home has a digital binder the homeowner can open any time: appliances and systems with model numbers and warranty dates, manuals and documents, the maintenance schedule, and who to call for each trade. The builder can also print a branded handoff packet for closing with the same information.",
+  },
+  {
+    q: "Can homeowners report a problem by scanning a QR code?",
+    a: "Yes. Builders print QR stickers for each home, six to a page, and put them by the water heater, electrical panel, sinks and garage; the same code is on the handoff packet. The homeowner scans one with their phone camera to report a problem with a photo or open their home binder. Anyone else who scans it, like a guest or a later owner, only sees the builder’s name and phone number. The codes never expire.",
   },
   {
     q: "Do scheduled visits show up in Google or Apple Calendar?",
