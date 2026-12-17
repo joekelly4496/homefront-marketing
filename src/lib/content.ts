@@ -880,6 +880,21 @@ export const featureGroups: FeatureGroup[] = [
         description:
           "Print a sheet of stickers for each home and put them by the water heater, the panel and the sinks. The homeowner scans one with their phone camera to report a problem or open their binder. Anyone else who scans it only sees your name and phone number.",
       },
+      {
+        title: "Getting in, answered up front",
+        description:
+          "Every request asks whether someone will be home or it’s OK to come in, about pets, and for any gate or lockbox code. The sub sees it on the job page while the job is open. Codes are never emailed or texted, and they disappear once the job is closed.",
+      },
+      {
+        title: "Google reviews from every finished job",
+        description:
+          "Add your Google review link and every homeowner is asked to review you on Google after every finished job. Everyone is asked the same way, whatever they thought of the job, which is what Google requires.",
+      },
+      {
+        title: "When a home sells",
+        description:
+          "Hand the home to the new owner in one step. The previous owner’s login and saved card are removed, the new owner starts with a clean portal and the home’s binder, and you keep the full history.",
+      },
     ],
   },
   {
@@ -1507,6 +1522,18 @@ export const coreFaqs: Faq[] = [
     a: "Yes. Builders print QR stickers for each home, six to a page, and put them by the water heater, electrical panel, sinks and garage; the same code is on the handoff packet. The homeowner scans one with their phone camera to report a problem with a photo or open their home binder. Anyone else who scans it, like a guest or a later owner, only sees the builder’s name and phone number. The codes never expire.",
   },
   {
+    q: "How does the sub get into the home?",
+    a: "Every request asks the homeowner whether someone will be home, whether it’s OK to come in if no one is, about pets, and for any gate, lockbox or alarm code. Homeowners can save their answers once and change them for a single visit. The assigned sub sees them on the job page while the job is open; codes are never sent by email or text, and the sub stops seeing them once the job is closed. The builder can see and edit them on the home’s page.",
+  },
+  {
+    q: "Can Afterkey help me get Google reviews?",
+    a: "Yes. Add your Google review link in settings, and after every finished job every homeowner sees a button to review you on Google. Google doesn’t allow asking only happy customers, so everyone is asked the same way, whatever rating they gave the job, and nothing is offered in return for a review.",
+  },
+  {
+    q: "What happens when one of my homes is sold?",
+    a: "You change the homeowner on the home in one step. The previous owner’s login loses access right away and any card or bank account saved on the home is removed. You can invite the new owner in the same step, and they start with a clean portal: the binder, maintenance schedule and documents you share, but none of the previous owner’s requests or messages. You keep the full history.",
+  },
+  {
     q: "Do scheduled visits show up in Google or Apple Calendar?",
     a: "Yes. Homeowners add each scheduled visit to Google or Apple Calendar in one tap, and the builder can subscribe to a calendar feed of every scheduled visit. Homeowners also get a reminder the night before.",
   },
@@ -1548,6 +1575,14 @@ export const homeownerFaqs: Faq[] = [
   {
     q: "Do I need an app?",
     a: "No. The portal runs in a web browser on any phone, tablet, or computer. Your builder sends you a link; you sign in and everything about your home is there.",
+  },
+  {
+    q: "What if I forget my password?",
+    a: "Ask for a sign-in code instead. You’re emailed a code; type it in, or tap the link in the email, and you’re signed in. No password needed.",
+  },
+  {
+    q: "How does the pro get in if I’m not home?",
+    a: "Every request asks whether someone will be home or it’s OK to come in, about pets, and for any gate or lockbox code. You can save your answers once and change them for a single visit. Only your builder and the pro on the job see your codes, and the pro only while the job is open. They’re never sent by email or text.",
   },
 ];
 
