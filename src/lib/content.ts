@@ -1490,6 +1490,22 @@ export const coreFaqs: Faq[] = [
     a: "Yes, once a sub links a bank. When a homeowner pays for a repair, the sub’s share goes straight to the sub’s bank and the rest, your markup included, to yours. A sub who hasn’t linked a bank yet stays with you to pay the way you do today, and Afterkey keeps his invoice on the record.",
   },
   {
+    q: "Does Afterkey integrate with Buildertrend, JobTread or Procore?",
+    a: "Not with a direct sync today. Builders bring their homes in with a spreadsheet import (up to 1,000 homes at once, exported from whatever they use during construction) and are usually set up the same day. Afterkey starts where construction software stops: after closing, for the life of the home.",
+  },
+  {
+    q: "Does Afterkey give homeowners a home binder or handoff packet?",
+    a: "Yes. Every home has a digital binder the homeowner can open any time: appliances and systems with model numbers and warranty dates, manuals and documents, the maintenance schedule, and who to call for each trade. The builder can also print a branded handoff packet for closing with the same information.",
+  },
+  {
+    q: "Do scheduled visits show up in Google or Apple Calendar?",
+    a: "Yes. Homeowners add each scheduled visit to Google or Apple Calendar in one tap, and the builder can subscribe to a calendar feed of every scheduled visit. Homeowners also get a reminder the night before.",
+  },
+  {
+    q: "Does Afterkey work for townhomes, condos or commercial buildings?",
+    a: "Afterkey is built for single-family homes and residential remodels, where each home has its own homeowner and warranty dates. Townhome and condo builders can set up each unit as its own home today. Shared common areas and building-level warranties for multifamily or commercial projects aren’t modeled.",
+  },
+  {
     q: "Can I export my data?",
     a: "Yes, any time and free. One download holds every record as a spreadsheet plus every photo and document, organized by home. Closing an account is self-serve, and a closed account can be reopened within 90 days.",
   },
