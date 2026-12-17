@@ -159,6 +159,13 @@ content.ts and must not be rendered anywhere else.
 - Messages send under **Afterkey Inc.'s carrier registration** — never promise
   a branded sender.
 
+### QR stickers (live, Dec 17 2026)
+- Printable QR stickers per home (6 per page; also on the handoff packet).
+  The homeowner scans to report a problem or open the binder (after signing
+  in); anyone else sees only the builder's name and phone. Codes never
+  expire. Truth boundary: the homeowner still signs in; it is not a no-login
+  request form.
+
 ### White label (a top-three selling point)
 - Logo, colors and the builder's business name lead the portal, every email,
   receipts and the handoff binder.
