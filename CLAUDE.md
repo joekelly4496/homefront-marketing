@@ -166,6 +166,25 @@ content.ts and must not be rendered anywhere else.
   expire. Truth boundary: the homeowner still signs in; it is not a no-login
   request form.
 
+### Getting in, Google reviews, home sales, sign-in codes (live with app PR #281, Dec 2026)
+- Getting in: every request asks whether someone will be home or it's OK to
+  come in, pets, and gate/lockbox/alarm codes; saved per home, changeable per
+  visit. The assigned sub sees it on the job page only while the job is open;
+  codes are never emailed or texted. Truth boundary: never say the codes are
+  "encrypted" or that the sub "never sees" them.
+- Google reviews: the builder adds their Google review link; EVERY homeowner
+  sees a "review us on Google" button after EVERY finished job, whatever they
+  rated it. Never write anything implying only happy customers are asked, a
+  star filter, or an incentive for reviewing (Google policy, FTC 16 CFR 465).
+  Don't promise a number of reviews.
+- Home sold: the builder changes the homeowner; the old login and saved card
+  are removed, the new owner starts with a clean portal (binder, maintenance,
+  shared documents; not the previous owner's requests or messages), the
+  builder keeps the history.
+- Sign-in code: homeowners can get an emailed code instead of a password.
+- Not offered: warranty-ending reminders to homeowners (owner decision: bad
+  for builders). Rentals/apartments: not a market yet; say nothing about it.
+
 ### White label (a top-three selling point)
 - Logo, colors and the builder's business name lead the portal, every email,
   receipts and the handoff binder.
