@@ -308,7 +308,8 @@ voice, imagery and page craft; run the humanizer pass on every visible word.
   README), JSON-LD from `src/lib/schema.ts`.
 - `/problems/[slug]` pages each answer one builder problem (Joe, Dec 22 2026:
   "problem-led" marketing). Copy lives in `src/lib/problems.ts`; callbacks
-  only, useful without the product, message threads labelled "Example".
+  only, short, product before the do-it-by-hand list (Joe: don't give the
+  fix away first), example chats labelled "Example".
 - `/start` is the ad landing page (noindex); `/welcome` is the page builders
   send homeowners (noindex). Details in README.
   The `/start` headline and subhead live in `adLanding` (callbacks only).

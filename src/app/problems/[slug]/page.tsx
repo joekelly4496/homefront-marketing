@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { FaqList } from "@/components/ui/FaqList";
-import { MessageThread } from "@/components/MessageThread";
+import { ExampleChat } from "@/components/ExampleChat";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import {
@@ -36,7 +35,7 @@ export async function generateMetadata({ params }: Params) {
 }
 
 const h2 =
-  "text-balance text-3xl font-semibold tracking-tight text-slate-900";
+  "text-balance text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl";
 
 export default async function ProblemRoute({ params }: Params) {
   const { slug } = await params;
@@ -58,156 +57,138 @@ export default async function ProblemRoute({ params }: Params) {
     <>
       <JsonLd data={pageGraph} />
 
-      {/* The problem, told as the thread every builder has on his phone */}
-      <section className="py-14 sm:py-20">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6 lg:pt-6">
-            <h1 className="text-balance text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
+      {/* The problem */}
+      <section className="py-12 sm:py-20">
+        <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h1 className="text-balance text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
               {page.h1}
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+            <p className="mt-6 max-w-lg text-xl leading-relaxed text-slate-700">
               {page.lede}
             </p>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-600">
-              You can fix most of this without buying anything.{" "}
-              <a
-                href="#what-to-change"
-                className="font-medium text-tape underline underline-offset-4 hover:text-tape-dark"
-              >
-                Skip to the five changes
-              </a>
-            </p>
-          </div>
-          <div className="lg:col-span-6">
-            <MessageThread thread={page.before} />
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-y border-drywall bg-white py-16 sm:py-20">
-        <Container>
-          <div className="max-w-2xl">
-            <h2 className={h2}>{page.why.title}</h2>
-            <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
-              {page.why.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-              <p>
-                {page.source.text}{" "}
-                <a
-                  href={page.source.href}
-                  rel="nofollow noopener"
-                  className="text-tape underline underline-offset-4 hover:text-tape-dark"
-                >
-                  {page.source.label}
-                </a>
+            <div className="mt-8">
+              <Button href={signupHref} size="lg" className="w-full sm:w-auto">
+                {primaryCta}
+              </Button>
+              <p className="mt-3 text-base text-slate-600">
+                {trial.short}
               </p>
             </div>
           </div>
+          <div className="w-full max-w-md lg:justify-self-end">
+            <ExampleChat chat={page.before} />
+          </div>
         </Container>
       </section>
 
-      <section id="what-to-change" className="scroll-mt-20 py-16 sm:py-20">
-        <Container>
-          <div className="max-w-2xl">
-            <h2 className={h2}>{page.steps.title}</h2>
-            <p className="mt-4 text-lg text-slate-600">{page.steps.intro}</p>
-            <ol className="mt-8 space-y-7">
-              {page.steps.items.map((step, i) => (
-                <li key={step.title} className="flex gap-5">
-                  <span
-                    aria-hidden="true"
-                    className="w-6 shrink-0 font-display text-2xl font-semibold leading-7 text-brass-dark"
-                  >
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-semibold leading-7 text-slate-900">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1.5 text-base leading-relaxed text-slate-600">
-                      {step.body}
-                    </p>
-                  </div>
+      {/* Afterkey */}
+      <section className="border-y border-drywall bg-white py-16 sm:py-24">
+        <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className={h2}>{page.product.title}</h2>
+            <ul className="mt-8 space-y-7">
+              {page.product.points.map((point) => (
+                <li key={point.title} className="border-l-2 border-brass pl-5">
+                  <h3 className="text-xl font-semibold text-slate-900">
+                    {point.title}
+                  </h3>
+                  <p className="mt-1 text-lg leading-relaxed text-slate-700">
+                    {point.body}
+                  </p>
                 </li>
               ))}
-            </ol>
-
-            <h2 className={`${h2} mt-16`}>{page.worry.title}</h2>
-            <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
-              {page.worry.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-y border-drywall bg-white py-16 sm:py-20">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
-            <h2 className={h2}>{page.product.title}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-slate-600">
-              {page.product.intro}
-            </p>
-            <ul className="mt-6 list-disc space-y-3 pl-5 text-base leading-relaxed text-slate-600 marker:text-brass">
-              {page.product.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
             </ul>
-            <p className="mt-6 text-base text-slate-600">{brand.founder}</p>
           </div>
-          <div className="lg:col-span-6">
-            <MessageThread thread={page.after} />
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-16 sm:py-20">
-        <Container>
-          <div className="max-w-2xl">
-            <h2 className={h2}>Questions builders ask</h2>
-            <div className="mt-8">
-              <FaqList faqs={page.faqs} />
-            </div>
+          <div className="w-full max-w-md lg:justify-self-end">
+            <ExampleChat chat={page.product.chat} />
           </div>
         </Container>
       </section>
 
-      <section className="border-t border-drywall bg-drywall/50 py-16 sm:py-20">
+      {/* What the middle costs */}
+      <section className="bg-ink py-16 text-paper sm:py-20">
         <Container>
-          <div className="max-w-2xl">
-            <h2 className={h2}>Let the next callback skip your phone</h2>
-            <p className="mt-4 text-lg leading-relaxed text-slate-600">
-              {trial.body}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href={signupHref} size="lg">
-                {primaryCta}
-              </Button>
-              <Button href="/pricing" size="lg" variant="secondary">
-                See pricing
-              </Button>
-            </div>
-            <p className="mt-4 text-sm text-slate-500">{trial.fine}</p>
-            <p className="mt-8 text-base text-slate-600">
-              Want the details first? Read how{" "}
-              <Link
-                href="/use-cases/warranty-service-requests"
-                className="text-tape underline underline-offset-4 hover:text-tape-dark"
-              >
-                service requests
-              </Link>{" "}
-              work, or{" "}
-              <Link
-                href="/for-subcontractors"
-                className="text-tape underline underline-offset-4 hover:text-tape-dark"
-              >
-                what your subs see
-              </Link>
-              .
-            </p>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            {page.cost.title}
+          </h2>
+          <div className="mt-8 flex flex-wrap gap-x-14 gap-y-6">
+            {page.cost.figures.map((f) => (
+              <p key={f.label} className="flex items-baseline gap-3">
+                <span className="font-display text-7xl font-semibold leading-none">
+                  {f.value}
+                </span>
+                <span className="text-2xl">{f.label}</span>
+              </p>
+            ))}
           </div>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-drywall">
+            {page.cost.body}{" "}
+            <a
+              href={page.cost.sourceHref}
+              rel="nofollow noopener"
+              className="underline underline-offset-4 hover:text-paper"
+            >
+              {page.cost.sourceLabel}
+            </a>
+          </p>
+        </Container>
+      </section>
+
+      {/* By hand */}
+      <section className="py-16 sm:py-24">
+        <Container>
+          <h2 className={h2}>{page.byHand.title}</h2>
+          <ol className="mt-8 max-w-3xl divide-y divide-drywall border-y border-drywall">
+            {page.byHand.items.map((item) => (
+              <li
+                key={item.title}
+                className="grid gap-1 py-5 sm:grid-cols-2 sm:gap-8"
+              >
+                <h3 className="text-xl font-semibold text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="text-lg leading-relaxed text-slate-700">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 max-w-xl text-xl font-semibold leading-relaxed text-slate-900">
+            {page.byHand.close}
+          </p>
+        </Container>
+      </section>
+
+      {/* Questions */}
+      <section className="border-t border-drywall bg-white py-16 sm:py-24">
+        <Container>
+          <h2 className={h2}>Questions builders ask</h2>
+          <div className="mt-8 max-w-3xl">
+            <FaqList faqs={page.faqs} />
+          </div>
+        </Container>
+      </section>
+
+      {/* Start */}
+      <section className="border-t border-drywall bg-drywall/50 py-16 sm:py-24">
+        <Container>
+          <h2 className={h2}>Let the next callback skip your phone</h2>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-700">
+            {trial.body}
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href={signupHref} size="lg">
+              {primaryCta}
+            </Button>
+            <Button href="/pricing" size="lg" variant="secondary">
+              See pricing
+            </Button>
+          </div>
+          <p className="mt-5 max-w-xl text-base text-slate-600">
+            {trial.fine}
+          </p>
+          <p className="mt-2 text-base text-slate-600">{brand.founder}</p>
         </Container>
       </section>
     </>
