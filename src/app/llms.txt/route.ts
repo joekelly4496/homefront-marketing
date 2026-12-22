@@ -1,4 +1,5 @@
 import { absoluteUrl } from "@/lib/site";
+import { problemPages } from "@/lib/problems";
 import {
   brand,
   pricing,
@@ -142,6 +143,9 @@ ${section(
     `- ${absoluteUrl("/for-subcontractors")} — the subcontractor portal`,
     ...useCases.map(
       (u) => `- ${absoluteUrl(`/use-cases/${u.slug}`)} — ${u.title}`,
+    ),
+    ...problemPages.map(
+      (p) => `- ${absoluteUrl(`/problems/${p.slug}`)} — ${p.h1}`,
     ),
   ].join("\n"),
 )}

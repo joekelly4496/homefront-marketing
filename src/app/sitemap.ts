@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
 import { useCases } from "@/lib/content";
+import { problemPages } from "@/lib/problems";
 
 /**
  * Indexable routes only. /login is noindexed and deliberately absent — listing
@@ -17,6 +18,11 @@ const routes: {
   { path: "/use-cases", priority: 0.8, changeFrequency: "monthly" },
   ...useCases.map((useCase) => ({
     path: `/use-cases/${useCase.slug}`,
+    priority: 0.8,
+    changeFrequency: "monthly" as const,
+  })),
+  ...problemPages.map((page) => ({
+    path: `/problems/${page.slug}`,
     priority: 0.8,
     changeFrequency: "monthly" as const,
   })),

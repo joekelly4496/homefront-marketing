@@ -128,6 +128,7 @@ creates legal, carrier, or credibility exposure:
 | `/features` | home builder warranty management software |
 | `/use-cases/warranty-service-requests` | punch list / service request software |
 | `/use-cases/subcontractor-management` | subcontractor management for builders |
+| `/problems/middleman-between-homeowners-and-subs` | middleman between homeowners and subs (callback scheduling) |
 | `/use-cases/home-maintenance-reminders` | home maintenance reminder software for builders |
 | `/use-cases/homeowner-portal` | builder homeowner portal |
 

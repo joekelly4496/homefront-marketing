@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { brand, signupHref, loginUrls, useCases } from "@/lib/content";
+import { problemPages } from "@/lib/problems";
 
 const columns: { heading: string; links: { href: string; label: string }[] }[] =
   [
@@ -17,10 +18,16 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
     },
     {
       heading: "Use cases",
-      links: useCases.map((u) => ({
-        href: `/use-cases/${u.slug}`,
-        label: u.navLabel,
-      })),
+      links: [
+        ...useCases.map((u) => ({
+          href: `/use-cases/${u.slug}`,
+          label: u.navLabel,
+        })),
+        ...problemPages.map((p) => ({
+          href: `/problems/${p.slug}`,
+          label: p.navLabel,
+        })),
+      ],
     },
     {
       heading: "Portals",
