@@ -185,6 +185,14 @@ content.ts and must not be rendered anywhere else.
 - Not offered: warranty-ending reminders to homeowners (owner decision: bad
   for builders). Rentals/apartments: not a market yet; say nothing about it.
 
+### Maintenance reminders as one-off jobs (live with app PR #285, Dec 2026)
+- The builder can turn on an offer for a reminder; the homeowner answers "Yes,
+  handle it for me" or "I'll do it myself". Priced = the homeowner sees the
+  price and puts a card or bank account on file before the job is booked. Not
+  priced = they get a price to approve first. Charged after the work is done.
+- Truth boundary: never "books in one tap" and never a plan, membership or
+  subscription: it is one job at a time. It is maintenance, never warranty.
+
 ### Manufacturer registrations, "Register everything" (live with app PR #287, Dec 29 2026)
 - One list per home, built from its binder appliances: model, serial, install
   date and address ready to copy, and a link to the maker's page where we

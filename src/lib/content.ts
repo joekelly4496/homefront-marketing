@@ -1901,7 +1901,7 @@ export const useCases: UseCase[] = [
         {
           title: "Reminders go out on their own",
           description:
-            "Once confirmed, the schedule sends its own reminders by email, and by text with the SMS add-on. Flag a reminder as schedulable and it arrives as a one-tap offer — “Want us to handle this?” — that books your assigned sub with no login. The maintenance that would have become your callback gets done.",
+            "Once confirmed, the schedule sends its own reminders by email, and by text with the SMS add-on. Turn on the offer for a reminder and the homeowner can answer “Yes, handle it for me.” If you set a price, they see it and put a card or bank account on file before your sub gets the job. If you didn’t, they get a price to approve first. The card or bank account is charged after the work is done.",
         },
         {
           title: "It gets cheaper the more it is used",
