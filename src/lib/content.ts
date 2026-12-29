@@ -934,6 +934,11 @@ export const featureGroups: FeatureGroup[] = [
           "Afterkey keeps a shared library of appliance maintenance schedules, verified by the Afterkey team or entered by the supplier. When a home’s appliance has a verified entry, its schedule is added instantly and free, with no AI credits used. Your thirtieth home costs less to set up than your first.",
       },
       {
+        title: "Manufacturer registrations on one list",
+        description:
+          "Some manufacturers give a longer warranty only if the equipment is registered. Each home gets one list, with the model and serial numbers ready to copy into the manufacturer’s form. Heating, cooling and water heaters go to the sub who installed them, the rest stays with your team, and you can hand any item to someone else. The confirmation goes in the homeowner’s binder.",
+      },
+      {
         title: "No surprise AI bills",
         description:
           `Matching a home’s binder to the shared library is always free and shows which appliances still need a source. Reading a manual uses AI credits, usually ${pricing.ai.manualCredits}, from your plan’s monthly credits. Past your plan it’s pay-as-you-go up to a monthly cap you set (default $${pricing.ai.defaultCap}), with alerts at 80%, 100% and the cap; AI you start pauses at the cap.`,
@@ -1516,6 +1521,10 @@ export const coreFaqs: Faq[] = [
   {
     q: "Does Afterkey give homeowners a home binder or handoff packet?",
     a: "Yes. Every home has a digital binder the homeowner can open any time: appliances and systems with model numbers and warranty dates, manuals and documents, the maintenance schedule, and who to call for each trade. The builder can also print a branded handoff packet for closing with the same information.",
+  },
+  {
+    q: "Does Afterkey register appliances with the manufacturer?",
+    a: "Afterkey keeps the list and your team or your sub fills in the form. Every appliance in the home’s binder goes on one registration list with its model number, serial number, install date and the home’s address ready to copy, and a link to the manufacturer’s page where we have one. By default heating, cooling and water heaters go to the sub you have on file for them, by a link with no login. Your team keeps the rest, and you can change who does any of them. Reminders go out while items are still open, and the confirmation number and proof are saved in the homeowner’s binder. Registering doesn’t guarantee coverage; the manufacturer’s own terms decide that.",
   },
   {
     q: "Can homeowners report a problem by scanning a QR code?",

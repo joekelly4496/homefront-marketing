@@ -185,6 +185,20 @@ content.ts and must not be rendered anywhere else.
 - Not offered: warranty-ending reminders to homeowners (owner decision: bad
   for builders). Rentals/apartments: not a market yet; say nothing about it.
 
+### Manufacturer registrations, "Register everything" (live with app PR #287, Dec 29 2026)
+- One list per home, built from its binder appliances: model, serial, install
+  date and address ready to copy, and a link to the maker's page where we
+  have one (some brands only get a web search). By default the installing sub
+  gets heating, cooling and water heaters and the builder's team gets the
+  rest; the builder can change any item. Subs use a no-login link. Proof and
+  confirmation number show in the homeowner's binder. A label photo can be
+  read by AI for the model and serial (uses AI credits).
+- Truth boundary: a person fills in the maker's form. Never say Afterkey
+  registers, submits or files anything, never that registering guarantees or
+  activates coverage, and never "every brand". Reminders stop after 90 days,
+  so never "until it's done". Don't advertise brand deadlines: builders only
+  see one after the operator confirms it.
+
 ### White label (a top-three selling point)
 - Logo, colors and the builder's business name lead the portal, every email,
   receipts and the handoff binder.
