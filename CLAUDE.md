@@ -25,8 +25,9 @@ builder's branded portal, it goes straight to the sub for that trade on a
 response clock, and the builder is only pulled in when something needs him.
 A callback that isn't warranty is priced with his markup, approved by the
 homeowner and paid through the portal. Tagline: *Everything after the keys.*
-Headline (`thesis.headline`, also `/start`): "Stop being the middleman on
-every callback." 
+Headline (`thesis.headline`, home page and `/start`; owner decision, Dec 30
+2026): "The direct line between your homeowners and your subs." The line
+under it is `thesis.subhead`, also on both.
 
 - **Category sentence:** post-closing software platform for residential home
   builders and remodelers (`brand.category`).
@@ -330,13 +331,17 @@ voice, imagery and page craft; run the humanizer pass on every visible word.
   README), JSON-LD from `src/lib/schema.ts`.
 - `/start` is the ad landing page (noindex); `/welcome` is the page builders
   send homeowners (noindex). Details in README.
-  The `/start` headline and subhead live in `adLanding` (callbacks only).
+  The `/start` headline and subhead are the home page's (`thesis`).
   `/start` shows its buttons right under the promise (no scrolling to act)
   and again after the walkthrough. `?offer=trial` (the Instagram /trial
   link) makes "Start your free 30-day trial" the main button and booking a
   call the secondary link; without it, booking a call stays the main button.
   On phones the main button is also pinned to the bottom of the screen
   whenever the top one is out of view (src/components/StickyCta.tsx).
+- Phones, bottom of the screen: one thing at a time. The recording question
+  (ReplayConsent) and the "Questions?" bubble wait for the first scroll
+  (`useScrolled`), and while the question is up it hides the bubble and the
+  pinned button (`<html data-consent="open">`).
 - Instagram bio short links (next.config.ts redirects, 307): `/trial` ->
   `/start`, `/quiz` -> `/scorecard` and `/demo` -> `/start/book` (qualify,
   then book a call), all tagged utm_source=instagram,

@@ -12,6 +12,7 @@ import {
   pricing,
   primaryCta,
   signupHref,
+  thesis,
   steps,
 } from "@/lib/content";
 
@@ -98,10 +99,10 @@ export default async function AdLandingPage({ searchParams }: Props) {
               For home builders and remodelers
             </p>
             <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-[3.5rem]">
-              {adLanding.headline}
+              {thesis.headline}
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-balance text-base leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
-              {adLanding.subhead}
+              {thesis.subhead}
             </p>
             <div id="lp-top-cta" className="mt-6 sm:mt-8">
               <Decision primary={primary} secondary={secondary} trialFirst={trialFirst} />

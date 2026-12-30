@@ -89,10 +89,6 @@ export const signupHref = `${appBase}/builder/login?signup=1`;
  */
 export const adLanding = {
   path: "/start",
-  /** The /start promise (owner decision, Nov 22 2026: callbacks only). */
-  headline: "Stop being the middleman on every callback.",
-  subhead:
-    "Homeowners send the request with photos through your portal. It goes straight to the sub for that trade, and you’re only pulled in when something needs you. All under your name.",
   videoUrl: "/videos/afterkey-demo.mp4",
   videoDuration: "1:15",
   videoPoster: "/images/hero-colonial-dusk.webp",
@@ -320,7 +316,8 @@ export const onboarding = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* The frame (owner decision, Nov 22 2026): Afterkey sells CALLBACKS.   */
+/* The frame: Afterkey is the direct line between homeowners and subs   */
+/* (headline, owner decision, Dec 30 2026). The site sells CALLBACKS.   */
 /* The builder stops being the relay between the homeowner and the sub: */
 /* requests come in with photos, go straight to the sub for that trade, */
 /* run on a response clock, and only come back to the builder when      */
@@ -328,8 +325,11 @@ export const onboarding = {
 /* ------------------------------------------------------------------ */
 
 export const thesis = {
-  /** The H1. */
-  headline: "Stop being the middleman on every callback.",
+  /** The H1 on the home page and /start. */
+  headline: "The direct line between your homeowners and your subs.",
+  /** The line under it, on both. */
+  subhead:
+    "A callback goes from the homeowner to the right sub, with photos and a clock on it. Paid work goes the same way, with your markup on top. You step in when something needs you.",
   /** Supporting line only — never the H1. */
   supporting: "You’re told, not called.",
   /** The one-sentence version of the whole shift. */
