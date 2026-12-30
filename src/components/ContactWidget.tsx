@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { CheckCircle2, MessageSquare, X } from "lucide-react";
 import { brand } from "@/lib/content";
+import { useScrolled } from "@/lib/useScrolled";
 
 const inputCls =
   "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100";
@@ -13,9 +14,12 @@ const inputCls =
  * Some builders will never navigate to /contact — this catches the
  * question at the moment they have it. Posts to the same /api/contact
  * endpoint as the contact page, tagged source: "widget".
+ * On phones it stays off the first screen until the visitor scrolls, and
+ * makes way for the recording question (ReplayConsent).
  */
 export function ContactWidget() {
   const pathname = usePathname();
+  const scrolled = useScrolled();
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
@@ -49,7 +53,11 @@ export function ContactWidget() {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div
+      className={`fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 max-sm:in-[[data-consent=open]]:hidden sm:bottom-6 sm:right-6 ${
+        scrolled || open ? "" : "max-sm:hidden"
+      }`}
+    >
       {open && (
         <div className="w-[min(21rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/20">
           <div className="flex items-center justify-between bg-brand-600 px-4 py-3">

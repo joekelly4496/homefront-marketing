@@ -96,10 +96,7 @@ export default function HomePage() {
               {thesis.headline}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-              Homeowners send the request with photos through your portal. It
-              goes straight to the sub for that trade, on a response clock,
-              and you’re only pulled in when something needs you. All under
-              your name.
+              {thesis.subhead}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href={signupHref} size="lg">

@@ -8,7 +8,8 @@ import { TrackedCta } from "@/components/TrackedCta";
  * Phones only: the main button pinned to the bottom of the screen whenever
  * the button at the top of the page (`watchId`) is out of view, so a visitor
  * never has to scroll to act (small phones, or after scrolling down). Hidden
- * while the top button is visible so two identical buttons never show at once.
+ * while the top button is visible so two identical buttons never show at once,
+ * and while the recording question (ReplayConsent) has the bottom of the screen.
  */
 export function StickyCta({
   watchId,
@@ -36,7 +37,7 @@ export function StickyCta({
   return (
     <div
       aria-hidden={!show}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-paper/10 bg-ink/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-200 motion-reduce:transition-none sm:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-paper/10 bg-ink/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-200 in-[[data-consent=open]]:hidden motion-reduce:transition-none sm:hidden ${
         show ? "translate-y-0" : "pointer-events-none translate-y-full"
       }`}
     >
