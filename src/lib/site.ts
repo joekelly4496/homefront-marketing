@@ -19,7 +19,7 @@ function resolveSiteUrl(): string {
   const deployment = process.env.VERCEL_URL;
   if (deployment) return `https://${deployment}`;
 
-  return "https://getafterkey.com";
+  return "https://www.getafterkey.com";
 }
 
 export const siteUrl = resolveSiteUrl();

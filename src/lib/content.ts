@@ -75,24 +75,36 @@ export const signupHref = `${appBase}/builder/login?signup=1`;
 
 /**
  * The ad landing page at /start. Everything that changes between campaigns
- * lives here, so swapping the video or the booking link is a one-line edit.
+ * lives here, so swapping the booking link is a one-line edit.
  *
- * - videoUrl: a YouTube, Vimeo or Loom share link, or a self-hosted file
- *   path like "/videos/afterkey-ad.mp4". Empty = the page shows the
- *   request-flow walkthrough in the video's place.
  * - bookCallUrl: a Calendly / Cal.com / similar link, shown only to leads
  *   who pass the qualifier at /start/book (Cal.com and Calendly embed
  *   inline; other tools open in a new tab). Empty = qualified leads are told you'll email
  *   them to set a time. Their answers reach your inbox either way.
- * - videoDuration: shown on the play button, e.g. "1:05". Leave empty
- *   rather than guess.
  */
 export const adLanding = {
   path: "/start",
-  videoUrl: "/videos/afterkey-demo.mp4",
-  videoDuration: "1:15",
-  videoPoster: "/art/video-poster.webp",
   bookCallUrl: "https://cal.com/afterkey/demo",
+} as const;
+
+/**
+ * The demo video, on the homepage, /how-it-works and /start (Dec 31 2026).
+ * One paid job in real app screens with Joe's own recorded voice, never an AI
+ * voice. The voice says no dollar figures on purpose: the numbers are on screen and
+ * match `paidJob`. Changing the video: a new file name each time, plus
+ * `duration`, `seconds` and the .vtt captions. Source: video/demo-2027/.
+ */
+export const demoVideo = {
+  url: "/videos/afterkey-paid-job.mp4",
+  poster: "/art/demo-poster.webp",
+  captions: "/videos/afterkey-paid-job.vtt",
+  title: "Watch one paid job",
+  duration: "0:48",
+  seconds: 48,
+  date: "2026-12-31",
+  name: "Afterkey: one paid job, start to finish",
+  description:
+    "A homeowner wants two outlets on the patio a year after closing. They ask the builder, his electrician does the work, and both get paid.",
 } as const;
 
 /**

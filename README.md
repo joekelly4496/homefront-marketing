@@ -152,8 +152,6 @@ Everything campaign-specific lives in `adLanding` in `src/lib/content.ts`:
 
 | Field | What it does |
 | --- | --- |
-| `videoUrl` | YouTube, Vimeo or Loom share link, or `/videos/<file>.mp4`. Empty shows the request-flow walkthrough instead. |
-| `videoDuration` | Shown on the play button, e.g. `1:05`. |
 | `bookCallUrl` | Cal.com / Calendly link, shown only after a lead passes the qualifier. Both embed inline with name and email prefilled; other tools open in a new tab. Empty: qualified leads are told you'll email them to set a time. |
 
 "Book a 15-minute demo" goes to **`/start/book`**, a three-question qualifier
@@ -170,22 +168,14 @@ Every button carries the ad's `utm_*`, `gclid` and `fbclid` parameters through
 to its destination, and the lead email includes them. PostHog events:
 `ad_lp_cta_click`, `ad_video_play`, `qualifier_started`,
 `qualifier_step_completed`, `qualifier_result`, `qualifier_lead_submitted`,
-`qualifier_booking_opened`. The video script is in
-`docs/ad-landing-video-script.md`.
+`qualifier_booking_opened`.
 
-**Rebuilding the video.** The explainer is assembled from the site's own
-photography and mockups, so it stays honest and can be re-cut without a
-shoot. `video/timeline.json` maps each narrated line to its visual and
-captions. With the dev server running:
-
-```bash
-node video/render-frames.mjs        # product-screen frames + caption PNGs → video/frames/
-node video/build.mjs --root . --ffmpeg ffmpeg --ffprobe ffprobe --out out   # needs ffmpeg with libx264
-```
-
-Narration goes in `video/vo/1.m4a … 7.m4a` (any format ffmpeg reads) (one file per line; timings follow
-the audio lengths). Copy the result to `public/videos/afterkey-explainer.mp4`
-and `public/videos/afterkey-explainer-poster.jpg`.
+**The demo video** (Dec 31 2026) is on the homepage, `/how-it-works` and
+`/start`. Its file, poster, captions, length and title are `demoVideo` in
+`src/lib/content.ts`; `DemoVideo` shows it and loads nothing until a click.
+It's one paid job in real app screens, with Joe's own voice. The source is in
+`video/demo-2027/` (see its README). The older callbacks video, its script
+(`docs/ad-landing-video-script.md`) and the rest of `video/` are retired.
 
 ## Positioning (Nov 22 2026: callbacks only)
 

@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ClosingCta } from "@/components/site/ClosingCta";
 import { CtaPair } from "@/components/site/CtaPair";
 import { HouseArt } from "@/components/site/HouseArt";
+import { DemoVideo } from "@/components/site/DemoVideo";
 import { PaidJobSteps } from "@/components/site/PaidJobSteps";
 import { FounderBand } from "@/components/site/FounderBand";
 import { EarningsExample } from "@/components/site/EarningsExample";
@@ -104,7 +105,8 @@ export default function HomePage() {
             Say a homeowner wants two outlets on the patio, a year after
             closing.
           </p>
-          <PaidJobSteps className="mt-10 sm:mt-14" />
+          <DemoVideo className="mt-9 sm:mt-12" />
+          <PaidJobSteps className="mt-14 sm:mt-20" />
           <p className="mt-9 text-[15px] text-slate-600 sm:mt-12 sm:text-base">
             Real screens from the app, using our made-up demo company, Harbor
             Ridge Homes.

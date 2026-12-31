@@ -385,6 +385,10 @@ voice, imagery and page craft; run the humanizer pass on every visible word.
   never a free fix. JOE APPROVES EVERY POST. A new post is `approved: false`,
   which shows it on previews marked "Draft" and nowhere on the live site; the
   Blog link itself is hidden until one post is approved. No personal byline.
+- **Demo video** (`demoVideo` in content.ts, Dec 31 2026): homepage,
+  `/how-it-works` and `/start`. One paid job, real screens, Joe's own recorded
+  voice, never an AI voice. The voice says no dollar amounts: the screens do,
+  and they must match `paidJob`. Give a new cut a new file name.
 - `/start` is the ad landing page (noindex); `/welcome` is the page builders
   send homeowners (noindex). Details in README.
   The `/start` headline and subhead are the home page's (`thesis`).
