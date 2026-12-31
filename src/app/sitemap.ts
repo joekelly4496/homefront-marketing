@@ -3,6 +3,13 @@ import { absoluteUrl } from "@/lib/site";
 import { useCases } from "@/lib/content";
 
 /**
+ * The day the pages last changed (the Dec 2026 rebuild). Change a page's own
+ * `updated` when only that page changes. Never use the build time: Google
+ * ignores dates that move on every deploy.
+ */
+const UPDATED = "2026-12-31";
+
+/**
  * Indexable routes only. /login is noindexed and deliberately absent — listing
  * a page you have asked crawlers not to index is a conflicting signal.
  */
@@ -10,6 +17,8 @@ const routes: {
   path: string;
   priority: number;
   changeFrequency: "weekly" | "monthly" | "yearly";
+  /** The day the page's content last really changed, when it isn't `UPDATED`. */
+  updated?: string;
 }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/features", priority: 0.9, changeFrequency: "monthly" },
@@ -28,18 +37,16 @@ const routes: {
   { path: "/for-homeowners", priority: 0.6, changeFrequency: "monthly" },
   { path: "/about", priority: 0.5, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.5, changeFrequency: "yearly" },
-  { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/privacy", priority: 0.2, changeFrequency: "yearly", updated: "2026-11-09" },
   { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   // absoluteUrl normalizes '' to '/', matching the canonical tag exactly.
   // A sitemap URL that differs from its page's canonical is a wasted signal.
   return routes.map((route) => ({
     url: absoluteUrl(route.path || "/"),
-    lastModified: now,
+    lastModified: route.updated ?? UPDATED,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

@@ -13,7 +13,7 @@ import { graph, breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { brand, featureGroups, notList, useCases } from "@/lib/content";
 
 // This page holds "home builder warranty software" in search. Keep the title,
-// the address and the phrase in the first paragraph.
+// the address and the phrase in the headline.
 const title = "Home Builder Warranty Software";
 const description =
   "Home builder warranty software that also brings in paid work: repairs with your markup, maintenance jobs, callbacks and a homeowner portal in your name.";
@@ -50,8 +50,8 @@ export default function FeaturesPage() {
 
       <PageHeader
         eyebrow="Features"
-        title="Everything after you hand over the keys"
-        subtitle="Afterkey is home builder warranty software that also brings in paid work. Your homeowners ask you, your subs do the job, and it all runs under your name."
+        title="Home builder warranty software that brings in paid work"
+        subtitle="Afterkey runs everything after you hand over the keys. Your homeowners ask you, your subs do the job, and it’s all under your name."
       >
         <CtaPair />
       </PageHeader>
