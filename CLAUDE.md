@@ -235,8 +235,13 @@ content.ts and must not be rendered anywhere else.
   per-user, and NOT billed per home. Only active homes count toward the
   plan; archived homes are free and don't count (never mention prospect
   homes: they belong to the hidden win-back flow).
-- Change plans any time from Billing: upgrades start right away,
-  downgrades next month (if the active homes fit).
+- Change plans any time from Billing: upgrades start right away and charge
+  the difference for the days left in the paid month; downgrades start with
+  the next bill (if the active homes fit).
+- **When the plan is charged** (owner decision, Dec 30 2026;
+  `trial.firstCharge`): a full month on the day the trial ends, then the
+  same day each month. Cancelling keeps the account until the paid month
+  ends, no refund. The 24-month rate lock starts at the first charge.
 - One-liner outside /pricing: `pricingLine` ("Plans from $99/month for up
   to 10 active homes..."). Framing: `planFraming` (one price at your size,
   so a quiet spec home never runs up the bill). Never "per seat".

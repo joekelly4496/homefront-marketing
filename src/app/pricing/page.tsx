@@ -227,7 +227,7 @@ export default function PricingPage() {
               Only active homes count toward your plan — archived homes are
               free. Change plans any time from
               Billing: an upgrade starts right away, and a downgrade starts
-              next month if your active homes fit.
+              with your next bill if your active homes fit.
             </p>
           </Reveal>
           <Reveal delay={60}>
@@ -474,11 +474,11 @@ export default function PricingPage() {
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     {trial.fine} We email you 7 days and 1 day before your
-                    trial ends, and your first invoice covers only the days
-                    after it.
+                    trial ends. {trial.firstCharge}
                   </p>
                   <p className="mt-4 text-base leading-relaxed text-slate-700">
-                    Your rate is locked for 24 months from signup. After that,
+                    Your rate is locked for 24 months from your first
+                    charge. After that,
                     any increase comes with 60 days’ notice and applies at
                     your next billing cycle — never mid-term, never
                     retroactive.

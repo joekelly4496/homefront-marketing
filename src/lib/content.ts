@@ -100,9 +100,9 @@ export const adLanding = {
  * 30-day money-back guarantee and the invite-only pilot: there is no
  * guarantee and no pilot any more. CANONICAL WORDING from the product repo's
  * CLAUDE.md; use `body` verbatim. A card goes on file at signup; your plan
- * is free for 30 days; the first invoice covers
- * only the days after the trial. Texting ($29) and paid AI plans are not
- * part of the trial (`fine`). Never call it a pilot, never offer a
+ * is free for 30 days; a full month is charged the day the trial ends, then
+ * the same day each month (`firstCharge`, owner decision Dec 30 2026).
+ * Texting ($29) and paid AI plans are not part of the trial (`fine`). Never call it a pilot, never offer a
  * money-back guarantee, never offer a longer trial publicly.
  */
 export const trial = {
@@ -112,6 +112,8 @@ export const trial = {
   body: "Try it free for 30 days. You put a card on file at signup, and nothing is charged for your subscription until day 31. Cancel anytime before then and you pay nothing.",
   /** What the trial doesn't cover. Shown wherever `body` is. */
   fine: "Texting ($29 a month) and paid AI plans aren’t part of the free trial. They bill at their normal price if you turn them on.",
+  /** When the plan is first charged. */
+  firstCharge: "Your first charge is the day your trial ends, for a full month. After that, it’s the same day each month.",
   /** One-line version for microcopy under a CTA. */
   short: "Free for 30 days. Cancel anytime before day 31 and you pay nothing.",
 } as const;
@@ -162,7 +164,7 @@ export const primaryCta = "Set up your first home";
 /* ACTIVE homes a builder covers (25 / 75 / 200; custom above 200).    */
 /* Unlimited team members and subs on every plan; never per-user, not  */
 /* billed per home. Archived (and prospect) homes are free and don’t  */
-/* count. Upgrades start at once; downgrades next month (if the active */
+/* count. Upgrades start at once; downgrades next bill (if the active  */
 /* homes fit). No annual pricing, no promo codes, no per-seat.         */
 /*                                                                     */
 /* DECISION NOTE (Nov 22 2026): the site sells CALLBACKS only. Do not  */
@@ -681,7 +683,7 @@ export const commitments: Commitment[] = [
     icon: ShieldCheck,
     title: "24-month rate lock",
     description:
-      "Your rate is locked for 24 months from signup. After that, any increase comes with 60 days’ notice and applies at your next billing cycle. Never mid-term, never retroactive.",
+      "Your rate is locked for 24 months from your first charge. After that, any increase comes with 60 days’ notice and applies at your next billing cycle. Never mid-term, never retroactive.",
   },
   {
     icon: Users,
@@ -1556,7 +1558,7 @@ export const coreFaqs: Faq[] = [
   },
   {
     q: "Can I cancel Afterkey at any time?",
-    a: "Yes. Afterkey is month-to-month with no contracts and no termination fees. New accounts start with a 30-day free trial: close your account from Billing before day 31 and your subscription is never charged. Your rate is locked for 24 months from signup; after that, any increase requires 60 days’ notice, takes effect at your next billing cycle, and is never applied mid-term or retroactively.",
+    a: "Yes. Afterkey is month-to-month with no contracts and no termination fees. New accounts start with a 30-day free trial: close your account from Billing before day 31 and your subscription is never charged. Cancel after that and your account works until the end of the month you’ve paid for; that month isn’t refunded. Your rate is locked for 24 months from your first charge; after that, any increase requires 60 days’ notice, takes effect at your next billing cycle, and is never applied mid-term or retroactively.",
   },
 ];
 
@@ -1603,7 +1605,7 @@ export const pricingFaqs: Faq[] = [
   },
   {
     q: "Can I change plans?",
-    a: "Yes, any time from Billing. An upgrade starts right away. A downgrade starts next month, as long as your active homes fit the smaller plan.",
+    a: "Yes, any time from Billing. An upgrade starts right away, and you pay the difference for the days left in the month you’ve already paid for; you see the amount before you confirm. A downgrade starts with your next bill, as long as your active homes fit the smaller plan.",
   },
   {
     q: `What if I have more than ${pricing.customAbove} active homes?`,
@@ -1631,11 +1633,11 @@ export const pricingFaqs: Faq[] = [
   },
   {
     q: "Can prices go up after I sign up?",
-    a: "Not for the first 24 months: your rate is locked from the day you sign up. After that, any increase comes with 60 days’ notice and applies only at your next billing cycle. Increases are never applied mid-term and never retroactively. Plans are published on this page rather than quoted, so you can always see exactly what your plan costs.",
+    a: "Not for the first 24 months: your rate is locked from your first charge. After that, any increase comes with 60 days’ notice and applies only at your next billing cycle. Increases are never applied mid-term and never retroactively. Plans are published on this page rather than quoted, so you can always see exactly what your plan costs.",
   },
   {
     q: "Is there a free trial?",
-    a: "Yes. Every new account gets 30 days free. You put a card on file at signup, and nothing is charged for your plan until day 31. You use Afterkey on your real homes and subs from day one, and we email you 7 days and 1 day before the trial ends. To stop, close your account from Billing before day 31 and you pay nothing. Texting ($29 a month) and paid AI plans aren’t part of the trial; they bill at their normal price if you turn them on.",
+    a: "Yes. Every new account gets 30 days free. You put a card on file at signup, and nothing is charged for your plan until day 31. You use Afterkey on your real homes and subs from day one, and we email you 7 days and 1 day before the trial ends. To stop, close your account from Billing before day 31 and you pay nothing. Your first charge is the day your trial ends, for a full month. After that, it’s the same day each month. Texting ($29 a month) and paid AI plans aren’t part of the trial; they bill at their normal price if you turn them on.",
   },
 ];
 
