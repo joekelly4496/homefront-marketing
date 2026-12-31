@@ -70,10 +70,13 @@ export default function Middleman() {
         you’re paying for it.
       </p>
 
-      <h2>How Afterkey gets you out of the middle</h2>
+      <h2>How do I stop being the middleman between homeowners and subs?</h2>
       <p>
-        Afterkey is software for builders and remodelers, and it takes over
-        once you’ve handed over the keys. Here’s that same shower.
+        Let the request go straight to the sub, let the two of them set the day
+        in writing where you can read it, and only get pulled in when he
+        misses a deadline. That’s what Afterkey does. It’s software for
+        builders and remodelers, and it takes over once you’ve handed over the
+        keys. Here’s that same shower.
       </p>
       <ul>
         <li>
@@ -149,27 +152,6 @@ export default function Middleman() {
         .
       </p>
 
-      <h2>Questions builders ask</h2>
-      <h3>What if my sub won’t use another app?</h3>
-      <p>
-        There isn’t one for him to use. He gets an email with a link to the
-        job, and with the texting add-on he can get it as a text. He taps it
-        and the job is there. If he never opens it, he gets reminded, and then
-        you’re told.
-      </p>
-      <h3>What if she keeps texting me anyway?</h3>
-      <p>
-        Some will, at first. Send her the link to her portal, or put the
-        request in for her yourself. Either way it goes to the sub from there,
-        and you’re not the one setting up the visit.
-      </p>
-      <h3>Will my homeowner think she’s been handed off?</h3>
-      <p>
-        The portal has your name, logo and colors on it, and the person who
-        shows up is the sub you chose. Receipts carry a small “Powered by
-        Afterkey” line. What she notices is that she asked you for something
-        and it got done.
-      </p>
     </>
   );
 }

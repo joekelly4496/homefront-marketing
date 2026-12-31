@@ -14,6 +14,7 @@ import {
   faqPageSchema,
   webPageSchema,
 } from "@/lib/schema";
+import { findPost } from "@/lib/blog";
 import { howItWorks as how } from "@/lib/content";
 
 const title = "How Afterkey Works, Start to Finish";
@@ -32,6 +33,7 @@ const h2 =
   "text-balance text-[34px] font-semibold leading-[1.05] sm:text-[46px]";
 
 export default function HowItWorksPage() {
+  const middleman = findPost("middleman-between-homeowners-and-subs");
   const pageGraph = graph([
     webPageSchema({ name: title, description, path }),
     breadcrumbSchema([{ name: "How it works", path }]),
@@ -124,6 +126,16 @@ export default function HowItWorksPage() {
             <p className="mt-5 text-lg leading-normal text-slate-600 sm:text-xl">
               {how.quiet}
             </p>
+            {middleman && (
+              <p className="mt-6 text-lg">
+                <Link
+                  href={`/blog/${middleman.slug}`}
+                  className="font-semibold text-ink underline decoration-brass decoration-2 underline-offset-4"
+                >
+                  What being the middleman costs you
+                </Link>
+              </p>
+            )}
           </div>
           <div className="lg:col-span-7">
             <ScreenCard

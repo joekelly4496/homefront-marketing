@@ -14,6 +14,7 @@ import {
   faqPageSchema,
   webPageSchema,
 } from "@/lib/schema";
+import { visiblePosts } from "@/lib/blog";
 import { useCases, findUseCase } from "@/lib/content";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -168,6 +169,17 @@ export default async function UseCasePage({ params }: Params) {
             Related
           </h2>
           <ul className="mt-6 grid gap-x-12 sm:grid-cols-2">
+            {slug === "warranty-service-requests" &&
+              visiblePosts.map((post) => (
+                <li key={post.slug} className="border-t border-rule">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="block py-4 text-lg font-semibold text-ink underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-brass sm:text-xl"
+                  >
+                    {post.title}
+                  </Link>
+                </li>
+              ))}
             {related.map((item) => (
               <li key={item.slug} className="border-t border-rule">
                 <Link

@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import type { Faq } from "@/lib/content";
 import Middleman from "@/content/blog/middleman";
 
 /**
@@ -21,6 +22,8 @@ export type Post = {
   date: string;
   approved: boolean;
   Body: ComponentType;
+  /** Shown at the end of the post, and marked up for search and AI tools. */
+  faqs: Faq[];
 };
 
 const posts: Post[] = [
@@ -31,10 +34,24 @@ const posts: Post[] = [
     metaDescription:
       "She texts you, you text the plumber, he doesn’t show, and you apologize. What being the middleman costs a builder, and how to get out of the middle.",
     answer:
-      "Because every message between your homeowner and your sub goes through your phone. It stops when the two of them can settle it directly, under your company’s name, while you can still see all of it and step in.",
+      "Builders end up apologizing for their subs because every message between the homeowner and the sub goes through the builder’s phone. It stops when the two of them can settle it directly, under your company’s name, while you can still see all of it and step in.",
     date: "2026-12-31",
-    approved: false,
+    approved: true,
     Body: Middleman,
+    faqs: [
+      {
+        q: "What if my sub won’t use another app?",
+        a: "There isn’t one for him to use. He gets an email with a link to the job, and with the texting add-on he can get it as a text. He taps it and the job is there. If he never opens it, he gets reminded, and then you’re told.",
+      },
+      {
+        q: "What if the homeowner keeps texting me anyway?",
+        a: "Some will, at first. Send her the link to her portal, or put the request in for her yourself. Either way it goes to the sub from there, and you’re not the one setting up the visit.",
+      },
+      {
+        q: "Will my homeowner think she’s been handed off?",
+        a: "The portal has your name, logo and colors on it, and the person who shows up is the sub you chose. Receipts carry a small “Powered by Afterkey” line. What she notices is that she asked you for something and it got done.",
+      },
+    ],
   },
 ];
 

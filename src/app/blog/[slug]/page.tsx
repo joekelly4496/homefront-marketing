@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
 import { ClosingCta } from "@/components/site/ClosingCta";
 import { pageMetadata } from "@/lib/seo";
-import { graph, blogPostSchema, breadcrumbSchema } from "@/lib/schema";
+import { blogPostSchema, breadcrumbSchema, faqPageSchema, graph } from "@/lib/schema";
 import { findPost, postDate, visiblePosts } from "@/lib/blog";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: Params) {
     description: post.metaDescription,
     path: `/blog/${post.slug}`,
     absoluteTitle: post.metaTitle.length > 48,
+    article: { published: post.date },
   });
 }
 
@@ -45,6 +46,7 @@ export default async function BlogPostPage({ params }: Params) {
             { name: "Blog", path: "/blog" },
             { name: post.title, path },
           ]),
+          ...(post.faqs.length > 0 ? [faqPageSchema(post.faqs)] : []),
         ])}
       />
 
@@ -76,6 +78,17 @@ export default async function BlogPostPage({ params }: Params) {
           <Container size="7xl" className="py-14 sm:py-20">
             <div className="max-w-[680px] text-lg leading-[1.65] text-slate-700 sm:text-xl sm:leading-[1.65] [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:decoration-brass [&_a]:decoration-2 [&_a]:underline-offset-4 [&_h2]:mb-4 [&_h2]:mt-14 [&_h2]:text-balance [&_h2]:text-[30px] [&_h2]:font-semibold [&_h2]:leading-[1.1] [&_h2]:text-ink sm:[&_h2]:text-[38px] [&_h3]:mb-2 [&_h3]:mt-9 [&_h3]:text-[22px] [&_h3]:font-semibold [&_h3]:leading-tight [&_h3]:text-ink sm:[&_h3]:text-2xl [&_strong]:font-semibold [&_strong]:text-ink [&_li]:border-t [&_li]:border-rule [&_li]:py-4 [&_p+p]:mt-6 [&_ul]:mt-7">
               <Body />
+              {post.faqs.length > 0 && (
+                <>
+                  <h2>Questions builders ask</h2>
+                  {post.faqs.map((f) => (
+                    <div key={f.q}>
+                      <h3>{f.q}</h3>
+                      <p>{f.a}</p>
+                    </div>
+                  ))}
+                </>
+              )}
             </div>
           </Container>
         </div>
