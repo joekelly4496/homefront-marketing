@@ -43,6 +43,8 @@ export function TrackedCta({
   const [target, setTarget] = useState(href);
 
   useEffect(() => {
+    // The address bar is only readable after the page loads.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTarget(withAttribution(href, window.location.search));
   }, [href]);
 
