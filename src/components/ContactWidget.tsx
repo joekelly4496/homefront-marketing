@@ -167,7 +167,7 @@ export function ContactWidget() {
               >
                 {state === "sending" ? "Sending…" : "Send"}
               </button>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-500">
                 No newsletter, no spam — your question goes to a person.
               </p>
             </form>

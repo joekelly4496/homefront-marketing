@@ -58,7 +58,7 @@ const toneClasses: Record<string, string> = {
 const stats = [
   { label: "Open requests", value: "23", tone: "text-slate-900" },
   { label: "Overdue", value: "3", tone: "text-red-600" },
-  { label: "Avg. response", value: "4h", tone: "text-emerald-600" },
+  { label: "Avg. response", value: "4h", tone: "text-emerald-700" },
 ];
 
 export function BuilderDashboard() {
@@ -73,7 +73,7 @@ export function BuilderDashboard() {
         <span className="h-3 w-3 rounded-full bg-slate-300" />
         <span className="h-3 w-3 rounded-full bg-slate-300" />
         <span className="h-3 w-3 rounded-full bg-slate-300" />
-        <div className="ml-3 hidden flex-1 items-center rounded-md border border-slate-200 bg-white px-3 py-1 text-xs text-slate-400 sm:flex">
+        <div className="ml-3 hidden flex-1 items-center rounded-md border border-slate-200 bg-white px-3 py-1 text-xs text-slate-500 sm:flex">
           app.getafterkey.com/dashboard
         </div>
       </div>

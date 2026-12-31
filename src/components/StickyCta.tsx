@@ -36,7 +36,7 @@ export function StickyCta({
 
   return (
     <div
-      aria-hidden={!show}
+      inert={!show}
       className={`fixed inset-x-0 bottom-0 z-40 border-t border-paper/10 bg-ink/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-200 in-[[data-consent=open]]:hidden motion-reduce:transition-none sm:hidden ${
         show ? "translate-y-0" : "pointer-events-none translate-y-full"
       }`}
