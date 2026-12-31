@@ -74,7 +74,7 @@ export default async function BlogPostPage({ params }: Params) {
 
         <div className="bg-paper">
           <Container size="7xl" className="py-14 sm:py-20">
-            <div className="max-w-[680px] text-lg leading-[1.65] text-slate-700 sm:text-xl sm:leading-[1.65] [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:decoration-brass [&_a]:decoration-2 [&_a]:underline-offset-4 [&_h2]:mb-4 [&_h2]:mt-14 [&_h2]:text-balance [&_h2]:text-[30px] [&_h2]:font-semibold [&_h2]:leading-[1.1] [&_h2]:text-ink sm:[&_h2]:text-[38px] [&_li]:border-t [&_li]:border-rule [&_li]:py-4 [&_p+p]:mt-6 [&_ul]:mt-7">
+            <div className="max-w-[680px] text-lg leading-[1.65] text-slate-700 sm:text-xl sm:leading-[1.65] [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_a]:decoration-brass [&_a]:decoration-2 [&_a]:underline-offset-4 [&_h2]:mb-4 [&_h2]:mt-14 [&_h2]:text-balance [&_h2]:text-[30px] [&_h2]:font-semibold [&_h2]:leading-[1.1] [&_h2]:text-ink sm:[&_h2]:text-[38px] [&_h3]:mb-2 [&_h3]:mt-9 [&_h3]:text-[22px] [&_h3]:font-semibold [&_h3]:leading-tight [&_h3]:text-ink sm:[&_h3]:text-2xl [&_strong]:font-semibold [&_strong]:text-ink [&_li]:border-t [&_li]:border-rule [&_li]:py-4 [&_p+p]:mt-6 [&_ul]:mt-7">
               <Body />
             </div>
           </Container>
