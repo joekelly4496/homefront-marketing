@@ -8,7 +8,6 @@ import { TrackedCta } from "@/components/TrackedCta";
 import {
   adLanding,
   brand,
-  trial,
   primaryCta,
   signupHref,
 } from "@/lib/content";
@@ -306,13 +305,6 @@ export function Qualifier() {
       href: "/for-subcontractors",
       label: "How it works for subs",
       cta: "qualifier_sub_page",
-    },
-    small: {
-      title: "At your size, you can start right now.",
-      body: `Onboarding is free: add a home, add your subs, and log a real request today. ${trial.short}`,
-      href: signupHref,
-      label: primaryCta,
-      cta: "qualifier_signup",
     },
     other: {
       title: "Afterkey is built for home builders and remodelers.",

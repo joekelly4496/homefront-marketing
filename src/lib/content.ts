@@ -92,7 +92,7 @@ export const adLanding = {
   videoUrl: "/videos/afterkey-demo.mp4",
   videoDuration: "1:15",
   videoPoster: "/art/video-poster.webp",
-  bookCallUrl: "https://cal.com/joseph-kelly-afterkey/demo",
+  bookCallUrl: "https://cal.com/afterkey/demo",
 } as const;
 
 /**
@@ -424,25 +424,34 @@ export const earningsExample = (() => {
 })();
 
 /**
- * The bigger job from the same homeowner, under the earnings example. Real
- * numbers only: `job` stays null until Joe gives a typical basement or
- * addition, and until then the page makes the point without a figure.
+ * The bigger job from the same homeowner, under the earnings example. The
+ * prices are Joe's own (Dec 31 2026): a basement is about $175,000 and can
+ * pass $250,000. That is the full price of the job, never the builder's
+ * markup, and it is never added to the yearly example above it. He hasn't
+ * given a typical markup, so no profit figure appears.
  */
 export const biggerJob = {
   title: "Then there’s the basement",
   body: "The homeowner who asked you for two outlets already knows where to ask when it’s time for the basement, the deck or the addition. That could be your next full job, from someone who already has your work in their house.",
-  job: null as null | { name: string; subCost: number; markup: number },
+  price: 175000,
+  high: 250000,
 };
 
 /**
- * Joe's photo beside the builder line. Null keeps the whole band off the
- * page: his standing rule is no photo of him on anything until he says so.
+ * The jobsite photo beside the builder line, sent by Joe for the homepage
+ * (Dec 31 2026). Homepage only, and never with anyone's name. Null keeps the
+ * whole band off the page.
  */
-export const founderPhoto = null as null | {
+export const founderPhoto: null | {
   src: string;
   width: number;
   height: number;
   alt: string;
+} = {
+  src: "/photos/jobsite.webp",
+  width: 1432,
+  height: 1074,
+  alt: "Three men on a building site, next to a yellow bulldozer",
 };
 
 export type CallbackPoint = {

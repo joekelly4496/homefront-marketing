@@ -232,17 +232,15 @@ export function planMonthly(homes: number, joinPercent: number, price: number): 
 }
 
 /**
- * qualified: builder / remodeler / developer handing over 5+ a year → book a call.
- * small: the same, under 5 a year → pricing, no call push.
+ * qualified: builder / remodeler / developer of any size → book a call.
  * sub: trades use Afterkey free through their builder → the subs page.
  * other: everyone else → how it works.
  */
-export type Fit = "qualified" | "small" | "sub" | "other";
+export type Fit = "qualified" | "sub" | "other";
 
 export function fitOf(a: Answers): Fit {
   if (a.q1 === "sub") return "sub";
   if (a.q1 !== "builder" && a.q1 !== "remodeler" && a.q1 !== "developer") return "other";
-  if (a.q2 === "under-5") return "small";
   return "qualified";
 }
 

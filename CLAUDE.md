@@ -312,9 +312,9 @@ content.ts and must not be rendered anywhere else.
 
 ## Waiting on Joe (never invent these)
 
-- `founderPhoto`: the band under the headline appears only once a photo is
-  set. His standing rule is no photo of him, so he has to say yes first.
-- `biggerJob.job`: a typical basement, deck or addition (sub cost and markup).
+- The builder's typical markup on a big job. `biggerJob` shows only the full
+  price Joe gave (about $175,000 for a basement, some past $250,000), never a
+  profit.
 - Customer quotes: none yet. Leave the space out until there's a real one.
 
 ## The look (owner decision, Dec 31 2026)
@@ -326,9 +326,11 @@ content.ts and must not be rendered anywhere else.
 - Pictures are only: real app screens (`src/components/site/Screens.tsx`),
   the line-drawn house (`HouseArt`, `/public/art`), or Joe's own photos. **No
   AI people, houses, voices or 3D scenes, and no hand-drawn app screens.**
-- Joe's last name, photo and personal phone stay off the site. The Cal.com
-  link in `adLanding.bookCallUrl` still shows his full name until he changes
-  it there.
+- Joe's last name and personal phone stay off the site. The one photo is the
+  jobsite photo he sent for the homepage (`founderPhoto`), with no names.
+- Demos are open to every builder and remodeler, whatever the size (Dec 31
+  2026). The booking link is cal.com/afterkey/demo; the old
+  cal.com/joseph-kelly-afterkey link is dead.
 
 ## Voice
 

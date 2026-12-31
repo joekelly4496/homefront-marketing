@@ -79,16 +79,14 @@ export function EarningsExample() {
             <p className="mt-3 max-w-[600px] text-pretty text-lg leading-normal text-mist sm:text-xl">
               {biggerJob.body}
             </p>
-            {biggerJob.job && (
-              <p className="mt-4 text-lg text-paper sm:text-xl">
-                Example: {biggerJob.job.name}, {money(biggerJob.job.subCost)} in
-                subs and materials,{" "}
-                <span className="font-semibold text-brass">
-                  {money(biggerJob.job.markup)} markup
-                </span>
-                .
-              </p>
-            )}
+            <p className="mt-7 font-display text-[44px] font-semibold leading-none tracking-[-0.035em] sm:text-[64px]">
+              {money(biggerJob.price)}
+            </p>
+            <p className="mt-3 max-w-[600px] text-pretty text-lg leading-normal text-mist sm:text-xl">
+              is what one finished basement can run on Long Island, and some
+              pass {money(biggerJob.high)}. That’s the full price of the job,
+              before your subs and materials.
+            </p>
           </div>
         </div>
       </Container>
