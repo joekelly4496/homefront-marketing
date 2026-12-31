@@ -95,7 +95,7 @@ export const adLanding = {
  * `duration`, `seconds` and the .vtt captions. Source: video/demo-2027/.
  */
 export const demoVideo = {
-  url: "/videos/afterkey-paid-job.mp4",
+  url: "/videos/afterkey-paid-job-2.mp4",
   poster: "/art/demo-poster.webp",
   captions: "/videos/afterkey-paid-job.vtt",
   title: "Watch one paid job",
