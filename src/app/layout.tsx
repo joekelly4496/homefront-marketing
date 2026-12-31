@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { ContactWidget } from "@/components/ContactWidget";
@@ -7,7 +7,8 @@ import { ReplayConsent } from "@/components/ReplayConsent";
 import { HideOnLanding } from "@/components/HideOnLanding";
 import { JsonLd } from "@/components/JsonLd";
 import { siteUrl, absoluteUrl } from "@/lib/site";
-import { brand, pricing } from "@/lib/content";
+import { brand } from "@/lib/content";
+import { homeDescription, homeTitle } from "@/lib/home-seo";
 import {
   graph,
   organizationSchema,
@@ -16,37 +17,34 @@ import {
 } from "@/lib/schema";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+// Both files live in src/fonts (SIL Open Font License), so neither a visitor
+// nor a build ever asks Google for them.
+const display = localFont({
+  src: "../fonts/bricolage-grotesque.woff2",
+  weight: "200 800",
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Hanken_Grotesk({
-  subsets: ["latin"],
+const body = localFont({
+  src: "../fonts/hanken-grotesk.woff2",
+  weight: "100 900",
   variable: "--font-body",
   display: "swap",
 });
 
-// Title tag + meta chase the searched query. "Post-closing" is brand
-// vocabulary for body copy, never a target query.
-const defaultTitle = "Warranty Callback Software for Home Builders | Afterkey";
-const defaultDescription =
-  `Warranty callback software for home builders and remodelers. Homeowner requests go straight to your subs, on a clock, under your brand. From $${pricing.startingPrice}/month.`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: defaultTitle,
+    default: homeTitle,
     template: `%s · ${brand.name}`,
   },
-  description: defaultDescription,
+  description: homeDescription,
   applicationName: brand.name,
   alternates: { canonical: absoluteUrl("/") },
   openGraph: {
-    title: defaultTitle,
-    description: defaultDescription,
+    title: homeTitle,
+    description: homeDescription,
     url: absoluteUrl("/"),
     siteName: brand.name,
     type: "website",
@@ -54,8 +52,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: defaultTitle,
-    description: defaultDescription,
+    title: homeTitle,
+    description: homeDescription,
   },
   robots: {
     index: true,

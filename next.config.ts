@@ -5,6 +5,8 @@ import type { NextConfig } from "next";
 // IP address (a rewrite here would forward it in X-Forwarded-For). Keeps
 // analytics first-party and stops ad blockers from dropping events.
 const nextConfig: NextConfig = {
+  // 90 is for app screenshots: small text goes soft at the default 75.
+  images: { qualities: [75, 90] },
   // PostHog API requests end with a trailing slash; don't redirect them.
   skipTrailingSlashRedirect: true,
   // Short links for the Instagram bio (Nov 2026). Instagram shows a bio link

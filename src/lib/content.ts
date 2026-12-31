@@ -38,10 +38,10 @@ export const brand = {
    * Change it here or nowhere.
    */
   definition:
-    "Afterkey is a post-closing software platform for residential home builders and remodelers that runs their warranty callbacks: homeowners submit requests with photos in the builder’s branded portal, each request goes straight to the subcontractor assigned to that trade on that home, and the builder is notified, not asked.",
+    "Afterkey is a post-closing software platform for residential home builders and remodelers that turns their subs into a home service business. Homeowners request repairs and maintenance in a portal under the builder’s name, each request goes straight to the builder’s subcontractor for that trade, and the builder’s markup goes on every paid job. Warranty callbacks run the same way, free to the homeowner.",
   /** The second sentence — what it's for. */
   purpose:
-    "Builders and remodelers use Afterkey after the keys are handed over so callbacks stop running through their cell phone: every request has a sub, a response clock and a record, and anything that isn’t warranty is priced and approved by the homeowner before the work is charged.",
+    "Builders and remodelers use Afterkey after the keys are handed over to stay the first call at every home they’ve built and to earn on the work those homes need. Afterkey handles the scheduling, reminders and payment, so the builder isn’t the one relaying messages between the homeowner and the sub.",
   /**
    * White-labeling is a top-tier selling point, not a footnote: the homeowner
    * experience carries the builder's business, not Afterkey's. State it high
@@ -91,7 +91,7 @@ export const adLanding = {
   path: "/start",
   videoUrl: "/videos/afterkey-demo.mp4",
   videoDuration: "1:15",
-  videoPoster: "/images/hero-colonial-dusk.webp",
+  videoPoster: "/art/video-poster.webp",
   bookCallUrl: "https://cal.com/joseph-kelly-afterkey/demo",
 } as const;
 
@@ -144,8 +144,14 @@ export function builderNameFrom(raw: unknown): string | null {
 }
 
 /** The standard label for the primary call to action. */
-// The CTA continues the headline's story; never "Get started" / "Learn more".
-export const primaryCta = "Set up your first home";
+// Owner decision, Dec 31 2026. Never "Get started" / "Learn more".
+export const primaryCta = "Start your free 30 days";
+
+/** The second button everywhere: three quick questions, then the calendar. */
+export const demoCta = {
+  label: "Book a 15-minute demo",
+  href: "/start/book",
+} as const;
 
 /* ------------------------------------------------------------------ */
 /* Pricing — the numbers are final. Every price on the site reads      */
@@ -267,6 +273,9 @@ export const pricing = {
  */
 export const processingLine = `There’s no platform fee on homeowner payments — you pay only processing, at our published flat rates: ${pricing.processing.bankPercent}% for bank (ACH) payments, ${pricing.processing.cardPercent}% + ${pricing.processing.cardFixedCents}¢ for cards. Those are Afterkey’s all-in rates and include every Stripe processing and payout fee.`;
 
+/** The same facts in one sentence, for tight spots. */
+export const processingShort = `No platform fee on homeowner payments, only processing: ${pricing.processing.bankPercent}% by bank, ${pricing.processing.cardPercent}% + ${pricing.processing.cardFixedCents}¢ by card.`;
+
 /**
  * The one competitive comparison allowed on the site: Buildertrend's
  * monthly price for its warranty features. Never a per-transaction rate
@@ -318,26 +327,110 @@ export const onboarding = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* The frame: Afterkey is the direct line between homeowners and subs   */
-/* (headline, owner decision, Dec 30 2026). The site sells CALLBACKS.   */
-/* The builder stops being the relay between the homeowner and the sub: */
-/* requests come in with photos, go straight to the sub for that trade, */
-/* run on a response clock, and only come back to the builder when      */
-/* something needs him. Billable repairs ride on the same flow.         */
+/* The frame (owner decision, Dec 31 2026): Afterkey turns a builder's  */
+/* subs into his own home service business and keeps him in the picture */
+/* at every home he's built. Paid repairs and one-off maintenance jobs  */
+/* lead; callbacks are one part of it and never the headline. Monthly   */
+/* plans stay hidden.                                                   */
 /* ------------------------------------------------------------------ */
 
 export const thesis = {
   /** The H1 on the home page and /start. */
-  headline: "The direct line between your homeowners and your subs.",
+  headline: "Turn your subs into your own home service business",
   /** The line under it, on both. */
   subhead:
-    "A callback goes from the homeowner to the right sub, with photos and a clock on it. Paid work goes the same way, with your markup on top. You step in when something needs you.",
-  /** Supporting line only — never the H1. */
-  supporting: "You’re told, not called.",
+    "Homeowners book the work through you, your subs do it, and you earn on every paid job. Afterkey handles the scheduling, reminders and payment.",
   /** The one-sentence version of the whole shift. */
   short:
-    "Afterkey takes callbacks off your phone: homeowners submit requests with photos, each one goes straight to the sub for that trade, and you’re only pulled in when something needs you.",
+    "Homeowners ask you for the work, your sub gets the job, the homeowner approves a price with your markup in it, and the payment splits between you and the sub. Warranty callbacks go straight to the right sub too, and stay free.",
 } as const;
+
+/**
+ * One paid job, start to finish: the outlet job on the home page, with real
+ * screens from the demo company. The numbers are the ones on those screens,
+ * so change them only with the screenshots.
+ */
+export const paidJob = {
+  subPrice: 360,
+  markup: 108,
+  processing: 5.93,
+  bankPrice: 473.93,
+  cardPrice: 485.29,
+} as const;
+
+export type JobStep = {
+  title: string;
+  body: string;
+  image: { src: string; width: number; height: number; alt: string };
+};
+
+export const jobSteps: JobStep[] = [
+  {
+    title: "The homeowner asks you",
+    body: "Under your company name, and straight to your electrician.",
+    image: {
+      src: "/screens/homeowner-request.webp",
+      width: 1170,
+      height: 1318,
+      alt: "The homeowner’s portal under the name Harbor Ridge Homes. They ask for two outdoor outlets and the request is assigned to Bright Line Electric.",
+    },
+  },
+  {
+    title: "Your sub gets the job",
+    body: "The address, the request and who to call. No app, no login.",
+    image: {
+      src: "/screens/sub-job-link.webp",
+      width: 1070,
+      height: 1369,
+      alt: "The electrician’s job page: the address, the homeowner’s name and phone number, and the request for two outdoor outlets.",
+    },
+  },
+  {
+    title: "They approve the price",
+    body: "Nothing is charged until the work is done.",
+    image: {
+      src: "/screens/homeowner-price.webp",
+      width: 1070,
+      height: 822,
+      alt: "The homeowner sees the price before any work happens: $473.93 by bank or $485.29 by card.",
+    },
+  },
+  {
+    title: "Everybody gets paid",
+    body: `Paid by bank: $${paidJob.subPrice} to your sub, $${paidJob.markup} to you, $${paidJob.processing} for processing.`,
+    image: {
+      src: "/screens/job-paid.webp",
+      width: 1070,
+      height: 646,
+      alt: "The builder’s view of the paid job: the homeowner pays $473.93, the sub gets $360, and the builder keeps about $108.",
+    },
+  },
+];
+
+/**
+ * What the small jobs could add up to. Arithmetic on inputs the builder
+ * controls, labeled as an example everywhere it appears. Owner approved the
+ * numbers on Dec 31 2026: the markup is the outlet job's, so a reader can
+ * trace it.
+ */
+export const earningsExample = (() => {
+  const homes = 25;
+  const jobsPerHome = 2;
+  const markup = paidJob.markup;
+  const plan = planFor(homes) ?? pricing.plans[pricing.plans.length - 1];
+  const yearly = homes * jobsPerHome * markup;
+  const afterkeyYearly = plan.price * 12;
+  return {
+    homes,
+    jobsPerHome,
+    markup,
+    yearly,
+    planPrice: plan.price,
+    planHomes: plan.homes,
+    afterkeyYearly,
+    left: yearly - afterkeyYearly,
+  };
+})();
 
 export type CallbackPoint = {
   id: "straight-to-sub" | "clock" | "status" | "after-hours" | "billable";
@@ -911,6 +1004,38 @@ export const featureGroups: FeatureGroup[] = [
     points: whiteLabelPoints,
   },
   {
+    id: "maintenance-jobs",
+    icon: CalendarClock,
+    accent: "brand",
+    status: "live",
+    label: "Maintenance jobs",
+    title: "A reminder that turns into a paid job",
+    summary:
+      "The homeowner gets a reminder when something at the house is due. If they want you to take care of it, they say so, and it goes to your sub as a paid job.",
+    points: [
+      {
+        title: "“Yes, handle it for me”",
+        description:
+          "Turn on the offer for a reminder and the homeowner can answer “Yes, handle it for me” or “I’ll do it myself.” One job at a time, with nothing to sign up for.",
+      },
+      {
+        title: "Your price, seen first",
+        description:
+          "Set a price for the job and the homeowner sees it, then puts a card or bank account on file before the job is booked. Leave the price open and they get one to approve before any work happens. Either way, they’re charged after the work is done.",
+      },
+      {
+        title: "Services they can ask for",
+        description:
+          "List the work you want to offer, like gutter cleaning or an HVAC tune-up, with your price on it. The homeowner requests it from the same portal they use for everything else.",
+      },
+      {
+        title: "Warranty stays separate",
+        description:
+          "Maintenance is upkeep, so it’s paid work. Warranty repairs stay free for the homeowner.",
+      },
+    ],
+  },
+  {
     id: "ai-binder",
     icon: Sparkles,
     accent: "violet",
@@ -1016,10 +1141,10 @@ export const featureGroups: FeatureGroup[] = [
     icon: FileClock,
     accent: "amber",
     status: "live",
-    label: "Billable repairs",
-    title: "Paid repairs, with your markup, paid out automatically",
+    label: "Paid work",
+    title: "Paid jobs, with your markup on them",
     summary:
-      "Today a homeowner calls, you send a sub, the sub bills direct, and you coordinated the whole thing for free. On Afterkey the sub quotes it, your markup goes on top, the homeowner approves and pays in your portal, and the money lands in your account.",
+      "Today the homeowner calls, you send a sub, he bills them direct, and you set the whole thing up for free. On Afterkey the sub quotes it, your markup goes on top, and the homeowner approves and pays in your portal.",
     points: [
       {
         title: "Warranty or billable, decided up front",
@@ -1047,9 +1172,9 @@ export const featureGroups: FeatureGroup[] = [
           "If a homeowner pays a repair by check, cash, or bank transfer, mark the invoice paid and they get an emailed receipt. The record stays complete either way.",
       },
       {
-        title: "Handyman and odd jobs too",
+        title: "Any small job, not just repairs",
         description:
-          "Hang the TV, fix the fence gate, service the boiler — any paid work beyond warranty runs through the same estimate, approval, and payout path. Every one carries your markup.",
+          "Two outlets on the patio, a new garbage disposal, a fence gate that sags. Any paid work outside the warranty runs through the same estimate, approval and payment, with your markup on it.",
       },
     ],
   },
@@ -1156,12 +1281,14 @@ export const featureGroups: FeatureGroup[] = [
   },
 ];
 
-// Sales order: the callback first, then the work around it.
+// Sales order (owner decision, Dec 31 2026): the paid work first, then the
+// homeowner's side, then callbacks and everything around them.
 const featureOrder = [
+  "repair-billing",
+  "maintenance-jobs",
+  "white-label",
   "warranty",
   "subcontractors",
-  "white-label",
-  "repair-billing",
   "compliance",
   "sms",
   "setup-and-data",
@@ -1450,7 +1577,11 @@ export const coreFaqs: Faq[] = [
   },
   {
     q: "Who is Afterkey for?",
-    a: "Afterkey is built for residential home builders, production and custom, roughly 5 to 50 homes a year, and for residential remodelers who do additions, extensions, and whole-house renovations. Both hand a homeowner the keys at the end of the job and then take the callbacks for months or years after. Afterkey is for the ones who want those callbacks off their cell phone: sent straight to the right sub, on a clock, with a record, and billed when they aren’t warranty. The builder or remodeler is the paying customer. Subcontractors use Afterkey free, and homeowners never pay Afterkey; they pay the builder only for billable repairs they approve.",
+    a: "Afterkey is built for residential home builders, custom and production, and for residential remodelers who do additions, extensions, and whole-house renovations. Both hand a homeowner the keys at the end of the job, and the house keeps needing work for years after. Afterkey is for the ones who want that work to come through them: requested under their name, done by their subs, and paid with their markup on it, with warranty callbacks handled in the same place. The builder or remodeler is the paying customer. Subcontractors use Afterkey free, and homeowners never pay Afterkey; they pay the builder only for billable repairs they approve.",
+  },
+  {
+    q: "How does a builder make money with Afterkey?",
+    a: `On the small jobs a finished house keeps needing. A homeowner asks for the work in your portal, your sub quotes it, your markup goes on top, and the homeowner approves the price before anything is charged. When the job is done and paid, the sub’s share goes to him and your markup goes to you. On a $${paidJob.subPrice} outlet job with a $${paidJob.markup} markup, a homeowner paying by bank pays $${paidJob.bankPrice}: $${paidJob.subPrice} to the sub, $${paidJob.markup} to you, and $${paidJob.processing} for payment processing. You set the markup, and Afterkey takes no platform fee.`,
   },
   {
     q: "Does Afterkey work for remodelers?",

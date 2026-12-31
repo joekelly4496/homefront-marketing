@@ -1,69 +1,48 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Container, SectionLabel } from "@/components/ui/Container";
+import { Container } from "@/components/ui/Container";
 import { FaqList } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/JsonLd";
-import { BuilderDashboard } from "@/components/mockups/BuilderDashboard";
-import { PhoneMockup } from "@/components/mockups/PhoneMockup";
-import { WhiteLabelSwap } from "@/components/mockups/WhiteLabelSwap";
-import { RequestFlow } from "@/components/mockups/RequestFlow";
-import { RepairPaySteps } from "@/components/RepairPaySteps";
+import { ClosingCta } from "@/components/site/ClosingCta";
+import { CtaPair } from "@/components/site/CtaPair";
+import { HouseArt } from "@/components/site/HouseArt";
+import { PaidJobSteps } from "@/components/site/PaidJobSteps";
+import { EarningsExample } from "@/components/site/EarningsExample";
+import { PhoneScreen, ScreenCard, screens } from "@/components/site/Screens";
+import { homeDescription, homeTitle } from "@/lib/home-seo";
+import { pageMetadata } from "@/lib/seo";
 import { graph, faqPageSchema, webPageSchema } from "@/lib/schema";
 import {
-  brand,
-  steps,
-  commitments,
   coreFaqs,
+  demoCta,
   pricing,
-  pricingLine,
-  planFraming,
-  processingLine,
-  whiteLabelPoints,
-  signupHref,
-  trial,
-  primaryCta,
-  competitorAnchor,
+  processingShort,
   thesis,
-  callbackPoints,
-  afterHours,
-  dailyBrief,
-  classification,
-  onboarding,
 } from "@/lib/content";
 
-/** The three points the opening section carries; billing gets its own. */
-const leadPoints = callbackPoints.filter((p) =>
-  ["straight-to-sub", "clock", "status"].includes(p.id),
-);
+export const metadata: Metadata = pageMetadata({
+  title: homeTitle,
+  description: homeDescription,
+  path: "/",
+  absoluteTitle: true,
+});
 
-/** What the homeowner sees — the consumer side, in four lines. */
-const homeownerGets = [
-  "A portal under your name to submit a request with photos and two sentences",
-  "The status of every request, and a thread with the sub, without calling you",
-  classification.homeowner,
-  "Their documents, maintenance reminders, and service history in one place, for the life of the home",
-];
+/** The questions a builder asks first. Also what answer engines read here. */
+const homeFaqs = [
+  "What is Afterkey?",
+  "How does a builder make money with Afterkey?",
+  "Who decides whether a request is warranty or billable?",
+  "Do subcontractors have to pay for Afterkey?",
+  "How much does Afterkey cost?",
+].flatMap((q) => coreFaqs.filter((f) => f.q === q));
 
-/** The FAQs surfaced on the home page — the four a builder asks first. */
-const homeFaqs = coreFaqs.filter((f) =>
-  [
-    "If requests go straight to the sub, how do I know what’s happening?",
-    "What happens when a homeowner submits a request after hours?",
-    "Who decides whether a request is warranty or billable?",
-    "How much does Afterkey cost?",
-  ].includes(f.q),
-);
+const h2 =
+  "text-balance text-[38px] font-semibold leading-[1.02] sm:text-[56px]";
+const lede = "mt-[18px] text-pretty text-lg leading-normal sm:text-xl";
 
 export default function HomePage() {
   const pageGraph = graph([
-    webPageSchema({
-      name: "Warranty Callback Software for Home Builders | Afterkey",
-      description: brand.definition,
-      path: "/",
-    }),
+    webPageSchema({ name: homeTitle, description: homeDescription, path: "/" }),
     faqPageSchema(homeFaqs),
   ]);
 
@@ -71,413 +50,169 @@ export default function HomePage() {
     <>
       <JsonLd data={pageGraph} />
 
-      {/* 1 — Hero. Ink ground, the dusk photograph under a dark gradient,
-          and the builder dashboard breaking the bottom edge. */}
-      <section className="relative z-10 flow-root bg-ink text-paper">
-        <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-          <Image
-            src="/images/hero-colonial-dusk.webp"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="photo object-cover object-[70%_center]"
-          />
-          <div className="absolute inset-0 bg-linear-to-r from-ink/95 via-ink/75 to-ink/35 sm:via-ink/60 sm:to-ink/25" />
-          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-ink to-ink/0" />
+      {/* 1. Headline, two buttons, the house. */}
+      <section className="relative overflow-hidden bg-ink text-paper">
+        <div className="relative mx-auto max-w-[1440px] lg:min-h-[max(660px,min(53vw,768px))]">
+          <Container size="7xl" className="relative z-10 pt-12 sm:pt-16 lg:pb-16 lg:pt-[84px]">
+            <div className="max-w-[690px] lg:max-w-[47vw] xl:max-w-[690px]">
+              <p className="text-base font-medium text-brass sm:text-[17px]">
+                For home builders and remodelers
+              </p>
+              <h1 className="mt-3.5 text-balance text-[clamp(2.65rem,12vw,4.25rem)] font-semibold leading-[.98] text-paper sm:mt-[18px] lg:text-[clamp(3.4rem,5.55vw,5rem)] lg:leading-[.96]">
+                {thesis.headline}
+              </h1>
+              <p className="mt-5 max-w-[500px] text-pretty text-lg leading-normal text-mist sm:mt-[26px] sm:text-xl">
+                {thesis.subhead}
+              </p>
+              <CtaPair className="mt-7 sm:mt-8" />
+              <p className="mt-[18px] text-[15px] text-mist sm:text-base">
+                From ${pricing.startingPrice} a month. No contracts.
+              </p>
+            </div>
+          </Container>
+
+          {/* Phones and tablets: the drawing sits under the words. */}
+          <div className="relative mx-auto mt-[34px] h-[424px] w-full lg:hidden">
+            <HouseArt
+              priority
+              className="absolute bottom-0 left-1/2 w-[684px] -translate-x-[50.2%]"
+            />
+            <Leader className="left-[calc(50%+73px)] top-[120px] h-[142px]" />
+            <GutterCard className="left-[calc(50%-107px)] top-1 w-[282px]" />
+          </div>
+
+          {/* Computers: the drawing sits behind them, to the right. */}
+          <div className="absolute bottom-[30px] left-[41.5%] hidden w-[75.7%] lg:block">
+            <HouseArt priority className="w-full" />
+            <Leader className="bottom-[55.9%] left-[54.5%] top-[-28px]" />
+            <GutterCard className="bottom-[calc(100%+28px)] left-[36.9%] w-[clamp(270px,23.6vw,340px)]" />
+          </div>
         </div>
-
-        <Container size="7xl" className="pt-20 sm:pt-28 lg:pt-32">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-brass">
-              For home builders and remodelers
-            </p>
-            <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-[3.5rem]">
-              {thesis.headline}
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-              {thesis.subhead}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href={signupHref} size="lg">
-                {primaryCta}
-              </Button>
-              <Button
-                href="#how-it-works"
-                size="lg"
-                variant="secondary"
-                className="border-paper/40 text-paper hover:border-paper hover:bg-paper/10"
-              >
-                See how a callback runs
-              </Button>
-            </div>
-            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
-              <li className="tabular-nums">
-                <span className="font-semibold text-paper">
-                  From ${pricing.startingPrice}/month
-                </span>{" "}
-                for up to {pricing.plans[0].homes} active homes
-              </li>
-              <li className="border-l border-paper/25 pl-5">No contracts</li>
-              <li className="border-l border-paper/25 pl-5">
-                {trial.headline}
-              </li>
-            </ul>
-            <p className="mt-2 text-sm text-slate-400">{planFraming}</p>
-          </div>
-
-          <div className="relative z-10 mt-14 -mb-16 sm:mt-16 sm:-mb-24 lg:-mb-28">
-            <div className="flex justify-center sm:hidden">
-              <PhoneMockup />
-            </div>
-            <div className="mx-auto hidden max-w-5xl sm:block">
-              <BuilderDashboard />
-            </div>
-          </div>
-        </Container>
+        <div className="relative h-0.5 bg-[#8593ac] lg:mb-[28px] lg:mt-[-30px]" />
       </section>
 
-      {/* 2 — What changes. The definition, the three callback points, and
-          the two things that keep running when you aren't looking. */}
-      <section
-        id="every-callback"
-        className="scroll-mt-24 bg-paper pb-20 pt-28 sm:pb-28 sm:pt-36 lg:pt-40"
-      >
-        <Container size="7xl">
-          <div className="max-w-2xl">
-            <SectionLabel>What changes</SectionLabel>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-              Every callback, out of your phone and onto a record
-            </h2>
-            {/* The definition, quotable without context. */}
-            <p className="mt-4 text-base leading-relaxed text-slate-700">
-              <strong className="font-semibold text-ink">
-                {brand.definition}
-              </strong>{" "}
-              {thesis.supporting}
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-x-16 gap-y-8 lg:grid-cols-3">
-            {leadPoints.map((point) => (
-              <div key={point.id}>
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] bg-ink text-paper">
-                  <point.icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-ink">
-                  {point.title}
-                </h3>
-                <p className="mt-1.5 text-base leading-relaxed text-slate-700">
-                  {point.body}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
-              <h3 className="text-2xl font-semibold tracking-tight text-ink">
-                {afterHours.title}
-              </h3>
-              <ul className="mt-5 space-y-3">
-                {afterHours.points.map((line) => (
-                  <li key={line} className="flex gap-2.5">
-                    <CheckCircle2
-                      className="mt-1 h-4 w-4 shrink-0 text-tape"
-                      aria-hidden="true"
-                    />
-                    <span className="text-base leading-relaxed text-slate-700">
-                      {line}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="lg:col-span-5">
-              <Card className="p-6 sm:p-8">
-                <h3 className="text-lg font-semibold text-ink">
-                  {dailyBrief.title}
-                </h3>
-                <p className="mt-2 text-base leading-relaxed text-slate-700">
-                  {dailyBrief.body}
-                </p>
-              </Card>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 3 — How the workflow works. The request flow, with you out of the
-          middle; warranty vs. billable decided on the way. */}
-      <section
-        id="how-it-works"
-        className="scroll-mt-24 bg-drywall py-20 sm:py-28"
-      >
-        <Container size="7xl">
-          <div className="max-w-2xl">
-            <SectionLabel>How the workflow works</SectionLabel>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-              A request handled without you in the middle
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-700">
-              Homeowner’s phone to your sub’s list and back, without you in
-              the middle. You’re notified, not asked.
-            </p>
-          </div>
-
-          <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <RequestFlow className="mx-auto w-full max-w-md" />
-            <ol className="space-y-7">
-              {steps.map((step, i) => (
-                <li key={step.title} className="flex gap-4">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-ink text-sm font-semibold text-paper">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="text-base font-semibold text-ink">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-700">
-                      {step.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <p className="mt-10 max-w-3xl text-base font-medium leading-relaxed text-ink">
-            {classification.builder}
+      {/* 2. How one paid job runs, in real screens. */}
+      <section id="how-it-works" className="scroll-mt-16 bg-paper">
+        <Container size="7xl" className="py-[72px] sm:py-32">
+          <h2 className={`${h2} max-w-[640px] text-ink`}>
+            One paid job, start to finish
+          </h2>
+          <p className={`${lede} max-w-[620px] text-slate-600`}>
+            Say a homeowner wants two outlets on the patio, a year after
+            closing.
+          </p>
+          <PaidJobSteps className="mt-10 sm:mt-14" />
+          <p className="mt-9 text-[15px] text-slate-600 sm:mt-12 sm:text-base">
+            Real screens from the app, using our made-up demo company, Harbor
+            Ridge Homes.
           </p>
         </Container>
       </section>
 
-      {/* 4 — Homeowner experience. Under your name; what they get; why they
-          stop calling your cell. */}
-      <section className="bg-paper py-20 sm:py-28">
-        <Container size="7xl">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <div className="lg:col-span-6">
-              <SectionLabel>Homeowner experience</SectionLabel>
-              <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                {brand.whiteLabelHeadline}
-              </h2>
-              <ul className="mt-6 space-y-3">
-                {homeownerGets.map((line) => (
-                  <li key={line} className="flex gap-2.5">
-                    <CheckCircle2
-                      className="mt-1 h-4 w-4 shrink-0 text-tape"
-                      aria-hidden="true"
-                    />
-                    <span className="text-base leading-relaxed text-slate-700">
-                      {line}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-base leading-relaxed text-slate-700">
-                Some will still text you the first month. Then they try the
-                portal once — a photo, two sentences, a sub who answers them
-                directly — and that’s what they do the next time.
-              </p>
-              <p className="mt-3 text-sm text-slate-600">
-                {whiteLabelPoints.map((p) => p.title).join(" · ")}. We stay in
-                the background.
-              </p>
-            </div>
-            <div className="lg:col-span-6">
-              <WhiteLabelSwap />
-              <p className="mt-3 text-sm text-slate-600">
-                Two builders, one platform, and each buyer sees their own
-                builder’s name on the portal they send requests through.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
+      {/* 3. What it could add up to. Always labeled as an example. */}
+      <EarningsExample />
 
-      {/* 5 — Sub experience */}
-      <section className="bg-drywall py-20 sm:py-28">
-        <Container size="7xl">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <div className="relative aspect-[16/9] overflow-hidden lg:col-span-6">
-              <Image
-                src="/images/reserve-truck-black.webp"
-                alt="A pickup truck pulling into the driveway of a white colonial home at dusk"
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="photo object-cover"
-              />
-            </div>
-            <div className="lg:col-span-5 lg:col-start-8">
-              <SectionLabel>Sub experience</SectionLabel>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Your subs get a list, not a group text
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-700">
-                A sub opens each job from a link, no app and no login: the
-                address, the issue, the homeowner’s photos, and the home’s
-                history. He accepts it, schedules it, taps a status from the
-                driveway, and can’t close it without completion photos. On a
-                paid job, his share arrives without him invoicing anyone.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-slate-700">
-                The homeowner says nobody came; the sub says he called. Now
-                there’s a record, so you don’t eat the second trip. Subs use
-                it free, and unlimited subs are included in every plan.
-              </p>
-              <p className="mt-6">
-                <Link
-                  href="/for-subcontractors"
-                  className="text-sm font-semibold text-tape underline decoration-brass decoration-2 underline-offset-4 hover:text-ink"
-                >
-                  What the sub sees
-                </Link>
-              </p>
-            </div>
+      {/* 4. What the homeowner sees. */}
+      <section className="overflow-hidden bg-drywall">
+        <Container
+          size="7xl"
+          className="flex flex-col gap-12 pt-[72px] sm:pt-28 lg:flex-row lg:items-end lg:gap-20"
+        >
+          <div className="order-2 flex justify-center lg:order-1 lg:flex-1">
+            <PhoneScreen
+              shot={screens.services}
+              width={296}
+              cut={600}
+              className="mr-6 hidden sm:block"
+            />
+            <PhoneScreen
+              shot={screens.maintenance}
+              width={300}
+              cut={540}
+              className="self-end max-sm:!h-[470px]"
+            />
           </div>
-        </Container>
-      </section>
-
-      {/* 6 — Billable callbacks. When it isn't warranty, it gets priced,
-          approved by the homeowner, and paid through the portal. */}
-      <section id="billable" className="scroll-mt-24 bg-paper py-20 sm:py-28">
-        <Container size="7xl">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <SectionLabel>When it isn’t warranty</SectionLabel>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                The callback that isn’t warranty doesn’t have to be a favor
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-700">
-                The dryer vent, the hose bib left open, the TV mount. Today
-                you coordinate it for nothing and the sub bills the homeowner
-                direct. On {brand.name} it runs through the same request: the
-                sub quotes it, your markup goes on top, and the homeowner
-                approves the price before anything is charged.
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                {processingLine}{" "}
-                <Link
-                  href="/pricing"
-                  className="font-semibold text-tape underline decoration-brass decoration-2 underline-offset-2 hover:text-ink"
-                >
-                  See pricing
-                </Link>
-                .
-              </p>
-            </div>
-            <div className="lg:col-span-7">
-              <Card className="p-6 sm:p-8">
-                <h3 className="text-xl font-semibold text-ink">
-                  How a billable repair gets paid
-                </h3>
-                <RepairPaySteps className="mt-5" />
-              </Card>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 7 — Proof. Only what's real: who built it, and what's in writing.
-          No testimonials or logos until there are real ones. */}
-      <section className="bg-drywall py-20 sm:py-28">
-        <Container size="7xl">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <SectionLabel>Who built it</SectionLabel>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Built by a builder. Priced in writing.
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-slate-700">
-                <strong className="font-semibold text-ink">
-                  {brand.founder}
-                </strong>{" "}
-                Someone who has handed over keys, taken the call three weeks
-                later, and sent a sub over for nothing. We don’t have customer
-                logos to show you yet, and we’re not going to invent any. What
-                we can put in writing is the price, the meters, and a free
-                month to try it on your own homes.
-              </p>
-            </div>
-            <div className="lg:col-span-7">
-              <Card className="p-6 sm:p-8">
-                <h3 className="text-lg font-semibold text-ink">
-                  Seven things we put in writing
-                </h3>
-                <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-                  {commitments.map((c) => (
-                    <li key={c.title} className="flex gap-2.5">
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-tape"
-                        aria-hidden="true"
-                      />
-                      <span className="text-sm text-slate-700">{c.title}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6">
-                  <Link
-                    href="/pricing#commitments"
-                    className="text-sm font-semibold text-tape underline decoration-brass decoration-2 underline-offset-4 hover:text-ink"
-                  >
-                    Read all seven in plain language
-                  </Link>
-                </p>
-              </Card>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 8 — Pricing */}
-      <section className="bg-paper py-20 sm:py-28">
-        <Container size="7xl">
-          <div className="max-w-2xl">
-            <SectionLabel>Pricing</SectionLabel>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-              Plans by size. Published prices. No quote calls.
+          <div className="order-1 lg:order-2 lg:flex-1 lg:self-center lg:pb-24">
+            <h2 className={`${h2} max-w-[520px] text-ink`}>
+              Your company’s name, at every home you’ve built
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-700">
-              {pricingLine} The markup you charge on a billable repair is
-              yours; Afterkey never sets it, and takes no platform fee on it.
+            <p className={`${lede} max-w-[460px] text-slate-600`}>
+              Your logo and your colors. When something at the house is due,
+              one button hands it to you.
             </p>
-            <p className="mt-3 text-base leading-relaxed text-slate-700">
-              It replaces the spreadsheet, the group text, the free
-              coordinating, and the warranty module inside{" "}
-              {competitorAnchor.name}, which starts at $
-              {competitorAnchor.monthlyFrom} a month. It doesn’t replace your
-              CRM or your scheduling software; it starts the day those stop.
+            <ul className="mt-7 max-w-[460px]">
+              {[
+                "A reminder before the tune-up is due",
+                "A price before any work starts",
+                "The same place to ask about the basement or the addition",
+              ].map((line) => (
+                <li
+                  key={line}
+                  className="border-t border-rule py-4 text-lg font-medium leading-snug text-ink sm:text-xl"
+                >
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-1.5 text-[15px] text-slate-600">
+              Receipts carry a small “Powered by Afterkey” line.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button href={signupHref} size="lg">
-                {primaryCta}
-              </Button>
-              <Link
-                href="/pricing"
-                className="text-sm font-semibold text-tape underline decoration-brass decoration-2 underline-offset-4 hover:text-ink sm:ml-4"
-              >
-                Add-ons, processing rates, and the rate lock
-              </Link>
-            </div>
           </div>
         </Container>
       </section>
 
-      {/* 9 — FAQ, the four a builder asks first */}
-      <section className="bg-drywall py-20 sm:py-28">
-        <Container size="7xl">
+      {/* 5. Callbacks: one part of it. */}
+      <section className="overflow-hidden bg-paper">
+        <Container
+          size="7xl"
+          className="flex flex-col items-center gap-12 pt-[72px] sm:pt-28 lg:flex-row lg:gap-20"
+        >
+          <div className="w-full lg:flex-1 lg:pb-24">
+            <h2 className={`${h2} max-w-[480px] text-ink`}>
+              Callbacks are covered too
+            </h2>
+            <p className={`${lede} max-w-[460px] text-slate-600`}>
+              A leak under the sink goes straight to your plumber, with photos
+              and a deadline. If he goes quiet, he gets reminded, and then you
+              hear about it.
+            </p>
+            <p className="mt-3.5 max-w-[460px] text-lg leading-normal text-ink sm:text-xl">
+              Warranty repairs stay free for the homeowner.
+            </p>
+            <p className="mt-6 text-base">
+              <Link
+                href="/use-cases/warranty-service-requests"
+                className="font-semibold text-ink underline decoration-brass decoration-2 underline-offset-4 hover:decoration-ink"
+              >
+                How callbacks work
+              </Link>
+            </p>
+          </div>
+          <div className="flex justify-center self-end lg:flex-1">
+            <PhoneScreen
+              shot={screens.callback}
+              width={340}
+              cut={600}
+              className="max-sm:!h-[440px] max-sm:!w-[300px]"
+            />
+          </div>
+        </Container>
+      </section>
+
+      {/* 6. Short answers. */}
+      <section className="bg-drywall">
+        <Container size="7xl" className="py-[72px] sm:py-28">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <SectionLabel>Questions</SectionLabel>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink">
-                Questions builders ask first
+              <h2 className={`${h2} text-ink sm:!text-[44px]`}>
+                What builders ask first
               </h2>
-              <p className="mt-4 text-sm text-slate-600">
+              <p className="mt-5 text-base">
                 <Link
                   href="/faq"
-                  className="font-semibold text-tape underline decoration-brass decoration-2 underline-offset-4 hover:text-ink"
+                  className="font-semibold text-ink underline decoration-brass decoration-2 underline-offset-4 hover:decoration-ink"
                 >
-                  Read all {coreFaqs.length} questions
+                  All questions
                 </Link>
               </p>
             </div>
@@ -488,33 +223,65 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 10 — CTA */}
-      <section className="bg-ink py-20 text-paper sm:py-28">
-        <Container size="7xl">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl font-semibold tracking-tight text-paper sm:text-4xl">
-              The next callback can skip your cell.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-300">
-              Set up your first home, add your subs, and let the next request
-              go straight to the trade. {onboarding.short} {trial.short}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href={signupHref} size="lg">
-                {primaryCta}
-              </Button>
-              <Button
-                href="/contact"
-                size="lg"
-                variant="secondary"
-                className="border-paper/40 text-paper hover:border-paper hover:bg-paper/10"
+      {/* 7. Price, then the trial. */}
+      <section id="price" className="scroll-mt-16 bg-ink text-paper">
+        <Container size="7xl" className="pt-[72px] sm:pt-32">
+          <h2 className={`${h2} max-w-[640px]`}>One flat price for your size</h2>
+          <p className={`${lede} max-w-[520px] text-mist`}>
+            Unlimited team and subs on every plan. Month to month, no
+            contracts.
+          </p>
+          <ul className="mt-9 flex flex-col sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+            {pricing.plans.map((plan) => (
+              <li
+                key={plan.key}
+                className="flex items-baseline justify-between border-t border-line py-[18px] sm:block sm:border-[#5c6b86] sm:pb-0 sm:pt-6"
               >
-                Ask a question
-              </Button>
-            </div>
-          </div>
+                <span className="text-lg font-medium text-[#d5dbe6] sm:block sm:text-[19px]">
+                  {plan.name}
+                </span>
+                <span className="font-display text-[40px] font-semibold leading-none tracking-[-0.03em] sm:mt-[18px] sm:block sm:text-[72px]">
+                  ${plan.price}
+                  <span className="font-sans text-base font-normal tracking-normal text-mist sm:mt-2 sm:block sm:text-[17px]">
+                    {" "}
+                    a month
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 max-w-[760px] text-base leading-normal text-mist sm:mt-8">
+            Homes means the finished homes you’re covering now. More than{" "}
+            {pricing.customAbove}?{" "}
+            <Link
+              href={demoCta.href}
+              className="font-medium text-paper underline decoration-brass decoration-2 underline-offset-4"
+            >
+              Book a demo
+            </Link>
+            . {processingShort}
+          </p>
         </Container>
       </section>
+      <ClosingCta />
     </>
+  );
+}
+
+/** The gold line that ties the card to the gutter it's about. */
+function Leader({ className }: { className: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`absolute w-[1.6px] bg-brass after:absolute after:bottom-[-5px] after:left-1/2 after:h-2.5 after:w-2.5 after:-translate-x-1/2 after:rounded-full after:bg-brass ${className}`}
+    />
+  );
+}
+
+function GutterCard({ className }: { className: string }) {
+  return (
+    <div className={`absolute ${className}`}>
+      <ScreenCard shot={screens.gutter} sizes="340px" priority />
+    </div>
   );
 }

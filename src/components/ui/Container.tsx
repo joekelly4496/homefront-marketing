@@ -9,9 +9,10 @@ export function Container({
   className?: string;
   size?: "6xl" | "7xl";
 }) {
-  const max = size === "7xl" ? "max-w-7xl" : "max-w-6xl";
+  const max =
+    size === "7xl" ? "max-w-[1320px] px-5 sm:px-10" : "max-w-6xl px-5 sm:px-8";
   return (
-    <div className={`${max} mx-auto px-4 sm:px-6 ${className}`.trim()}>
+    <div className={`${max} mx-auto ${className}`.trim()}>
       {children}
     </div>
   );
@@ -19,6 +20,6 @@ export function Container({
 
 export function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="text-sm font-medium text-tape">{children}</p>
+    <p className="text-base font-medium text-brass-dark">{children}</p>
   );
 }
