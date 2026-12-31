@@ -124,8 +124,11 @@ creates legal, carrier, or credibility exposure:
 
 | Route | Primary keyword |
 | --- | --- |
-| `/` | post-closing software for home builders |
+| `/` | home service software for builders |
 | `/features` | home builder warranty management software |
+| `/use-cases/home-service-business` | how home builders make money after closing |
+| `/use-cases/repairs-after-warranty` | charging for repairs after the builder warranty |
+| `/compare/buildertrend` | Buildertrend alternative (after closing) |
 | `/use-cases/warranty-service-requests` | punch list / service request software |
 | `/use-cases/subcontractor-management` | subcontractor management for builders |
 | `/use-cases/home-maintenance-reminders` | home maintenance reminder software for builders |

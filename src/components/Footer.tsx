@@ -10,13 +10,14 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
         { href: "/features", label: "Features" },
         { href: "/pricing", label: "Pricing" },
         { href: "/compare", label: "Compare" },
+        { href: "/compare/buildertrend", label: "Afterkey vs. Buildertrend" },
         { href: "/faq", label: "FAQ" },
-        { href: "/for-subcontractors", label: "For Subcontractors" },
-        { href: "/for-homeowners", label: "For Homeowners" },
+        { href: "/for-subcontractors", label: "For subs" },
+        { href: "/for-homeowners", label: "For homeowners" },
       ],
     },
     {
-      heading: "Use cases",
+      heading: "What it’s for",
       links: useCases.map((u) => ({
         href: `/use-cases/${u.slug}`,
         label: u.navLabel,

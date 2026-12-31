@@ -16,6 +16,8 @@ import {
   afterHours,
   dailyBrief,
   classification,
+  jobSteps,
+  earningsExample as ex,
 } from "@/lib/content";
 
 /**
@@ -66,10 +68,16 @@ What Afterkey is not:
 ${notList.map((n) => `- ${n}`).join("\n")}`,
 )}
 ${section(
-  "How callbacks run on Afterkey",
+  "How a paid job runs on Afterkey",
   `${thesis.short}
 
-${callbackPoints.map((p) => `- ${p.title}: ${p.body}`).join("\n")}
+${jobSteps.map((s, i) => `${i + 1}. ${s.title}. ${s.body}`).join("\n")}
+
+Example, not a customer result: ${ex.homes} finished homes x ${ex.jobsPerHome} paid jobs a year at each x $${ex.markup} markup per job = $${ex.yearly} a year after subcontractors are paid. Afterkey's plan for up to ${ex.planHomes} homes is $${ex.planPrice} a month ($${ex.afterkeyYearly} a year), leaving $${ex.left}. Builders set their own markup.`,
+)}
+${section(
+  "How callbacks run on Afterkey",
+  `${callbackPoints.map((p) => `- ${p.title}: ${p.body}`).join("\n")}
 
 ${afterHours.title}:
 ${afterHours.points.map((p) => `- ${p}`).join("\n")}
@@ -130,7 +138,7 @@ Matching a home's appliances to verified library entries uses no AI and is free.
 )}
 ${section(
   "Status of features",
-  `Available now: warranty and service request management, with each homeowner request sent straight to the subcontractor assigned to that trade on that home (email and a no-login job link; a text too with the SMS add-on); response-time (SLA) clocks per priority with automatic reminders to the subcontractor and escalation to the builder; after-hours handling (every request sent at once; urgent requests start their response clock immediately when the builder's after-hours setting is on, which is the default; normal requests wait for the next opening); required completion photos; warranty vs. billable classification from the home's warranty dates; paid repair work with homeowner-approved estimates charged on completion, and automatic payouts that send the subcontractor's share straight to the subcontractor's bank once linked, with the rest to the builder; the Daily Brief, a 7 AM email per builder, house by house; subcontractor insurance and license tracking; spreadsheet import of up to 1,000 homes with bulk invites; a full data export of every record, photo and document; a digital home binder for every home plus a printable branded handoff packet for closing; printable QR stickers for each home that the homeowner scans to report a problem or open the binder; "getting in" questions on every request (whether someone will be home, pets, gate or lockbox codes), shown to the assigned subcontractor only while the job is open and never sent by email or text; a Google review button shown to every homeowner after every finished job (the builder adds their Google review link; everyone is asked the same way); changing the homeowner when a home is sold (the previous owner loses access, the new owner starts with a clean portal, the builder keeps the history); an emailed sign-in code for homeowners as an alternative to a password; one manufacturer-registration list per home, built from the appliances in its binder (model and serial numbers ready to copy, assigned to the installing subcontractor or the builder's team, with reminders and the proof saved in the homeowner's binder; a person fills in the manufacturer's form, Afterkey does not submit it, and registering does not guarantee coverage); one-tap Add to Google/Apple Calendar for each scheduled visit and a calendar feed for the builder; an in-app help button on every page; the SMS and voice business line (a dedicated number per builder, two-way texting matched to requests, inbound calls forwarded to the builder; messages send under Afterkey Inc.'s carrier registration); the AI Home Binder with sourced maintenance schedules and reminders; an optional "Yes, handle it for me" offer on a maintenance reminder, which books one job at a time with the builder's subcontractor (the homeowner sees the price and puts a card or bank account on file first, or gets a price to approve, and is charged after the work is done); Ask Billie, a homeowner assistant that answers only from that home's records (on homes where the builder turns it on, with a paid AI plan); and subcontractor compliance tracking with expiration alerts and a stop-and-acknowledge gate on builder-created dispatch.`,
+  `Available now: paid jobs with the builder's markup, quoted by the subcontractor and approved by the homeowner before any work is charged; services a builder lists with a price for homeowners to request; maintenance reminders a homeowner can answer with "Yes, handle it for me", booked as one paid job at a time; warranty and service request management, with each homeowner request sent straight to the subcontractor assigned to that trade on that home (email and a no-login job link; a text too with the SMS add-on); response-time (SLA) clocks per priority with automatic reminders to the subcontractor and escalation to the builder; after-hours handling (every request sent at once; urgent requests start their response clock immediately when the builder's after-hours setting is on, which is the default; normal requests wait for the next opening); required completion photos; warranty vs. billable classification from the home's warranty dates; paid repair work with homeowner-approved estimates charged on completion, and automatic payouts that send the subcontractor's share straight to the subcontractor's bank once linked, with the rest to the builder; the Daily Brief, a 7 AM email per builder, house by house; subcontractor insurance and license tracking; spreadsheet import of up to 1,000 homes with bulk invites; a full data export of every record, photo and document; a digital home binder for every home plus a printable branded handoff packet for closing; printable QR stickers for each home that the homeowner scans to report a problem or open the binder; "getting in" questions on every request (whether someone will be home, pets, gate or lockbox codes), shown to the assigned subcontractor only while the job is open and never sent by email or text; a Google review button shown to every homeowner after every finished job (the builder adds their Google review link; everyone is asked the same way); changing the homeowner when a home is sold (the previous owner loses access, the new owner starts with a clean portal, the builder keeps the history); an emailed sign-in code for homeowners as an alternative to a password; one manufacturer-registration list per home, built from the appliances in its binder (model and serial numbers ready to copy, assigned to the installing subcontractor or the builder's team, with reminders and the proof saved in the homeowner's binder; a person fills in the manufacturer's form, Afterkey does not submit it, and registering does not guarantee coverage); one-tap Add to Google/Apple Calendar for each scheduled visit and a calendar feed for the builder; an in-app help button on every page; the SMS and voice business line (a dedicated number per builder, two-way texting matched to requests, inbound calls forwarded to the builder; messages send under Afterkey Inc.'s carrier registration); the AI Home Binder with sourced maintenance schedules and reminders; an optional "Yes, handle it for me" offer on a maintenance reminder, which books one job at a time with the builder's subcontractor (the homeowner sees the price and puts a card or bank account on file first, or gets a price to approve, and is charged after the work is done); Ask Billie, a homeowner assistant that answers only from that home's records (on homes where the builder turns it on, with a paid AI plan); and subcontractor compliance tracking with expiration alerts and a stop-and-acknowledge gate on builder-created dispatch.`,
 )}
 ${section(
   "Key pages",
@@ -140,6 +148,7 @@ ${section(
     `- ${absoluteUrl("/pricing")} — complete published pricing`,
     `- ${absoluteUrl("/faq")} — frequently asked questions`,
     `- ${absoluteUrl("/compare")} — Afterkey vs. a CRM, a spreadsheet, and an all-in-one suite`,
+    `- ${absoluteUrl("/compare/buildertrend")} — Afterkey and Buildertrend, side by side`,
     `- ${absoluteUrl("/for-subcontractors")} — the subcontractor portal`,
     ...useCases.map(
       (u) => `- ${absoluteUrl(`/use-cases/${u.slug}`)} — ${u.title}`,

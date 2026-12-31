@@ -1,17 +1,10 @@
 import Link from "next/link";
-import {
-  CheckCircle2,
-  MessageSquare,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Reveal } from "@/components/ui/Reveal";
-import { Container, SectionLabel } from "@/components/ui/Container";
+import { Check } from "lucide-react";
+import { Container } from "@/components/ui/Container";
 import { FaqList } from "@/components/ui/FaqList";
-import { StatusPill } from "@/components/ui/StatusPill";
 import { JsonLd } from "@/components/JsonLd";
+import { ClosingCta } from "@/components/site/ClosingCta";
+import { CtaPair } from "@/components/site/CtaPair";
 import { pageMetadata } from "@/lib/seo";
 import {
   graph,
@@ -20,20 +13,13 @@ import {
   webPageSchema,
 } from "@/lib/schema";
 import {
-  adLanding,
   brand,
   pricing,
-  planFor,
-  planFraming,
-  planSummary,
   commitments,
+  demoCta,
   pricingFaqs,
-  signupHref,
   trial,
-  processingLine,
-  primaryCta,
   smsStatus,
-  onboarding,
 } from "@/lib/content";
 
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
@@ -49,77 +35,24 @@ export const metadata = pageMetadata({
   path: "/pricing",
 });
 
-/** The plan cards: every published plan. The custom card follows them. */
-const planCards = pricing.plans.map((plan) => ({
-  key: plan.key,
-  name: plan.name,
-  price: money(plan.price),
-  unit: "/month",
-  description: `${plan.blurb} Up to ${plan.homes} active homes, with unlimited team members and subcontractors.`,
-}));
-
-/** Optional add-ons, on top of any plan. */
-const priceLines = [
-  {
-    price: `+ $${starterAi.price}`,
-    unit: "/month and up (optional)",
-    title: "AI plans",
-    description: `${pricing.ai.plans.map((p) => `${p.name} $${p.price} (${p.credits.toLocaleString("en-US")} credits)`).join(", ")}, or a custom plan. Reading a manual usually takes ${pricing.ai.manualCredits} credits; appliances already in the shared library are free. Over your plan, $${pricing.ai.overagePer100} per 100 credits up to a monthly cap you set (default $${pricing.ai.defaultCap}).`,
-  },
-  {
-    price: `+ $${pricing.sms.price}`,
-    unit: "/month (optional)",
-    title: "SMS add-on",
-    description: `Your own dedicated business number with ${pricing.sms.includedSegments.toLocaleString()} segments included. Additional segments are $${pricing.sms.overagePer1000} per 1,000, on a live meter with a ceiling you set.`,
-  },
-];
-
-/**
- * Illustrative bills. Arithmetic only — these are the published rates applied
- * to a home count, not a claim about what any customer pays.
- */
-const exampleBills = [
-  { homes: 15 },
-  { homes: 30 },
-  { homes: 50 },
-  { homes: 100 },
-].map(({ homes }) => {
-  // Every example row fits a published plan (all are 200 homes or fewer).
-  const plan = planFor(homes) ?? pricing.plans[pricing.plans.length - 1];
-  const core = plan.price;
-  const withAi = core + starterAi.price;
-  return {
-    homes: `${homes} active homes`,
-    plan: plan.name,
-    core: `$${core.toLocaleString()}`,
-    withAi: `$${withAi.toLocaleString()}`,
-    withBoth: `$${(withAi + pricing.sms.price).toLocaleString()}`,
-  };
-});
-
+/** On every plan. Short on purpose; /features has the detail. */
 const included = [
-  "Warranty and service request management with SLA tracking",
-  "Requests sent straight to the assigned sub, with a no-login job link",
-  "After-hours handling for urgent requests, on by default",
-  "Punch list and closeout items in the same queue",
-  "Automated email reminders, free and unmetered",
-  "A Daily Brief email every morning, house by house",
-  "Subcontractor dispatch with per-trade assignment",
-  "Day-of arrival tracking and subcontractor ratings",
-  "Subcontractor cost intelligence across every home",
-  "Compliance document tracking with expiration reminders",
-  "Compliance gating on dispatch, with logged overrides",
-  "White-labeled homeowner experience — your logo, colors, and name",
-  "Homeowner portal — requests, status, messaging, history",
-  "Warranty vs. billable classification: you decide, the homeowner approves any price",
-  "Paid repairs with your markup, settled to your account; mark check or cash payments paid with an emailed receipt",
-  "Two-way messaging with homeowners and subs, ticket or general",
-  "Subcontractor portal — jobs, photo updates, documents",
-  "AI Home Binder with cited maintenance schedules",
-  "Shared appliance library — reused models are always free",
-  "Photo documentation on every request",
-  "Spreadsheet import of up to 1,000 homes, and a full data export any time",
-  "Unlimited team members and subcontractors on every plan",
+  "Paid jobs, with your markup on them",
+  "The payment split between you and your sub",
+  "Services homeowners can request, at your price",
+  "Maintenance reminders with “Yes, handle it for me”",
+  "A homeowner portal with your name, logo and colors",
+  "Callbacks sent straight to the sub, with a deadline",
+  "Reminders to the sub, and a heads-up to you",
+  "Urgent requests handled after hours",
+  "Job links for subs, with no app and no login",
+  "Photos on every finished job",
+  "Subs’ insurance and license dates tracked",
+  "A home binder with appliances and warranties",
+  "QR stickers for each home",
+  "A summary email every morning",
+  "Unlimited team members and subs",
+  "Import homes from a spreadsheet, and export everything any time",
 ];
 
 export default function PricingPage() {
@@ -129,464 +62,237 @@ export default function PricingPage() {
     faqPageSchema(pricingFaqs),
   ]);
 
+  const h2 =
+    "text-balance text-[34px] font-semibold leading-[1.05] text-ink sm:text-[46px]";
+
   return (
     <>
       <JsonLd data={pageGraph} />
 
-      {/* 1 — Hero */}
-      <section className="border-b border-slate-200 bg-white">
-        <Container className="py-16 sm:py-20">
-          <Reveal className="mx-auto max-w-3xl text-center">
-            <SectionLabel>Pricing</SectionLabel>
-            <h1 className="mt-3 text-balance text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-              Plans by size. Published prices. No quote calls.
-            </h1>
-            <p className="mt-5 text-lg text-slate-600">
-              Afterkey is one flat monthly price for the number of active
-              homes you cover: {planSummary}. Unlimited team members and
-              unlimited subcontractors are on every plan, there is no per-user
-              fee, and nothing is billed per home. Your rate is locked for 24
-              months. The markup you
-              charge your homeowners on a repair is yours — Afterkey never
-              sets it, and there is no platform fee on their payments.
-            </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button href={signupHref} size="lg">
-                {primaryCta}
-              </Button>
-              <a
-                href="#included"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+      {/* 1. The prices, first thing on the page. */}
+      <section className="overflow-hidden bg-ink text-paper">
+        <Container size="7xl" className="pb-16 pt-14 sm:pb-24 sm:pt-20">
+          <p className="text-base font-medium text-brass">Pricing</p>
+          <h1 className="mt-3 max-w-3xl text-balance text-[42px] font-semibold leading-[1] sm:text-[64px]">
+            One flat price for your size
+          </h1>
+          <p className="mt-5 max-w-[560px] text-pretty text-lg leading-normal text-mist sm:text-xl">
+            Pick the plan that fits the number of finished homes you’re covering
+            now. Unlimited team and subs on every plan.
+          </p>
+          <h2 className="sr-only">Plans</h2>
+          <ul className="mt-10 flex flex-col sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+            {pricing.plans.map((plan) => (
+              <li
+                key={plan.key}
+                className="border-t border-line py-[18px] sm:border-[#5c6b86] sm:pb-0 sm:pt-6"
               >
-                See everything included ↓
-              </a>
-            </div>
-            <p className="mt-5 text-sm text-slate-500">{trial.short}</p>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* 2 — The price */}
-      <section className="py-16 sm:py-20">
-        <Container size="6xl">
-          <Reveal>
-            <h2 className="sr-only">Plans</h2>
-            <ul className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-              {planCards.map((plan) => (
-                <li key={plan.key}>
-                  <Card className="flex h-full flex-col p-6">
-                    <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-                      {plan.name}
-                    </h3>
-                    <p className="mt-3">
-                      <span className="text-3xl font-semibold tracking-tight text-slate-900">
-                        {plan.price}
-                      </span>
-                      <span className="text-sm text-slate-500">
-                        {plan.unit}
-                      </span>
-                    </p>
-                    <p className="mt-3 text-sm text-slate-600">
-                      {plan.description}
-                    </p>
-                  </Card>
-                </li>
-              ))}
-              <li>
-                <Card className="flex h-full flex-col p-6">
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-                    More than {pricing.customAbove} homes
+                <div className="flex items-baseline justify-between sm:block">
+                  <h3 className="font-sans text-lg font-medium text-[#d5dbe6] sm:text-[19px]">
+                    {plan.name}
                   </h3>
-                  <p className="mt-3">
-                    <span className="text-3xl font-semibold tracking-tight text-slate-900">
-                      Custom
+                  <p className="font-display text-[40px] font-semibold leading-none tracking-[-0.03em] sm:mt-[18px] sm:text-[72px]">
+                    {money(plan.price)}
+                    <span className="font-sans text-base font-normal tracking-normal text-mist sm:mt-2 sm:block sm:text-[17px]">
+                      {" "}
+                      a month
                     </span>
                   </p>
-                  <p className="mt-3 text-sm text-slate-600">
-                    A plan set up with you for a bigger portfolio, with
-                    unlimited team members and subcontractors like every plan.
-                  </p>
-                  <p className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4 text-sm font-semibold">
-                    <a
-                      href={adLanding.bookCallUrl}
-                      className="text-brand-600 hover:text-brand-700"
-                    >
-                      Book a call
-                    </a>
-                    <Link
-                      href="/contact"
-                      className="text-brand-600 hover:text-brand-700"
-                    >
-                      Contact us
-                    </Link>
-                  </p>
-                </Card>
+                </div>
+                <p className="mt-1 text-base text-mist sm:mt-4">{plan.blurb}</p>
               </li>
-            </ul>
-            <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-relaxed text-slate-600">
-              Only active homes count toward your plan — archived homes are
-              free. Change plans any time from
-              Billing: an upgrade starts right away, and a downgrade starts
-              with your next bill if your active homes fit.
-            </p>
-          </Reveal>
-          <Reveal delay={60}>
-            <Card className="mx-auto mt-10 max-w-3xl p-6 sm:p-10">
-              <h2 className="mb-5 text-sm font-semibold uppercase tracking-wide text-slate-900">
-                Optional add-ons, on any plan
-              </h2>
-              <ul className="divide-y divide-slate-200">
-                {priceLines.map((line) => (
-                  <li
-                    key={line.title}
-                    className="flex flex-col gap-1 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-6"
-                  >
-                    <p className="w-64 shrink-0">
-                      <span className="text-3xl font-semibold tracking-tight text-slate-900">
-                        {line.price}
-                      </span>
-                      <span className="text-sm text-slate-500">
-                        {line.unit}
-                      </span>
-                    </p>
-                    <div>
-                      <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-                        {line.title}
-                      </h3>
-                      <p className="mt-1 text-base text-slate-600">
-                        {line.description}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          </Reveal>
-          <Reveal delay={70} className="mx-auto mt-6 max-w-3xl">
-            <p className="text-center text-base text-slate-600">
-              {planFraming}
-            </p>
-          </Reveal>
-          <Reveal delay={80} className="mx-auto mt-5 max-w-3xl">
-            <p className="text-center text-sm leading-relaxed text-slate-500">
-              {processingLine} Bank (ACH) is the method to steer homeowners
-              toward: roughly a third of the card rate, and the homeowner
-              never sees a processing line either way.
-            </p>
-            <p className="mt-3 text-center text-sm leading-relaxed text-slate-600">
-              <strong className="font-semibold text-slate-900">
-                {onboarding.headline}.
-              </strong>{" "}
-              {onboarding.body}
-            </p>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* 3 — Example bills */}
-      <section className="border-y border-slate-200 bg-white py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900">
-              What the plan costs at your size
-            </h2>
-            <p className="mt-4 text-base text-slate-600">
-              The published plans, matched to a home count, with the add-ons
-              on top. Nothing here is an estimate — it is the same arithmetic
-              you can do yourself.
-            </p>
-          </Reveal>
-          <Reveal delay={80} className="mx-auto mt-10 max-w-3xl">
-            <div
-              className="overflow-x-auto rounded-2xl border border-slate-200"
-              role="region"
-              aria-label="Monthly cost table"
-              tabIndex={0}
-            >
-              <table className="w-full min-w-[560px] text-left text-sm">
-                <caption className="sr-only">
-                  Monthly Afterkey cost by number of active homes, with and
-                  without the optional Starter AI plan and SMS add-on
-                </caption>
-                <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    <th scope="col" className="px-5 py-3.5">
-                      Active homes
-                    </th>
-                    <th scope="col" className="px-5 py-3.5">
-                      Your plan
-                    </th>
-                    <th scope="col" className="px-5 py-3.5">
-                      + {starterAi.name} AI plan
-                    </th>
-                    <th scope="col" className="px-5 py-3.5">
-                      + AI and SMS
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 bg-white">
-                  {exampleBills.map((row) => (
-                    <tr key={row.homes}>
-                      <th
-                        scope="row"
-                        className="px-5 py-4 text-left font-medium text-slate-900"
-                      >
-                        {row.homes}
-                        <span className="block text-xs font-normal text-slate-500">
-                          {row.plan} plan
-                        </span>
-                      </th>
-                      <td className="px-5 py-4 text-slate-600">{row.core}</td>
-                      <td className="px-5 py-4 text-slate-600">{row.withAi}</td>
-                      <td className="px-5 py-4 text-slate-600">
-                        {row.withBoth}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-4 text-xs text-slate-500">
-              Per month, before any AI or SMS overage. Only homes you’re
-              actively serving count toward your plan — archived homes are
-              free.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* 4 — What's included */}
-      <section id="included" className="scroll-mt-20 py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900">
-              Every plan. Everything in it.
-            </h2>
-            <p className="mt-4 text-base text-slate-600">
-              There is no upsell tier. Everything below is on every plan; the
-              plans differ only by how many active homes they cover.
-            </p>
-          </Reveal>
-          <Reveal delay={80} className="mx-auto mt-10 max-w-3xl">
-            <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              {included.map((item) => (
-                <li key={item} className="flex gap-2.5">
-                  <CheckCircle2
-                    className="mt-0.5 h-5 w-5 shrink-0 text-brand-600"
-                    aria-hidden="true"
-                  />
-                  <span className="text-sm text-slate-600">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* 5 — Add-on detail */}
-      <section className="border-y border-slate-200 bg-white py-20 sm:py-24">
-        <Container size="6xl">
-          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-            <Reveal>
-              <Card className="h-full p-8">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
-                  <Sparkles className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
-                    AI plans
-                  </h2>
-                  <StatusPill status="live" />
-                </div>
-                <p className="mt-3 text-base text-slate-600">
-                  One flat monthly plan with credits included, not a per-home
-                  charge:{" "}
-                  {pricing.ai.plans
-                    .map((p) => `${p.name} $${p.price} for ${p.credits.toLocaleString("en-US")} credits`)
-                    .join(", ")}
-                  , or a custom plan for bigger builders. Credits follow the
-                  work: reading a manual usually takes {pricing.ai.manualCredits}{" "}
-                  credits, and building and checking a typical home’s maintenance schedule{" "}
-                  {pricing.ai.planCredits}. Appliances already in the shared
-                  library cost nothing.
-                </p>
-                <p className="mt-3 text-base text-slate-600">
-                  Your usage page shows credits used, what used them, and when
-                  they reset. Over your plan, credits are $
-                  {pricing.ai.overagePer100} per 100, up to a monthly cap you
-                  set (default ${pricing.ai.defaultCap}), with alerts at 80%,
-                  100% and the cap. Upgrade any time and it starts right away;
-                  downgrades start next month. Without a plan you still get{" "}
-                  {pricing.ai.freeCredits} free credits a month, about one
-                  manual read.
-                </p>
-              </Card>
-            </Reveal>
-
-            <Reveal delay={80}>
-              <Card className="h-full p-8">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
-                  <MessageSquare className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
-                    The SMS add-on
-                  </h2>
-                  <StatusPill
-                    status={smsStatus === "live" ? "live" : "coming-soon"}
-                  />
-                </div>
-                <p className="mt-3 text-base text-slate-600">
-                  ${pricing.sms.price}/month for your own dedicated business
-                  number, including{" "}
-                  {pricing.sms.includedSegments.toLocaleString()} segments.
-                  Job texts to your subs, urgent after-hours alerts to your
-                  escalation phone, day-of coordination, maintenance
-                  reminders, and inbound calls forwarded to you.
-                </p>
-                <p className="mt-3 text-base text-slate-600">
-                  Additional segments are ${pricing.sms.overagePer1000} per
-                  1,000, tracked on a live meter with a ceiling you control. You
-                  get alerts as you approach your included volume — no surprise
-                  bills.
-                </p>
-                <p className="mt-3 text-sm text-slate-500">
-                  Messages currently send under {brand.legalName}’s carrier
-                  registration. Per-builder branded sender identity is planned;
-                  your dedicated number is yours either way.
-                </p>
-              </Card>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
-
-      {/* 6 — The 30-day free trial */}
-      <section className="pb-4 sm:pb-8">
-        <Container size="6xl">
-          <Reveal>
-            <Card className="mx-auto max-w-3xl border-emerald-200 bg-emerald-50/60 p-8 sm:p-10">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-                  <ShieldCheck className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <div>
-                  <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
-                    {trial.headline}
-                  </h2>
-                  <p className="mt-3 text-base leading-relaxed text-slate-700">
-                    {trial.body}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    {trial.fine} We email you 7 days and 1 day before your
-                    trial ends. {trial.firstCharge}
-                  </p>
-                  <p className="mt-4 text-base leading-relaxed text-slate-700">
-                    Your rate is locked for 24 months from your first
-                    charge. After that,
-                    any increase comes with 60 days’ notice and applies at
-                    your next billing cycle — never mid-term, never
-                    retroactive.
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                    Use the month on your real homes, not a sandbox: load
-                    your open warranty homes, add your subs, and let the next
-                    callback go straight to the trade. If it isn’t earning its
-                    keep, close your account from Billing before day 31.
-                  </p>
-                </div>
-              </div>
-            </Card>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* 7 — The seven commitments (anchor target for the home page band) */}
-      <section id="commitments" className="scroll-mt-24 py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <SectionLabel>Published commitments</SectionLabel>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
-              Seven things we put in writing
-            </h2>
-          </Reveal>
-          {/* Centered wrap, not a grid: seven cards never fill 2 or 3
-              columns evenly — this way the short last row centers. */}
-          <div className="mt-12 flex flex-wrap justify-center gap-6">
-            {commitments.map((c, i) => (
-              <Reveal
-                key={c.title}
-                delay={(i % 3) * 80}
-                className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
-              >
-                <Card className="h-full p-6">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
-                    <c.icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-4 text-base font-semibold text-slate-900">
-                    {c.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-slate-600">
-                    {c.description}
-                  </p>
-                </Card>
-              </Reveal>
             ))}
+          </ul>
+          <p className="mt-8 max-w-[760px] text-base leading-normal text-mist">
+            More than {pricing.customAbove} homes?{" "}
+            <Link
+              href={demoCta.href}
+              className="font-medium text-paper underline decoration-brass decoration-2 underline-offset-4"
+            >
+              Book a demo
+            </Link>{" "}
+            and we’ll set up a plan with you. Archived homes are free and don’t
+            count.
+          </p>
+          <CtaPair className="mt-9" />
+          <p className="mt-5 max-w-[620px] text-base leading-normal text-mist">
+            {trial.short} Month to month, no contracts.
+          </p>
+        </Container>
+      </section>
+
+      {/* 2. What homeowners' payments cost. */}
+      <section className="bg-paper">
+        <Container
+          size="7xl"
+          className="grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16"
+        >
+          <div className="lg:col-span-5">
+            <h2 className={h2}>No platform fee on your jobs</h2>
+          </div>
+          <div className="lg:col-span-7">
+            <p className="max-w-[640px] text-pretty text-lg leading-relaxed text-slate-700 sm:text-xl sm:leading-relaxed">
+              When a homeowner pays for a job, the only cost is processing. You
+              set your own markup, and we don’t take a piece of it.
+            </p>
+            <dl className="mt-8 grid max-w-[640px] grid-cols-2 gap-8">
+              <div className="border-t-2 border-ink pt-5">
+                <dt className="text-lg text-slate-600">Paid by bank</dt>
+                <dd className="mt-2 font-display text-[40px] font-semibold leading-none tracking-[-0.03em] text-ink sm:text-[52px]">
+                  {pricing.processing.bankPercent}%
+                </dd>
+              </div>
+              <div className="border-t-2 border-ink pt-5">
+                <dt className="text-lg text-slate-600">Paid by card</dt>
+                <dd className="mt-2 font-display text-[40px] font-semibold leading-none tracking-[-0.03em] text-ink sm:text-[52px]">
+                  {pricing.processing.cardPercent}%
+                  <span className="text-2xl sm:text-3xl">
+                    {" "}
+                    + {pricing.processing.cardFixedCents}¢
+                  </span>
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-6 max-w-[640px] text-base leading-normal text-slate-600">
+              Those are Afterkey’s all-in rates and include every Stripe
+              processing and payout fee.
+            </p>
           </div>
         </Container>
       </section>
 
-      {/* 8 — FAQ */}
-      <section
-        id="faq"
-        className="scroll-mt-24 border-t border-slate-200 bg-white py-20 sm:py-24"
-      >
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900">
-              Pricing questions
-            </h2>
-          </Reveal>
-          <Reveal delay={80} className="mx-auto mt-10 max-w-3xl">
-            <FaqList faqs={pricingFaqs} />
-            <p className="mt-6 text-center text-sm text-slate-600">
-              Looking for something else?{" "}
+      {/* 3. Everything in every plan */}
+      <section id="included" className="scroll-mt-20 bg-drywall">
+        <Container size="7xl" className="py-16 sm:py-24">
+          <h2 className={`${h2} max-w-[640px]`}>Every plan has everything</h2>
+          <p className="mt-4 max-w-[560px] text-lg leading-normal text-slate-600">
+            The plans differ only by how many homes they cover.
+          </p>
+          <ul className="mt-10 grid gap-x-12 sm:grid-cols-2">
+            {included.map((item) => (
+              <li
+                key={item}
+                className="flex gap-3.5 border-t border-rule py-4 text-lg leading-snug text-ink"
+              >
+                <Check
+                  className="mt-0.5 h-5 w-5 shrink-0 text-brass-dark"
+                  aria-hidden="true"
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* 4. Add-ons */}
+      <section className="bg-paper">
+        <Container size="7xl" className="py-16 sm:py-24">
+          <h2 className={h2}>Two optional add-ons</h2>
+          <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-16">
+            <div className="border-t-2 border-ink pt-6">
+              <h3 className="text-2xl font-semibold tracking-[-0.02em] text-ink">
+                Texting
+              </h3>
+              <p className="mt-2 text-lg text-slate-600">
+                <span className="font-semibold text-ink">
+                  ${pricing.sms.price} a month
+                </span>
+                {smsStatus === "live" ? "" : " (coming soon)"}
+              </p>
+              <p className="mt-4 text-lg leading-normal text-slate-600">
+                Your own business number for texting homeowners and subs, with
+                calls forwarded to you. It includes{" "}
+                {pricing.sms.includedSegments.toLocaleString("en-US")} text
+                segments. After that it’s ${pricing.sms.overagePer1000} per
+                1,000, with a limit you set.
+              </p>
+              <p className="mt-4 text-base leading-normal text-slate-600">
+                Texts send under {brand.legalName}’s carrier registration. Email
+                is free, always.
+              </p>
+            </div>
+            <div className="border-t-2 border-ink pt-6">
+              <h3 className="text-2xl font-semibold tracking-[-0.02em] text-ink">
+                AI plans
+              </h3>
+              <p className="mt-2 text-lg text-slate-600">
+                <span className="font-semibold text-ink">
+                  From ${starterAi.price} a month
+                </span>
+              </p>
+              <p className="mt-4 text-lg leading-normal text-slate-600">
+                AI reads a home’s manuals and drafts its maintenance schedule
+                for you to check, with a source on every line. Reading a manual
+                usually takes {pricing.ai.manualCredits} credits.
+              </p>
+              <dl className="mt-5">
+                {pricing.ai.plans.map((p) => (
+                  <div
+                    key={p.name}
+                    className="flex justify-between border-t border-rule py-3 text-lg"
+                  >
+                    <dt className="text-ink">
+                      {p.name}, ${p.price} a month
+                    </dt>
+                    <dd className="text-slate-600">
+                      {p.credits.toLocaleString("en-US")} credits
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-base leading-normal text-slate-600">
+                Every builder gets {pricing.ai.freeCredits} free credits a month
+                without a plan. Past a plan, it’s ${pricing.ai.overagePer100}{" "}
+                per 100 credits, up to a monthly cap you set (${pricing.ai.defaultCap}{" "}
+                to start).
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 5. The commitments (anchor: /pricing#commitments) */}
+      <section id="commitments" className="scroll-mt-20 bg-drywall">
+        <Container
+          size="7xl"
+          className="grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16"
+        >
+          <div className="lg:col-span-5">
+            <h2 className={h2}>Seven things we put in writing</h2>
+          </div>
+          <div className="lg:col-span-7">
+            <FaqList
+              faqs={commitments.map((c) => ({ q: c.title, a: c.description }))}
+            />
+          </div>
+        </Container>
+      </section>
+
+      {/* 6. FAQ */}
+      <section id="faq" className="scroll-mt-20 bg-paper">
+        <Container
+          size="7xl"
+          className="grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16"
+        >
+          <div className="lg:col-span-5">
+            <h2 className={h2}>Pricing questions</h2>
+            <p className="mt-5 text-base">
               <Link
                 href="/faq"
-                className="font-semibold text-brand-600 hover:text-brand-700"
+                className="font-semibold text-ink underline decoration-brass decoration-2 underline-offset-4 hover:decoration-ink"
               >
-                Read the full FAQ
+                All questions
               </Link>
-              .
             </p>
-          </Reveal>
+          </div>
+          <div className="lg:col-span-7">
+            <FaqList faqs={pricingFaqs} />
+          </div>
         </Container>
       </section>
 
-      {/* 9 — Footer CTA */}
-      <section className="py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-              Try it on a real home
-            </h2>
-            <p className="mt-4 text-balance text-lg text-slate-600">
-              No contracts, no per-user fees, no termination fees, a 24-month
-              rate lock, and no sales call required — though we are happy to
-              walk you through it.
-            </p>
-            <p className="mt-3 text-sm text-slate-500">{trial.short}</p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button href={signupHref} size="lg">
-                {primaryCta}
-              </Button>
-              <Button href="/contact" size="lg" variant="secondary">
-                Ask a question
-              </Button>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <ClosingCta />
     </>
   );
 }

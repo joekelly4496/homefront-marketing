@@ -3,7 +3,8 @@ import { Container } from "@/components/ui/Container";
 import { AdVideo } from "@/components/AdVideo";
 import { TrackedCta } from "@/components/TrackedCta";
 import { StickyCta } from "@/components/StickyCta";
-import { RequestFlow } from "@/components/mockups/RequestFlow";
+import { PaidJobSteps } from "@/components/site/PaidJobSteps";
+import { HouseArt } from "@/components/site/HouseArt";
 import { LandingFooter } from "@/components/LandingFooter";
 import { pageMetadata } from "@/lib/seo";
 import {
@@ -11,9 +12,9 @@ import {
   trial,
   pricing,
   primaryCta,
+  demoCta,
   signupHref,
   thesis,
-  steps,
 } from "@/lib/content";
 
 /**
@@ -22,68 +23,55 @@ import {
  * navigation. Promise, video, one decision.
  */
 export const metadata = pageMetadata({
-  title: "Callbacks handled under your brand",
+  title: "Turn your subs into your own home service business",
   description:
-    `Homeowner requests go straight to the sub for that trade, with photos and a response clock, under your name. From $${pricing.startingPrice}/month for up to ${pricing.plans[0].homes} active homes.`,
+    `Homeowners book the work through you, your subs do it, and you earn on every paid job. From $${pricing.startingPrice}/month for up to ${pricing.plans[0].homes} active homes.`,
   path: adLanding.path,
   noIndex: true,
 });
 
-const videoTitle = "What happens after closing";
+const videoTitle = "Watch one callback, start to finish";
 
 type Cta = { href: string; label: string; cta: string };
 
-/** The two choices plus the trial line. Shown under the promise (so nobody
- * has to scroll to act) and again after the walkthrough. */
-function Decision({
-  primary,
-  secondary,
-  trialFirst,
-}: {
-  primary: Cta;
-  secondary: Cta;
-  trialFirst: boolean;
-}) {
+/** The two choices. Shown under the promise (so nobody has to scroll to act)
+ * and again at the end. */
+function Decision({ primary, secondary }: { primary: Cta; secondary: Cta }) {
   return (
-    <>
-      <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <TrackedCta
-          href={primary.href}
-          cta={primary.cta}
-          className={buttonVariants({ size: "lg", className: "w-full sm:w-auto" })}
-        >
-          {primary.label}
-        </TrackedCta>
-        <TrackedCta
-          href={secondary.href}
-          cta={secondary.cta}
-          className="inline-flex min-h-11 items-center text-sm font-semibold text-paper underline decoration-brass decoration-2 underline-offset-4 hover:text-brass sm:ml-4"
-        >
-          {secondary.label}
-        </TrackedCta>
-      </div>
-      {trialFirst && (
-        <p className="mx-auto mt-2 max-w-xl text-sm text-slate-400">{trial.short}</p>
-      )}
-    </>
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <TrackedCta
+        href={primary.href}
+        cta={primary.cta}
+        className={buttonVariants({ size: "lg" })}
+      >
+        {primary.label}
+      </TrackedCta>
+      <TrackedCta
+        href={secondary.href}
+        cta={secondary.cta}
+        className={buttonVariants({ size: "lg", variant: "outline" })}
+      >
+        {secondary.label}
+      </TrackedCta>
+    </div>
   );
 }
 
 type Props = { searchParams: Promise<{ offer?: string | string[] }> };
 
 export default async function AdLandingPage({ searchParams }: Props) {
-  // Paid ads: every call goes through the qualifier first; signup is the
-  // shortcut for builders who already know they want it. The Instagram bio's
-  // trial link (/trial -> ?offer=trial) flips it: the trial is the button.
+  // Paid ads: the demo (through the three questions) is the main button and
+  // the trial is the second one. The Instagram bio's trial link
+  // (/trial -> ?offer=trial) flips them.
   const trialFirst = (await searchParams).offer === "trial";
   const book: Cta = {
-    href: `${adLanding.path}/book`,
-    label: trialFirst ? "Or book a 15-minute call" : "Book a 15-minute call",
+    href: demoCta.href,
+    label: demoCta.label,
     cta: "book_call",
   };
   const signup: Cta = {
     href: signupHref,
-    label: trialFirst ? "Start your free 30-day trial" : `Or ${primaryCta.toLowerCase()} now`,
+    label: primaryCta,
     cta: "signup",
   };
   const primary = trialFirst ? signup : book;
@@ -91,71 +79,96 @@ export default async function AdLandingPage({ searchParams }: Props) {
 
   return (
     <>
-      <section className="bg-ink text-paper">
-        <Container size="6xl" className="pb-16 pt-8 sm:pb-24 sm:pt-16">
-          {/* The promise */}
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-medium text-brass">
+      {/* The promise */}
+      <section className="relative overflow-hidden bg-ink text-paper">
+        <HouseArt
+          priority
+          className="absolute bottom-0 left-[60%] hidden w-[max(600px,50vw)] lg:block"
+        />
+        <Container
+          size="7xl"
+          className="relative pb-14 pt-10 sm:pb-20 sm:pt-16 lg:min-h-[600px]"
+        >
+          <div className="max-w-[690px] lg:max-w-[56%]">
+            <p className="text-base font-medium text-brass">
               For home builders and remodelers
             </p>
-            <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="mt-3.5 text-balance text-[clamp(2.65rem,12vw,4rem)] font-semibold leading-[.98] lg:text-[clamp(3.2rem,5.2vw,4.75rem)]">
               {thesis.headline}
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-balance text-base leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
+            <p className="mt-5 max-w-[500px] text-pretty text-lg leading-normal text-mist sm:text-xl">
               {thesis.subhead}
             </p>
-            <div id="lp-top-cta" className="mt-6 sm:mt-8">
-              <Decision primary={primary} secondary={secondary} trialFirst={trialFirst} />
+            <div id="lp-top-cta" className="mt-7">
+              <Decision primary={primary} secondary={secondary} />
+            </div>
+            <p className="mt-[18px] max-w-[500px] text-base text-mist">
+              {trialFirst
+                ? trial.short
+                : `From $${pricing.startingPrice} a month. No contracts.`}
+            </p>
+          </div>
+        </Container>
+        <div className="h-0.5 bg-[#8593ac]" />
+      </section>
+
+      {/* One paid job, in real screens */}
+      <section className="bg-paper">
+        <Container size="7xl" className="py-16 sm:py-28">
+          <h2 className="text-balance text-[38px] font-semibold leading-[1.02] text-ink sm:text-[56px]">
+            One paid job, start to finish
+          </h2>
+          <p className="mt-[18px] max-w-[620px] text-lg leading-normal text-slate-600 sm:text-xl">
+            Say a homeowner wants two outlets on the patio, a year after
+            closing.
+          </p>
+          <PaidJobSteps className="mt-10 sm:mt-14" />
+          <p className="mt-9 text-[15px] text-slate-600 sm:text-base">
+            Real screens from the app, using our made-up demo company, Harbor
+            Ridge Homes.
+          </p>
+        </Container>
+      </section>
+
+      {/* Callbacks, with the video that shows one */}
+      <section className="bg-ink text-paper">
+        <Container size="7xl" className="py-16 sm:py-28">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="lg:col-span-5">
+              <h2 className="text-balance text-[38px] font-semibold leading-[1.02] sm:text-[52px]">
+                Callbacks are covered too
+              </h2>
+              <p className="mt-[18px] max-w-[460px] text-lg leading-normal text-mist sm:text-xl">
+                A leak under the sink goes straight to your plumber, with
+                photos and a deadline. Warranty repairs stay free for the
+                homeowner.
+              </p>
+            </div>
+            <div className="lg:col-span-7">
+              <AdVideo
+                url={adLanding.videoUrl}
+                poster={adLanding.videoPoster}
+                title={videoTitle}
+                duration={adLanding.videoDuration}
+                fallback={null}
+              />
             </div>
           </div>
 
-          {/* The video — or, until it exists, the walkthrough it will show */}
-          <div className="mx-auto mt-10 max-w-4xl sm:mt-12">
-            <AdVideo
-              url={adLanding.videoUrl}
-              poster={adLanding.videoPoster}
-              title={videoTitle}
-              duration={adLanding.videoDuration}
-              fallback={
-                <div className="grid items-center gap-8 rounded-[6px] bg-paper/[0.04] p-6 ring-1 ring-paper/10 sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
-                  <RequestFlow className="mx-auto w-full max-w-md" />
-                  <ol className="space-y-6 text-left">
-                    {steps.map((step, i) => (
-                      <li key={step.title} className="flex gap-4">
-                        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] bg-brass text-sm font-semibold text-ink">
-                          {i + 1}
-                        </span>
-                        <div>
-                          <h2 className="text-base font-semibold text-paper">
-                            {step.title}
-                          </h2>
-                          <p className="mt-1 text-sm leading-relaxed text-slate-300">
-                            {step.description}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              }
-            />
-          </div>
-
           {/* The decision */}
-          <div className="mx-auto mt-10 max-w-3xl text-center sm:mt-12">
-            <Decision primary={primary} secondary={secondary} trialFirst={false} />
-            <ul className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-slate-300">
-              <li className="tabular-nums">
-                <span className="font-semibold text-paper">
-                  From ${pricing.startingPrice}/month
-                </span>{" "}
-                for up to {pricing.plans[0].homes} active homes
-              </li>
-              <li className="border-l border-paper/25 pl-5">No contracts</li>
-            </ul>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-slate-400">
-              One flat price for your size, so a quiet spec home never runs up
-              the bill. {trial.short}
+          <div className="mt-16 border-t border-line pt-12 sm:mt-24 sm:pt-16">
+            <h2 className="text-[38px] font-semibold leading-[1.02] text-brass sm:text-[56px]">
+              {trial.headline}
+            </h2>
+            <p className="mt-[18px] max-w-[620px] text-lg leading-normal text-[#d5dbe6] sm:text-xl">
+              {trial.body}
+            </p>
+            <div className="mt-7">
+              <Decision primary={primary} secondary={secondary} />
+            </div>
+            <p className="mt-5 max-w-[620px] text-[15px] leading-normal text-mist">
+              From ${pricing.startingPrice} a month for up to{" "}
+              {pricing.plans[0].homes} active homes. {trial.fine}
             </p>
           </div>
         </Container>

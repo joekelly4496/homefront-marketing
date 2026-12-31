@@ -6,8 +6,8 @@ import { brand } from "@/lib/content";
 export function LandingFooter() {
   return (
     <footer className="bg-ink">
-      <Container size="6xl" className="border-t border-paper/10 py-6">
-        <p className="text-center text-xs text-slate-400">
+      <Container size="6xl" className="border-t border-line py-6">
+        <p className="text-center text-xs text-mist">
           © {new Date().getFullYear()} {brand.legalName} ·{" "}
           <Link href="/privacy" className="hover:text-paper">
             Privacy
