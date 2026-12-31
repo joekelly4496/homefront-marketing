@@ -50,17 +50,15 @@ export const questions: Question[] = [
 export type Answers = Partial<Record<QuestionId, string>>;
 
 /**
- * qualified: a builder or remodeler handing over 5+ homes a year → contact step, then the calendar.
+ * qualified: any builder or remodeler, whatever the size (owner decision, Dec 31 2026) → contact step, then the calendar.
  * sub: trades use Afterkey free through their builder → the subs page.
- * small: a builder or remodeler under 5 a year → self-serve signup, no call.
  * other: neither a builder nor a remodeler → self-serve signup, no call.
  */
-export type Fit = "qualified" | "sub" | "small" | "other";
+export type Fit = "qualified" | "sub" | "other";
 
 export function assessFit(answers: Answers): Fit {
   if (answers.role === "sub") return "sub";
   if (answers.role !== "builder" && answers.role !== "remodeler") return "other";
-  if (answers.homes === "under-5") return "small";
   return "qualified";
 }
 

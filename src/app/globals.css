@@ -5,41 +5,48 @@
   --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-display), var(--font-body), system-ui, sans-serif;
 
-  /* The "punch list" palette — see .claude/skills/marketing-grade-web/references/brands/afterkey.md */
-  --color-ink: #1a2332;
-  --color-paper: #faf8f4;
-  --color-drywall: #e8e4dc;
-  --color-brass: #b08d42;
-  --color-brass-dark: #8f7134;
-  --color-tape: #3a5a80;
-  --color-tape-dark: #2f4a6a;
+  /* The palette (owner decision, Dec 31 2026): midnight, navy, gold, off-white.
+     No blue. See .claude/skills/marketing-grade-web/references/brands/afterkey.md */
+  --color-ink: #0c131f; /* midnight: dark grounds and text */
+  --color-panel: #1a2332; /* navy: panels and the footer */
+  --color-paper: #f6f7f9;
+  --color-drywall: #e6e9ef;
+  --color-rule: #cbd2de; /* hairlines on light grounds */
+  --color-line: #33415c; /* hairlines on dark grounds */
+  --color-mist: #aeb8c9; /* secondary text on dark grounds */
+  --color-brass: #d3ae62; /* gold, on dark grounds and the main button */
+  --color-brass-dark: #86671f; /* gold for text and marks on light grounds */
+  /* tape was the old painter's-tape blue. The name stays so older call sites
+     keep working; it is navy now. */
+  --color-tape: #1a2332;
+  --color-tape-dark: #0c131f;
 
-  /* brand-* is the Tape blue scale, so existing brand-600 links and UI details land on Tape */
-  --color-brand-50: #f2f5f9;
-  --color-brand-100: #e3e9f1;
-  --color-brand-200: #c5d1e0;
-  --color-brand-300: #9db0c8;
-  --color-brand-400: #6f8aab;
-  --color-brand-500: #4d6e94;
-  --color-brand-600: #3a5a80;
-  --color-brand-700: #2f4a6a;
-  --color-brand-800: #263c56;
-  --color-brand-900: #1e3045;
-  --color-brand-950: #1a2332;
+  /* brand-* is a navy scale (it used to be blue) */
+  --color-brand-50: #f6f7f9;
+  --color-brand-100: #e6e9ef;
+  --color-brand-200: #cbd2de;
+  --color-brand-300: #aeb8c9;
+  --color-brand-400: #8593ac;
+  --color-brand-500: #4c5a73;
+  --color-brand-600: #1a2332;
+  --color-brand-700: #0c131f;
+  --color-brand-800: #0c131f;
+  --color-brand-900: #0c131f;
+  --color-brand-950: #0c131f;
 
-  /* slate-* is re-tuned to warm greys between Site paper and Ink, so every
-     existing page reads in the palette instead of cool default grey */
-  --color-slate-50: #faf8f4;
-  --color-slate-100: #f1eee8;
-  --color-slate-200: #e8e4dc;
-  --color-slate-300: #d3cec4;
-  --color-slate-400: #9a958c;
-  --color-slate-500: #6e6a63;
-  --color-slate-600: #4f4c46;
-  --color-slate-700: #3a3934;
-  --color-slate-800: #262a33;
-  --color-slate-900: #1a2332;
-  --color-slate-950: #121821;
+  /* slate-* sits between off-white and midnight, so every page reads in
+     the palette */
+  --color-slate-50: #f6f7f9;
+  --color-slate-100: #eef0f4;
+  --color-slate-200: #dde2ea;
+  --color-slate-300: #c3cad7;
+  --color-slate-400: #8593ac;
+  --color-slate-500: #5c6779;
+  --color-slate-600: #4a5567;
+  --color-slate-700: #38435a;
+  --color-slate-800: #233049;
+  --color-slate-900: #0c131f;
+  --color-slate-950: #080d16;
 }
 
 :root {
@@ -63,9 +70,13 @@ h3 {
   font-family: var(--font-display);
 }
 
-/* One photographer, not twelve: a shared grade on all photography */
-.photo {
-  filter: saturate(0.92) contrast(1.03);
+/* Headlines are set tight, the way the logo is */
+h1 {
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  letter-spacing: -0.03em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -85,7 +96,7 @@ h3 {
 
 /* Visible, on-brand focus rings */
 :focus-visible {
-  outline: 2px solid var(--color-tape);
+  outline: 2px solid var(--color-brass);
   outline-offset: 2px;
   border-radius: 4px;
 }

@@ -1,19 +1,15 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { IconBox } from "@/components/ui/IconBox";
-import { Reveal } from "@/components/ui/Reveal";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
+import { ClosingCta } from "@/components/site/ClosingCta";
 import { pageMetadata } from "@/lib/seo";
 import { graph, breadcrumbSchema, webPageSchema } from "@/lib/schema";
-import { useCases, signupHref, primaryCta } from "@/lib/content";
+import { useCases } from "@/lib/content";
 
 const title = "Use Cases for Home Builders";
 const description =
-  "How residential builders use Afterkey: warranty and service requests, subcontractor management, maintenance reminders, and the homeowner portal.";
+  "How home builders and remodelers use Afterkey: paid jobs after closing, repairs past the warranty, callbacks, subs, maintenance reminders and the homeowner portal.";
 
 export const metadata = pageMetadata({
   title,
@@ -33,63 +29,33 @@ export default function UseCasesPage() {
 
       <PageHeader
         eyebrow="Use cases"
-        title="Four jobs builders hand to Afterkey"
-        subtitle="Post-closing is really four workloads that all run at once. Each page below covers one of them in depth — the problem, how Afterkey handles it, and the questions builders ask before they switch."
+        title="What builders use Afterkey for"
+        subtitle="Paid work on homes you’ve finished, callbacks, your subs, and everything the homeowner needs from you. It’s all on every plan."
       />
 
-      <section className="py-20 sm:py-24">
-        <Container>
-          <div className="grid gap-6 md:grid-cols-2">
-            {useCases.map((useCase, i) => (
-              <Reveal key={useCase.slug} delay={(i % 2) * 70}>
-                <Link
-                  href={`/use-cases/${useCase.slug}`}
-                  className="group block h-full"
-                >
-                  <Card interactive className="flex h-full flex-col p-6 sm:p-8">
-                    <IconBox icon={useCase.icon} accent={useCase.accent} />
-                    <h2 className="mt-5 text-xl font-semibold text-slate-900">
-                      {useCase.title}
-                    </h2>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                      {useCase.lede}
-                    </p>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:text-brand-700">
-                      Read more
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </Card>
-                </Link>
-              </Reveal>
+      <section className="bg-paper">
+        <Container size="7xl" className="py-16 sm:py-24">
+          <ul className="grid gap-x-16 gap-y-12 md:grid-cols-2">
+            {useCases.map((useCase) => (
+              <li key={useCase.slug} className="border-t-2 border-ink pt-6">
+                <h2 className="text-[26px] font-semibold leading-tight text-ink sm:text-[32px]">
+                  <Link
+                    href={`/use-cases/${useCase.slug}`}
+                    className="underline decoration-transparent decoration-2 underline-offset-[6px] hover:decoration-brass"
+                  >
+                    {useCase.title}
+                  </Link>
+                </h2>
+                <p className="mt-3 max-w-[560px] text-lg leading-normal text-slate-600">
+                  {useCase.lede}
+                </p>
+              </li>
             ))}
-          </div>
+          </ul>
         </Container>
       </section>
 
-      <section className="border-t border-slate-200 bg-white py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-              All four, in one platform
-            </h2>
-            <p className="mt-4 text-base text-slate-600">
-              They are not separate products or add-on tiers. Every plan
-              includes all four.
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button href={signupHref} size="lg">
-                {primaryCta}
-              </Button>
-              <Button href="/features" size="lg" variant="secondary">
-                See every feature
-              </Button>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <ClosingCta />
     </>
   );
 }

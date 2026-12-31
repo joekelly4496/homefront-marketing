@@ -1,26 +1,37 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "ink" | "secondary" | "ghost";
+type Variant =
+  | "primary"
+  | "ink"
+  | "secondary"
+  | "outline"
+  | "light"
+  | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-[6px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tape disabled:opacity-60 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-[6px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:opacity-60 disabled:pointer-events-none";
 
 const variants: Record<Variant, string> = {
-  // Brass is the accent the brand is named for — spent on the primary CTA only.
-  primary: "bg-brass text-ink hover:bg-brass-dark hover:text-paper",
-  // Ink is the everyday solid button (nav, forms) so brass stays rare.
-  ink: "bg-ink text-paper hover:bg-tape",
+  // Gold is spent on the main button only.
+  primary: "bg-brass text-ink hover:bg-[#e2c383]",
+  // Ink is the everyday solid button (forms) so gold stays rare.
+  ink: "bg-ink text-paper hover:bg-slate-800",
   secondary:
     "bg-transparent text-ink border border-ink/30 hover:border-ink hover:bg-drywall/60",
+  /** The second button on a dark ground. */
+  outline:
+    "bg-transparent text-paper border border-[#5c6b86] hover:border-paper hover:bg-paper/10",
+  /** The nav button on a dark ground. */
+  light: "bg-paper text-ink hover:bg-white",
   ghost: "text-ink hover:bg-drywall/60",
 };
 
 const sizes: Record<Size, string> = {
   sm: "h-9 px-3.5 text-sm",
   md: "h-11 px-5 text-sm",
-  lg: "h-12 px-6 text-base",
+  lg: "min-h-[54px] px-7 py-3 text-[17px]",
 };
 
 export function buttonVariants({

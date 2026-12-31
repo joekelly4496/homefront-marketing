@@ -8,7 +8,6 @@ import { TrackedCta } from "@/components/TrackedCta";
 import {
   adLanding,
   brand,
-  trial,
   primaryCta,
   signupHref,
 } from "@/lib/content";
@@ -242,7 +241,7 @@ export function Qualifier() {
           {embeds ? (
             <iframe
               src={url.toString()}
-              title="Book a 15-minute call"
+              title="Book a 15-minute demo"
               onLoad={() => track("qualifier_booking_opened", { mode: "embed" })}
               className="mt-6 h-[720px] w-full rounded-[6px] bg-paper"
             />
@@ -283,7 +282,7 @@ export function Qualifier() {
         </h2>
         <p className="mt-3 text-base leading-relaxed text-slate-300">
           {delivered ? (
-            <>We’ll email you at {lead.email} to set a time for the call.</>
+            <>We’ll email you at {lead.email} to set a time for the demo.</>
           ) : (
             <>
               Email{" "}
@@ -306,13 +305,6 @@ export function Qualifier() {
       href: "/for-subcontractors",
       label: "How it works for subs",
       cta: "qualifier_sub_page",
-    },
-    small: {
-      title: "At your size, skip the call.",
-      body: `Onboarding is free: add a home, add your subs, and log a real request today. ${trial.short}`,
-      href: signupHref,
-      label: primaryCta,
-      cta: "qualifier_signup",
     },
     other: {
       title: "Afterkey is built for home builders and remodelers.",

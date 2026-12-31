@@ -10,9 +10,8 @@ export const websiteId = `${absoluteUrl("/")}#website`;
  * Organization — the entity node. Answer engines use this to resolve
  * "Afterkey" to a company rather than a common noun.
  *
- * NOTE: `sameAs` is intentionally omitted. Afterkey has no public social
- * profiles yet; listing empty or speculative ones is worse than omitting
- * the property. Add the array here once the profiles exist.
+ * `sameAs` lists only profiles that are live and ours. Add YouTube, LinkedIn
+ * and G2 when they exist.
  */
 export function organizationSchema() {
   return {
@@ -23,6 +22,7 @@ export function organizationSchema() {
     url: absoluteUrl("/"),
     description: brand.definition,
     email: brand.email,
+    sameAs: ["https://www.instagram.com/getafterkey/"],
     logo: {
       "@type": "ImageObject",
       url: absoluteUrl("/afterkey-logo.png"),

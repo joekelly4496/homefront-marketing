@@ -9,9 +9,9 @@ import { adLanding } from "@/lib/content";
  * The questions and the fit rule live in src/lib/qualifier.ts.
  */
 export const metadata = pageMetadata({
-  title: "Book a 15-minute call",
+  title: "Book a 15-minute demo",
   description:
-    "Three quick questions, then pick a time. Fifteen minutes on how Afterkey runs your callbacks and your subs under your brand.",
+    "Three quick questions, then pick a time. Fifteen minutes on how a paid job runs through Afterkey, under your name.",
   path: `${adLanding.path}/book`,
   noIndex: true,
 });
@@ -22,12 +22,12 @@ export default function BookPage() {
       <section className="min-h-[calc(100vh-4rem)] bg-ink text-paper">
         <Container size="6xl" className="pb-16 pt-12 sm:pb-24 sm:pt-16">
           <div className="mx-auto max-w-2xl">
-            <p className="text-sm font-medium text-brass">Book a 15-minute call</p>
+            <p className="text-sm font-medium text-brass">Book a 15-minute demo</p>
             <h1 className="mt-3 text-balance text-3xl font-semibold leading-tight tracking-tight text-paper sm:text-4xl">
               Three quick questions, then pick a time.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-300">
-              So the call is about your homes, not a sales script.
+              So we can show you the parts that fit how you build.
             </p>
             <div className="mt-8">
               <Qualifier />

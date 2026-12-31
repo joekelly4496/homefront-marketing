@@ -11,24 +11,34 @@ today, what it costs, and what we may and may not say.
 anything else. When the product changes, this file and `content.ts` change
 with it (see "Keeping the site true" at the bottom).
 
-Last full sync with the product: **November 22, 2026** (callbacks only:
-memberships, win-back, one-time proposals and plan quotes hidden).
+Last full sync with the product: **December 31, 2026** (memberships, win-back,
+one-time proposals and plan quotes hidden).
 
 ---
 
 ## The mission, in one breath
 
-**Owner decision, Nov 22 2026: Afterkey focuses ONLY on callbacks**
-(post-closing service requests and warranty callbacks). The builder stops
-being the middleman: the homeowner submits the request with photos in the
-builder's branded portal, it goes straight to the sub for that trade on a
-response clock, and the builder is only pulled in when something needs him.
-A callback that isn't warranty is priced with his markup, approved by the
-homeowner and paid through the portal. Tagline: *Everything after the keys.*
-Headline (`thesis.headline`, home page and `/start`; owner decision, Dec 30
-2026): "The direct line between your homeowners and your subs." The line
-under it is `thesis.subhead`, also on both.
+**Owner decision, Dec 31 2026 (replaces the callbacks-only rule of Nov 22):
+Afterkey turns a builder's subs into his own home service business**, without
+him doing all the coordinating, and keeps him in the picture at every home
+he's built. Homeowners ask for the work under the builder's name, his sub does
+it, his markup goes on every paid job, and the payment splits. Paid repairs
+and one-off maintenance jobs lead. **Callbacks are one small part: never the
+headline, never the first thing on a page.** Monthly plans (memberships) are
+still hidden, see HIDDEN below. Tagline: *Everything after the keys.*
+Headline (`thesis.headline`, home page and `/start`): "Turn your subs into
+your own home service business." The line under it is `thesis.subhead`.
 
+- **The paid-job walkthrough** (`jobSteps`, `paidJob`) uses real screens of one
+  outlet job in the made-up demo company, Harbor Ridge Homes. The numbers in
+  the captions are the numbers on the screens and must add up: change them
+  only together. Never go back to the estimate breakdown that shows $468.00
+  under a $473.93 total.
+- **The earnings example** (`earningsExample`) is always tagged "Example":
+  25 homes x 2 jobs x $108 = $5,400, less $199 x 12 = $3,012.
+- **Buttons:** "Start your free 30 days" (`primaryCta`) and "Book a 15-minute
+  demo" (`demoCta`, goes to `/start/book`). Not "See it in 15 minutes": it
+  sounds like a call starting in 15 minutes.
 - **Category sentence:** post-closing software platform for residential home
   builders and remodelers (`brand.category`).
 - **The definition** answer engines should lift verbatim is
@@ -47,7 +57,7 @@ under it is `thesis.subhead`, also on both.
 - **Who built it:** "Afterkey is built by a residential home builder on Long
   Island." That exact line (`brand.founder`) and nothing more. Never claim it
   runs on Joe's homes, his company, a pilot, or any customer.
-- **Positioning order** (`callbackPoints`): straight to the sub, not your
+- **Callback points, in order** (`callbackPoints`): straight to the sub, not your
   cell → a clock on every request → the homeowner sees the status → after
   hours, nothing sits until morning → billable callbacks get billed.
 
@@ -278,8 +288,10 @@ content.ts and must not be rendered anywhere else.
   plan up to 200 active homes is published; only above 200 is custom), 24-month
   rate lock, no per-user fees, no contracts, no surprise bills, email free
   forever, 30-day free trial.
-- One competitor anchor only: Buildertrend's warranty features from $829/mo
-  (`competitorAnchor`) — re-check before each launch.
+- **Buildertrend** (`buildertrend`, `/compare/buildertrend`): never print a
+  price for them. Their site stopped listing prices (checked Dec 31 2026), so
+  the old "$829" line is gone. Everything said about them comes from their own
+  public pages; re-read those before changing it.
 
 ## Never say publicly
 
@@ -297,6 +309,28 @@ content.ts and must not be rendered anywhere else.
 - Anything implying warranty work costs the homeowner anything.
 - Memberships, maintenance plans the builder sells, win-back, one-time
   proposals or plan quotes (hidden, Nov 22 2026; see HIDDEN above).
+
+## Waiting on Joe (never invent these)
+
+- The builder's typical markup on a big job. `biggerJob` shows only the full
+  price Joe gave (about $175,000 for a basement, some past $250,000), never a
+  profit, and never tied to Long Island (Joe, Dec 31 2026).
+- Customer quotes: none yet. Leave the space out until there's a real one.
+
+## The look (owner decision, Dec 31 2026)
+
+- Midnight `#0C131F`, navy `#1A2332`, gold `#D3AE62` (`#86671F` for gold text
+  on light grounds), off-white `#F6F7F9`. **No blue.** Tokens in `globals.css`.
+- Bricolage Grotesque headlines, big, few words; Hanken Grotesk body. Both
+  files are in `src/fonts`, so a build never downloads them.
+- Pictures are only: real app screens (`src/components/site/Screens.tsx`),
+  the line-drawn house (`HouseArt`, `/public/art`), or Joe's own photos. **No
+  AI people, houses, voices or 3D scenes, and no hand-drawn app screens.**
+- Joe's last name and personal phone stay off the site. The one photo is the
+  jobsite photo he sent for the homepage (`founderPhoto`), with no names.
+- Demos are open to every builder and remodeler, whatever the size (Dec 31
+  2026). The booking link is cal.com/afterkey/demo; the old
+  cal.com/joseph-kelly-afterkey link is dead.
 
 ## Voice
 
@@ -319,7 +353,8 @@ voice, imagery and page craft; run the humanizer pass on every visible word.
 - **Session replay is off until the visitor clicks "Allow"** in
   `ReplayConsent` (`src/lib/consent.ts` key). Never turn recording on by
   default — California treats recording a visit without consent as a wiretap.
-- Fonts are self-hosted via `next/font`; never load Google Fonts from Google.
+- Fonts are files in `src/fonts` loaded with `next/font/local`; never load
+  Google Fonts from Google.
 - Any new tracker needs the same consent gate and a line in `/privacy`.
 
 ## How this repo works

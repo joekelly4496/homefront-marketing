@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container, SectionLabel } from "@/components/ui/Container";
@@ -96,15 +95,6 @@ export default function ForHomeownersPage() {
                 Warranty work is free. Anything billable is priced first, and
                 nothing is charged until you approve it.
               </p>
-              <div className="relative mt-8 hidden aspect-[3/2] overflow-hidden lg:block">
-                <Image
-                  src="/images/page-about-modern-ranch.webp"
-                  alt="A newly built modern ranch home with a covered entry in soft afternoon light"
-                  fill
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="photo object-cover"
-                />
-              </div>
             </div>
             <div className="lg:col-span-7">
               <WarrantyVsBillable />

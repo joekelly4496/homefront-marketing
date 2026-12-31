@@ -63,8 +63,8 @@ export default function ContactPage() {
 
       <PageHeader
         eyebrow="Contact"
-        title="Talk to us — or skip us entirely"
-        subtitle="Pricing is published and onboarding is free, so you never have to sit through a sales call to find out what Afterkey costs. But if you want to talk to somebody, we are glad to."
+        title="Talk to a person"
+        subtitle="Ask us anything about how Afterkey would work at your company. Prices are on the pricing page, so you don’t need a call to find those out."
       />
 
       <section className="py-20 sm:py-24">

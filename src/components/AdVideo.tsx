@@ -104,7 +104,7 @@ export function AdVideo({
             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-brass text-ink shadow-lg transition-transform group-hover:scale-105">
               <Play className="ml-1 h-8 w-8" fill="currentColor" aria-hidden="true" />
             </span>
-            <span className="text-sm font-semibold text-paper">
+            <span className="rounded-[6px] bg-ink px-3.5 py-2 text-base font-semibold text-paper">
               <span className="sr-only">Play video: </span>
               {title}
               {duration ? <span className="ml-2 text-paper/70">{duration}</span> : null}

@@ -1,23 +1,15 @@
 import Link from "next/link";
-import { Check, Minus, X } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Reveal } from "@/components/ui/Reveal";
-import { Container, SectionLabel } from "@/components/ui/Container";
+import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
+import { ClosingCta } from "@/components/site/ClosingCta";
 import { pageMetadata } from "@/lib/seo";
 import { graph, breadcrumbSchema, webPageSchema } from "@/lib/schema";
-import {
-  brand,
-  comparisons,
-  notList,
-  signupHref,
-  trial, primaryCta } from "@/lib/content";
+import { brand, comparisons, notList } from "@/lib/content";
 
 const title = "Afterkey vs. a CRM, a Spreadsheet, or a Suite";
 const description =
-  "A direct comparison of Afterkey against general CRMs, spreadsheets, and all-in-one construction suites for managing post-closing warranty work.";
+  "How Afterkey compares with a CRM, a spreadsheet, or an all-in-one construction suite for paid work, callbacks and maintenance after closing.";
 
 export const metadata = pageMetadata({
   title,
@@ -39,159 +31,76 @@ export default function ComparePage() {
       <PageHeader
         eyebrow="Compare"
         title="How Afterkey compares"
-        subtitle={`${brand.definition} Builders usually arrive here running post-closing on a CRM, a spreadsheet, or a construction suite. Here is the honest difference in each case — including where the other option is the right call.`}
-      />
+        subtitle="Most builders run the years after closing on a phone, a spreadsheet, a CRM, or a feature inside their construction software. Here’s the difference in each case."
+      >
+        <Link
+          href="/compare/buildertrend"
+          className="text-lg font-semibold text-paper underline decoration-brass decoration-2 underline-offset-4 hover:text-brass"
+        >
+          Looking at Buildertrend? Read that one
+        </Link>
+      </PageHeader>
 
-      {/* Comparisons */}
-      <section className="py-20 sm:py-24">
-        <Container>
-          <div className="space-y-16">
-            {comparisons.map((comparison) => (
-              <Reveal key={comparison.id}>
-                <div id={comparison.id} className="scroll-mt-24">
-                  <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-                    {comparison.title}
-                  </h2>
-                  {/* The verdict paragraph — written to be quotable on its own */}
-                  <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600">
-                    {comparison.verdict}
-                  </p>
-
-                  <div className="mt-8 grid gap-6 md:grid-cols-2">
-                    <Card className="h-full p-6 sm:p-7">
-                      <h3 className="text-base font-semibold text-slate-900">
-                        {comparison.theirs.label}
-                      </h3>
-                      <ul className="mt-5 space-y-3">
-                        {comparison.theirs.points.map((point) => (
-                          <li key={point} className="flex gap-2.5">
-                            <X
-                              className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
-                              aria-hidden="true"
-                            />
-                            <span className="text-sm text-slate-600">
-                              {point}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </Card>
-
-                    <Card className="h-full border-brand-200 bg-brand-50/40 p-6 sm:p-7">
-                      <h3 className="text-base font-semibold text-slate-900">
-                        {comparison.ours.label}
-                      </h3>
-                      <ul className="mt-5 space-y-3">
-                        {comparison.ours.points.map((point) => (
-                          <li key={point} className="flex gap-2.5">
-                            <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-brand-600"
-                              aria-hidden="true"
-                            />
-                            <span className="text-sm text-slate-700">
-                              {point}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </Card>
-                  </div>
+      {comparisons.map((comparison, i) => (
+        <section
+          key={comparison.id}
+          id={comparison.id}
+          className={`scroll-mt-20 ${i % 2 ? "bg-drywall" : "bg-paper"}`}
+        >
+          <Container size="7xl" className="py-16 sm:py-24">
+            <h2 className="max-w-[760px] text-balance text-[34px] font-semibold leading-[1.05] text-ink sm:text-[46px]">
+              {comparison.title}
+            </h2>
+            <p className="mt-5 max-w-[720px] text-pretty text-lg leading-normal text-slate-600 sm:text-xl">
+              {comparison.verdict}
+            </p>
+            <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-16">
+              {[comparison.ours, comparison.theirs].map((side, k) => (
+                <div key={side.label}>
+                  <h3
+                    className={`text-2xl font-semibold tracking-[-0.02em] ${k ? "text-slate-600" : "text-ink"}`}
+                  >
+                    {side.label}
+                  </h3>
+                  <ul className="mt-4">
+                    {side.points.map((point) => (
+                      <li
+                        key={point}
+                        className={`border-t border-rule py-4 text-lg leading-snug ${k ? "text-slate-600" : "text-ink"}`}
+                      >
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* What Afterkey is not */}
-      <section className="border-y border-slate-200 bg-white py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <SectionLabel>Boundaries</SectionLabel>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
-              What {brand.name} is not
-            </h2>
-            <p className="mt-4 text-base text-slate-600">
-              If you need one of these, Afterkey is the wrong tool and we would
-              rather you knew now.
-            </p>
-          </Reveal>
-          <Reveal delay={80} className="mx-auto mt-10 max-w-3xl">
-            <ul className="space-y-4">
-              {notList.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <Minus
-                    className="mt-1 h-4 w-4 shrink-0 text-slate-400"
-                    aria-hidden="true"
-                  />
-                  <span className="text-base text-slate-600">{item}</span>
-                </li>
               ))}
-            </ul>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* Keep-what-you-have note */}
-      <section className="py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-3xl">
-            <Card className="p-8 sm:p-10">
-              <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
-                You do not have to replace anything
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Afterkey runs alongside whatever you already use to build. Keep
-                your estimating software, your scheduling tool, and your
-                accounting system — Afterkey picks up at closing, which is
-                usually where those tools stop caring. Onboarding is
-                free — add a home and start the same day.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Still deciding?{" "}
-                <Link
-                  href="/faq"
-                  className="font-semibold text-brand-600 hover:text-brand-700"
-                >
-                  The FAQ
-                </Link>{" "}
-                answers the specifics, and{" "}
-                <Link
-                  href="/pricing"
-                  className="font-semibold text-brand-600 hover:text-brand-700"
-                >
-                  pricing
-                </Link>{" "}
-                is published in full — no call required to find out what it
-                costs.
-              </p>
-            </Card>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* CTA */}
-      <section className="border-t border-slate-200 bg-white py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-              See it against your own homes
-            </h2>
-            <p className="mt-4 text-base text-slate-600">
-              Your own homes beat a comparison table. Load one in and see
-              whether it fits how you work. {trial.short}
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button href={signupHref} size="lg">
-                {primaryCta}
-              </Button>
-              <Button href="/features" size="lg" variant="secondary">
-                See every feature
-              </Button>
             </div>
-          </Reveal>
+          </Container>
+        </section>
+      ))}
+
+      <section className="bg-drywall">
+        <Container
+          size="7xl"
+          className="grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16"
+        >
+          <h2 className="text-balance text-[34px] font-semibold leading-[1.05] text-ink sm:text-[46px] lg:col-span-5">
+            What {brand.name} is not
+          </h2>
+          <ul className="lg:col-span-7">
+            {notList.map((item) => (
+              <li
+                key={item}
+                className="border-t border-rule py-5 text-lg leading-normal text-slate-700"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
+
+      <ClosingCta />
     </>
   );
 }

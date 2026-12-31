@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { IconBox } from "@/components/ui/IconBox";
-import { Reveal } from "@/components/ui/Reveal";
-import { Container, SectionLabel } from "@/components/ui/Container";
+import { Container } from "@/components/ui/Container";
 import { FaqList } from "@/components/ui/FaqList";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
+import { ClosingCta } from "@/components/site/ClosingCta";
+import { CtaPair } from "@/components/site/CtaPair";
+import { PhoneScreen, ScreenCard, screens } from "@/components/site/Screens";
 import { pageMetadata } from "@/lib/seo";
 import {
   graph,
@@ -15,16 +14,11 @@ import {
   faqPageSchema,
   webPageSchema,
 } from "@/lib/schema";
-import {
-  useCases,
-  findUseCase,
-  pricing,
-  signupHref,
-  trial, primaryCta } from "@/lib/content";
+import { useCases, findUseCase } from "@/lib/content";
 
 type Params = { params: Promise<{ slug: string }> };
 
-/** Statically render all four use-case pages at build time. */
+/** Every page is rendered at build time. */
 export function generateStaticParams() {
   return useCases.map((useCase) => ({ slug: useCase.slug }));
 }
@@ -38,8 +32,12 @@ export async function generateMetadata({ params }: Params) {
     title: useCase.metaTitle,
     description: useCase.metaDescription,
     path: `/use-cases/${useCase.slug}`,
+    absoluteTitle: useCase.metaTitle.length > 48,
   });
 }
+
+const h2 =
+  "text-balance text-[34px] font-semibold leading-[1.05] text-ink sm:text-[46px]";
 
 export default async function UseCasePage({ params }: Params) {
   const { slug } = await params;
@@ -48,6 +46,8 @@ export default async function UseCasePage({ params }: Params) {
 
   const path = `/use-cases/${useCase.slug}`;
   const related = useCases.filter((u) => u.slug !== useCase.slug);
+  const shot = screens[useCase.screen];
+  const tall = shot.height > shot.width * 1.6;
 
   const pageGraph = graph([
     webPageSchema({
@@ -66,172 +66,123 @@ export default async function UseCasePage({ params }: Params) {
     <>
       <JsonLd data={pageGraph} />
 
-      {/* Header — h1 with the definition paragraph immediately below it */}
-      <section className="border-b border-slate-200 bg-white">
-        <Container className="py-16 sm:py-20">
-          <Reveal className="mx-auto max-w-3xl">
-            <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-              <Link href="/use-cases" className="hover:text-slate-900">
-                Use cases
-              </Link>
-              <span className="mx-2" aria-hidden="true">
-                /
-              </span>
-              <span className="text-slate-700">{useCase.title}</span>
-            </nav>
-            <IconBox
-              icon={useCase.icon}
-              accent={useCase.accent}
-              className="mt-6"
-            />
-            <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-              {useCase.h1}
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">
-              {useCase.lede}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href={signupHref} size="lg">
-                {primaryCta}
-              </Button>
-              <Button href="/pricing" size="lg" variant="secondary">
-                See pricing
-              </Button>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      {/* The h1, with the quotable answer right under it. */}
+      <PageHeader
+        eyebrow={
+          <nav aria-label="Breadcrumb">
+            <Link href="/use-cases" className="hover:text-paper">
+              Use cases
+            </Link>
+          </nav>
+        }
+        title={useCase.h1}
+        subtitle={useCase.lede}
+      >
+        <CtaPair />
+      </PageHeader>
 
       {/* The problem */}
-      <section className="py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-3xl">
-            <SectionLabel>The problem</SectionLabel>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
-              {useCase.problem.title}
-            </h2>
-            <ul className="mt-8 space-y-4">
-              {useCase.problem.points.map((point) => (
-                <li key={point} className="flex gap-3">
-                  <XCircle
-                    className="mt-0.5 h-5 w-5 shrink-0 text-red-400"
-                    aria-hidden="true"
-                  />
-                  <span className="text-base text-slate-600">{point}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+      <section className="bg-paper">
+        <Container
+          size="7xl"
+          className="grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16"
+        >
+          <h2 className={`${h2} lg:col-span-5`}>{useCase.problem.title}</h2>
+          <ul className="lg:col-span-7">
+            {useCase.problem.points.map((point) => (
+              <li
+                key={point}
+                className="border-t border-rule py-5 text-lg leading-normal text-slate-700 sm:text-xl"
+              >
+                {point}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
-      {/* The solution */}
-      <section className="border-y border-slate-200 bg-white py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-3xl">
-            <SectionLabel>The solution</SectionLabel>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
-              {useCase.solution.title}
-            </h2>
-          </Reveal>
-          <div className="mx-auto mt-10 grid max-w-3xl gap-5">
-            {useCase.solution.points.map((point, i) => (
-              <Reveal key={point.title} delay={(i % 3) * 60}>
-                <Card className="p-6">
-                  <div className="flex gap-3">
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-brand-600"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <h3 className="text-base font-semibold text-slate-900">
-                        {point.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                        {point.description}
-                      </p>
-                    </div>
-                  </div>
-                </Card>
-              </Reveal>
-            ))}
+      {/* How it runs, beside the real screen */}
+      <section className="overflow-hidden bg-drywall">
+        <Container
+          size="7xl"
+          className={`grid gap-12 pt-16 sm:pt-24 lg:grid-cols-12 lg:gap-16 ${
+            tall ? "" : "pb-16 sm:pb-24"
+          }`}
+        >
+          <div className={`lg:col-span-7 ${tall ? "lg:pb-24" : ""}`}>
+            <h2 className={h2}>{useCase.solution.title}</h2>
+            <dl className="mt-9">
+              {useCase.solution.points.map((point) => (
+                <div key={point.title} className="border-t border-rule py-6">
+                  <dt className="font-display text-[22px] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-2xl">
+                    {point.title}
+                  </dt>
+                  <dd className="mt-2 max-w-[620px] text-lg leading-normal text-slate-600">
+                    {point.description}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div
+            className={`flex justify-center lg:col-span-5 ${
+              tall ? "items-end" : "items-start lg:pt-24"
+            }`}
+          >
+            {tall ? (
+              <PhoneScreen
+                shot={shot}
+                width={330}
+                cut={620}
+                className="max-sm:!h-[480px] max-sm:!w-[300px]"
+              />
+            ) : (
+              <figure className="w-full max-w-[440px]">
+                <ScreenCard shot={shot} />
+                <figcaption className="mt-4 text-[15px] leading-normal text-slate-600">
+                  A real screen from the app, using our made-up demo company.
+                </figcaption>
+              </figure>
+            )}
           </div>
         </Container>
       </section>
 
-      {/* FAQ */}
-      <section className="py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900">
-              Common questions
-            </h2>
-          </Reveal>
-          <Reveal delay={80} className="mx-auto mt-10 max-w-3xl">
-            <FaqList faqs={useCase.faqs} />
-          </Reveal>
+      {/* Questions */}
+      <section className="bg-paper">
+        <Container
+          size="7xl"
+          className="grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16"
+        >
+          <h2 className={`${h2} lg:col-span-5`}>Common questions</h2>
+          <div className="lg:col-span-7">
+            <FaqList faqs={useCase.faqs} defaultOpen />
+          </div>
         </Container>
       </section>
 
-      {/* Related use cases */}
-      <section className="border-y border-slate-200 bg-white py-20 sm:py-24">
-        <Container>
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
-              Related
-            </h2>
-          </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+      {/* Related */}
+      <section className="bg-drywall">
+        <Container size="7xl" className="py-16 sm:py-20">
+          <h2 className="text-2xl font-semibold text-ink sm:text-3xl">
+            Related
+          </h2>
+          <ul className="mt-6 grid gap-x-12 sm:grid-cols-2">
             {related.map((item) => (
-              <Reveal key={item.slug}>
+              <li key={item.slug} className="border-t border-rule">
                 <Link
                   href={`/use-cases/${item.slug}`}
-                  className="group block h-full"
+                  className="block py-4 text-lg font-semibold text-ink underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-brass sm:text-xl"
                 >
-                  <Card interactive className="h-full p-5">
-                    <IconBox icon={item.icon} accent={item.accent} />
-                    <h3 className="mt-4 text-base font-semibold text-slate-900">
-                      {item.title}
-                    </h3>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:text-brand-700">
-                      Read more
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </Card>
+                  {item.title}
                 </Link>
-              </Reveal>
+              </li>
             ))}
-          </div>
+          </ul>
         </Container>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-              Try it on your own homes
-            </h2>
-            <p className="mt-4 text-base text-slate-600">
-              From ${pricing.startingPrice}/month for up to{" "}
-              {pricing.plans[0].homes} active homes, unlimited users and subs,
-              no contracts. Set up your first home
-              today. {trial.short}
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button href={signupHref} size="lg">
-                {primaryCta}
-              </Button>
-              <Button href="/features" size="lg" variant="secondary">
-                See every feature
-              </Button>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <ClosingCta />
     </>
   );
 }

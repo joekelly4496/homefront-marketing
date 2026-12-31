@@ -24,19 +24,19 @@ export function FaqList({
   const Heading = headingLevel;
 
   return (
-    <div className="divide-y divide-drywall overflow-hidden rounded-[6px] border border-drywall bg-white">
+    <div className="divide-y divide-slate-200 overflow-hidden rounded-[8px] border border-slate-200 bg-white">
       {faqs.map((faq) => (
-        <details key={faq.q} className="group p-6" open={defaultOpen}>
+        <details key={faq.q} className="group px-5 py-5 sm:px-7 sm:py-6" open={defaultOpen}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
-            <Heading className="text-base font-semibold text-slate-900">
+            <Heading className="font-sans text-lg font-semibold !tracking-normal text-ink sm:text-xl">
               {faq.q}
             </Heading>
             <Plus
-              className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-45"
+              className="h-5 w-5 shrink-0 text-brass-dark transition-transform group-open:rotate-45"
               aria-hidden="true"
             />
           </summary>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">{faq.a}</p>
+          <p className="mt-3 max-w-[640px] text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-relaxed">{faq.a}</p>
         </details>
       ))}
     </div>

@@ -1,5 +1,9 @@
 # Afterkey — Art Direction
 
+> **OUT OF DATE where it disagrees with "The look" in the repo's CLAUDE.md
+> (owner decision, Dec 31 2026):** new palette with no blue, real app screens
+> and line drawings instead of AI photos.
+
 ## What the brand is (30-second recap)
 
 Afterkey ("Everything after the keys") is white-label software for residential home builders — homeowner binder, maintenance, warranty/callback intake, sub coordination — for everything that happens after closing. The founder is a working Long Island builder. The buyer is a builder doing roughly 5–50 homes a year: practical, skeptical of software, allergic to Silicon Valley polish. The homeowner sees the *builder's* brand, not Afterkey's — white-labeling is a top-three selling point.

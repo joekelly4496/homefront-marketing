@@ -10,13 +10,14 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
         { href: "/features", label: "Features" },
         { href: "/pricing", label: "Pricing" },
         { href: "/compare", label: "Compare" },
+        { href: "/compare/buildertrend", label: "Afterkey vs. Buildertrend" },
         { href: "/faq", label: "FAQ" },
-        { href: "/for-subcontractors", label: "For Subcontractors" },
-        { href: "/for-homeowners", label: "For Homeowners" },
+        { href: "/for-subcontractors", label: "For subs" },
+        { href: "/for-homeowners", label: "For homeowners" },
       ],
     },
     {
-      heading: "Use cases",
+      heading: "What it’s for",
       links: useCases.map((u) => ({
         href: `/use-cases/${u.slug}`,
         label: u.navLabel,
@@ -44,18 +45,18 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-paper">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+    <footer className="bg-panel text-paper">
+      <div className="mx-auto max-w-[1320px] px-5 py-14 sm:px-10 sm:py-16">
         <div className="grid grid-cols-2 gap-8 lg:grid-cols-6">
           <div className="col-span-2">
             <Logo tone="light" />
-            <p className="mt-4 max-w-xs text-sm text-slate-300">
-              {brand.definition}
+            <p className="mt-5 max-w-[340px] text-base leading-normal text-mist">
+              Everything after the keys. {brand.founder}
             </p>
             <p className="mt-4 text-sm text-slate-300">
               <a
                 href={`mailto:${brand.email}`}
-                className="font-medium text-brass hover:text-paper"
+                className="text-base font-medium text-paper hover:text-brass"
               >
                 {brand.email}
               </a>
@@ -64,7 +65,7 @@ export default function Footer() {
 
           {columns.map((col) => (
             <div key={col.heading}>
-              <h2 className="font-sans text-sm font-medium text-drywall">
+              <h2 className="font-sans text-sm font-semibold text-paper">
                 {col.heading}
               </h2>
               <ul className="mt-4 space-y-3">
@@ -72,7 +73,7 @@ export default function Footer() {
                   <li key={link.href + link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-slate-300 hover:text-paper transition-colors"
+                      className="text-sm text-mist hover:text-paper transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -83,11 +84,11 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-paper/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-slate-400">
-            © {new Date().getFullYear()} {brand.legalName}. All rights reserved.
+        <div className="mt-12 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-mist">
+            © {new Date().getFullYear()} {brand.legalName} All rights reserved.
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-mist">
             Post-closing software for residential home builders and remodelers.
           </p>
         </div>

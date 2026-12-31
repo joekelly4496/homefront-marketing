@@ -7,13 +7,13 @@ import { isLandingPath, isWelcomePath } from "@/components/HideOnLanding";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { buttonVariants } from "@/components/ui/Button";
-import { signupHref, primaryCta, loginUrls } from "@/lib/content";
+import { signupHref, primaryCta, demoCta, loginUrls } from "@/lib/content";
 
 const navLinks = [
+  { href: "/#how-it-works", label: "How it works" },
   { href: "/features", label: "Features" },
-  { href: "/use-cases", label: "Use cases" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/for-subcontractors", label: "For Subs" },
+  { href: "/about", label: "About" },
 ];
 
 export default function Navigation() {
@@ -31,7 +31,7 @@ export default function Navigation() {
   // exit from the one decision the page asks for.
   if (isLandingPath(pathname)) {
     return (
-      <header className="border-b border-paper/10 bg-ink">
+      <header className="border-b border-line bg-ink">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6" aria-label="Main">
           <div className="flex h-16 items-center">
             <Logo tone="light" />
@@ -61,18 +61,18 @@ export default function Navigation() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-drywall bg-paper/85 backdrop-blur-md">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6" aria-label="Main">
-        <div className="flex h-16 items-center justify-between">
-          <Logo />
+    <header className="sticky top-0 z-50 bg-ink text-paper">
+      <nav className="mx-auto max-w-[1320px] px-5 sm:px-10" aria-label="Main">
+        <div className="flex h-[68px] items-center gap-10 lg:h-[84px]">
+          <Logo tone="light" />
 
           {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="ml-2 hidden items-center gap-8 lg:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors rounded-lg"
+                className="py-2 text-base font-medium text-[#d5dbe6] transition-colors hover:text-paper"
               >
                 {link.label}
               </Link>
@@ -80,33 +80,33 @@ export default function Navigation() {
           </div>
 
           {/* Desktop CTAs */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="ml-auto hidden items-center gap-6 lg:flex">
             <Link
               href="/login"
-              className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+              className="py-2 text-base font-medium text-[#d5dbe6] transition-colors hover:text-paper"
             >
               Sign in
             </Link>
             <Link
               href={signupHref}
-              className={buttonVariants({ variant: "ink", size: "sm" })}
+              className={buttonVariants({ variant: "light", size: "md" })}
             >
-              {primaryCta}
+              Start free
             </Link>
           </div>
 
           {/* Mobile toggle */}
           <button
             type="button"
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-lg text-slate-700 hover:bg-slate-100"
+            className="-mr-2.5 ml-auto inline-flex h-11 w-11 items-center justify-center text-paper lg:hidden"
             onClick={() => setIsOpen((v) => !v)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
           >
             {isOpen ? (
-              <X className="w-6 h-6" aria-hidden="true" />
+              <X className="h-7 w-7" aria-hidden="true" />
             ) : (
-              <Menu className="w-6 h-6" aria-hidden="true" />
+              <Menu className="h-7 w-7" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -114,35 +114,35 @@ export default function Navigation() {
 
       {/* Mobile menu */}
       {isOpen && (
-        <div className="md:hidden border-t border-drywall bg-paper">
-          <div className="px-4 py-4 space-y-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="block px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="pt-3 mt-2 border-t border-slate-200 space-y-3">
-              <Link
-                href="/login"
-                onClick={() => setIsOpen(false)}
-                className="block px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
-              >
-                Sign in
-              </Link>
-              <Link
-                href={signupHref}
-                onClick={() => setIsOpen(false)}
-                className={buttonVariants({ size: "lg", className: "w-full" })}
-              >
-                {primaryCta}
-              </Link>
-            </div>
-          </div>
+        <div className="h-[calc(100dvh-68px)] overflow-y-auto border-t border-line bg-ink px-5 pb-8 lg:hidden">
+          {[...navLinks, { href: "/login", label: "Sign in" }].map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setIsOpen(false)}
+              className="block border-b border-line py-[18px] font-display text-2xl font-semibold tracking-[-0.02em] text-paper"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link
+            href={signupHref}
+            onClick={() => setIsOpen(false)}
+            className={buttonVariants({ size: "lg", className: "mt-7 w-full" })}
+          >
+            {primaryCta}
+          </Link>
+          <Link
+            href={demoCta.href}
+            onClick={() => setIsOpen(false)}
+            className={buttonVariants({
+              size: "lg",
+              variant: "outline",
+              className: "mt-3 w-full",
+            })}
+          >
+            {demoCta.label}
+          </Link>
         </div>
       )}
     </header>

@@ -1,11 +1,7 @@
 import { CheckCircle2, Wrench, Receipt } from "lucide-react";
 import { warrantyVsBillable } from "@/lib/content";
 
-/**
- * What's warranty, what's billable — drawn as the homeowner sees it, under
- * the demo builder's brand ("Whitfield Homes"), so a builder reading it sees
- * how the two stay separate on his own portal.
- */
+/** What's warranty and what's billable, side by side. */
 export function WarrantyVsBillable({ className = "" }: { className?: string }) {
   const { warranty, billable } = warrantyVsBillable;
   const columns = [
@@ -16,18 +12,6 @@ export function WarrantyVsBillable({ className = "" }: { className?: string }) {
     <div
       className={`overflow-hidden rounded-[6px] border border-drywall bg-white shadow-xl shadow-ink/5 ${className}`.trim()}
     >
-      {/* The builder's brand bar, not Afterkey's. */}
-      <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-900 px-4 py-2.5 sm:px-6">
-        <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-white/15 text-[9px] font-bold text-white">
-          W
-        </span>
-        <span className="text-[11px] font-semibold tracking-wide text-white">
-          WHITFIELD HOMES
-        </span>
-        <span className="ml-auto text-[11px] text-slate-400">
-          Your home · 142 Maple Court
-        </span>
-      </div>
       <div className="grid divide-y divide-drywall sm:grid-cols-2 sm:divide-x sm:divide-y-0">
         {columns.map((col) => (
           <div key={col.title} className="p-5 sm:p-6">

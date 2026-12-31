@@ -1,48 +1,34 @@
-import { ShieldCheck, Receipt, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { IconBox } from "@/components/ui/IconBox";
-import { Reveal } from "@/components/ui/Reveal";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
+import { ClosingCta } from "@/components/site/ClosingCta";
 import { pageMetadata } from "@/lib/seo";
 import { graph, breadcrumbSchema, webPageSchema } from "@/lib/schema";
-import {
-  brand,
-  signupHref,
-  trial,
-  primaryCta,
-} from "@/lib/content";
+import { brand } from "@/lib/content";
 
-const title = "About";
+const title = "About Afterkey: Built by a Long Island Home Builder";
 const description =
-  "Afterkey is post-closing software for home builders and remodelers — built so warranty work, subcontractors, and homeowner relationships run on one system.";
+  "Afterkey is built by a residential home builder on Long Island. It helps builders and remodelers stay the first call at every home they’ve finished, and earn on the work.";
 
 export const metadata = pageMetadata({
   title,
   description,
   path: "/about",
+  absoluteTitle: true,
 });
 
 const values = [
   {
-    icon: ShieldCheck,
-    title: "Documented, not adversarial",
-    description:
-      "A complete record protects everyone in the transaction. The builder can show what happened, the subcontractor can show the work was done, and the homeowner can see it without asking. Nobody has to win an argument from memory.",
+    title: "Your name goes first",
+    body: "Your company, your logo and your colors lead everything your homeowners see. Ours stays small.",
   },
   {
-    icon: Sparkles,
-    title: "AI that shows its work",
-    description:
-      "Software that guesses about someone’s furnace is worse than software that admits it doesn’t know. Every maintenance line in Afterkey cites its source, and an appliance without one says so plainly. The builder confirms every line.",
-  },
-  {
-    icon: Receipt,
     title: "Prices you can read",
-    description:
-      "Published rates, live meters on anything metered, ceilings you set, and 60 days’ notice before anything changes. If a pricing page needs a phone call to decode, that is a choice somebody made.",
+    body: "Every plan, add-on and processing rate is on the pricing page. Nobody has to get on the phone to find out what this costs.",
+  },
+  {
+    title: "Nobody argues from memory",
+    body: "Requests, prices, photos and visits are kept on the home’s record, so you, the sub and the homeowner are all looking at the same thing.",
   },
 ];
 
@@ -58,106 +44,68 @@ export default function AboutPage() {
 
       <PageHeader
         eyebrow="About"
-        title="Built for the year after the keys"
-        subtitle={`${brand.definition}`}
+        title="Everything after the keys"
+        subtitle={brand.founder}
+        art="addition"
       />
 
-      <section className="py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-3xl">
-            <div className="space-y-5 text-base leading-relaxed text-slate-600">
-              <p>
-                A builder’s job doesn’t end at closing. The warranty period runs
-                for a year or more, the subcontractors who did the work still
-                have to come back, and the homeowner has questions for years
-                after that. For most builders none of it runs on a system — it
-                runs on a phone, a truck-seat notepad, and whoever remembers.
-              </p>
-              <p>
-                So the builder becomes the relay. The homeowner texts him at
-                9pm, he forwards it to the plumber, the plumber calls the
-                homeowner back Thursday, and the homeowner texts the builder
-                again to ask if anyone is coming. Multiply that by every home
-                still under warranty and it is a second job, unpaid.
-              </p>
-              <p>
-                {brand.name} takes the builder out of the middle. The homeowner
-                submits the request in a portal that carries the builder’s
-                name, with photos and two sentences. It goes straight to the
-                sub assigned to that trade on that home, with a response clock
-                the builder set. The sub accepts it, schedules it, and closes
-                it with completion photos. The homeowner sees the status
-                without calling anyone, and the builder is notified, not
-                asked, and escalated only when a sub goes quiet.
-              </p>
-              <p>
-                When a callback isn’t warranty, it stops being a favor. The sub
-                quotes it, the builder’s markup goes on top, the homeowner
-                approves the price before anything is charged, and the payment
-                splits between the sub and the builder. Warranty work stays
-                warranty and stays free.
-              </p>
-              <p>
-                {brand.founder} That is why it starts at closing instead of at
-                the permit: the year after handoff is the part of the job nobody
-                writes software for, and it is the part that decides whether the
-                next buyer calls you.
-              </p>
-              <p>
-                It is also why the homeowner side is white-labeled.{" "}
-                {brand.whiteLabel} A builder spends years earning a name. The
-                software running underneath the experience should not be the one
-                collecting the credit for it.
-              </p>
-              <p>
-                We are early. There is no customer logo wall on this site
-                because we have not earned one yet, and we would rather show you
-                the product than borrow someone else’s credibility. The pricing
-                is published, onboarding is free, and a 30-day free trial
-                means you can find out whether it fits your operation without
-                talking to anybody first.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {values.map((v, i) => (
-              <Reveal key={v.title} delay={i * 70}>
-                <Card className="h-full p-6">
-                  <IconBox icon={v.icon} accent="brand" />
-                  <h2 className="mt-4 text-lg font-semibold text-slate-900">
-                    {v.title}
-                  </h2>
-                  <p className="mt-1.5 text-sm text-slate-600">
-                    {v.description}
-                  </p>
-                </Card>
-              </Reveal>
-            ))}
+      <section className="bg-paper">
+        <Container
+          size="7xl"
+          className="grid gap-10 py-16 sm:py-28 lg:grid-cols-12 lg:gap-16"
+        >
+          <h2 className="text-balance text-[34px] font-semibold leading-[1.05] text-ink sm:text-[46px] lg:col-span-5">
+            You built the house. You should be the one they call.
+          </h2>
+          <div className="max-w-[640px] space-y-6 text-pretty text-lg leading-relaxed text-slate-700 sm:text-xl sm:leading-relaxed lg:col-span-7">
+            <p>
+              A finished house keeps needing work. The gutters fill up. Somebody
+              wants two outlets on the patio. A few years later they’re ready to
+              finish the basement. Your subs already know that house, and your
+              name is already on it.
+            </p>
+            <p>
+              A lot of that work goes to whoever they find online, because
+              nobody at a building company has time to take the call, set up the
+              visit, chase the sub and collect the money for a $400 job.
+            </p>
+            <p>
+              Afterkey does that part. The homeowner asks in a portal under your
+              name, your sub gets the job, and they approve a price with your
+              markup in it. When the work is done, the payment splits between
+              you and the sub.
+            </p>
+            <p>
+              Callbacks go through the same place. They reach the right sub with
+              photos and a deadline, and warranty repairs stay free for the
+              homeowner. You can see all of it, and you only step in when
+              something needs you.
+            </p>
           </div>
         </Container>
       </section>
 
-      <section className="border-t border-slate-200 bg-white py-20 sm:py-24">
-        <Container size="6xl">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-              See it on your own homes
-            </h2>
-            <p className="mt-4 text-base text-slate-600">
-              Run your next closing on {brand.name}. {trial.short}
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button href={signupHref} size="lg">
-                {primaryCta}
-              </Button>
-              <Button href="/features" size="lg" variant="secondary">
-                Explore features
-              </Button>
-            </div>
-          </Reveal>
+      <section className="bg-drywall">
+        <Container size="7xl" className="py-16 sm:py-28">
+          <h2 className="text-[34px] font-semibold leading-[1.05] text-ink sm:text-[46px]">
+            How we work
+          </h2>
+          <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
+            {values.map((v) => (
+              <li key={v.title} className="border-t-2 border-ink pt-6">
+                <h3 className="text-2xl font-semibold tracking-[-0.02em] text-ink">
+                  {v.title}
+                </h3>
+                <p className="mt-3 text-lg leading-normal text-slate-600">
+                  {v.body}
+                </p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
+
+      <ClosingCta />
     </>
   );
 }

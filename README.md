@@ -124,8 +124,11 @@ creates legal, carrier, or credibility exposure:
 
 | Route | Primary keyword |
 | --- | --- |
-| `/` | post-closing software for home builders |
+| `/` | warranty and home service software for home builders |
 | `/features` | home builder warranty management software |
+| `/use-cases/home-service-business` | how home builders make money after closing |
+| `/use-cases/repairs-after-warranty` | charging for repairs after the builder warranty |
+| `/compare/buildertrend` | Buildertrend alternative (after closing) |
 | `/use-cases/warranty-service-requests` | punch list / service request software |
 | `/use-cases/subcontractor-management` | subcontractor management for builders |
 | `/use-cases/home-maintenance-reminders` | home maintenance reminder software for builders |
@@ -148,16 +151,15 @@ Everything campaign-specific lives in `adLanding` in `src/lib/content.ts`:
 | `videoDuration` | Shown on the play button, e.g. `1:05`. |
 | `bookCallUrl` | Cal.com / Calendly link, shown only after a lead passes the qualifier. Both embed inline with name and email prefilled; other tools open in a new tab. Empty: qualified leads are told you'll email them to set a time. |
 
-"Book a 15-minute call" goes to **`/start/book`**, a three-question qualifier
+"Book a 15-minute demo" goes to **`/start/book`**, a three-question qualifier
 (homes per year, what kind of business, biggest time sink). The rules live in
 `src/lib/qualifier.ts`:
 
 | Answers | Where they go |
 | --- | --- |
-| New-home builder, 5+ homes a year | Name, company, email, optional phone, then the calendar. The lead is emailed to `CONTACT_EMAIL` through `/api/qualify` (same `RESEND_API_KEY` as the contact form). |
+| Builder or remodeler, any size | Name, company, email, optional phone, then the calendar. The lead is emailed to `CONTACT_EMAIL` through `/api/qualify` (same `RESEND_API_KEY` as the contact form). |
 | Sub or trade | The subs page. Subs use Afterkey free. |
-| Builder under 5 homes a year | Self-serve signup, no call. |
-| Remodeler or something else | Self-serve signup, no call. |
+| Something else | Self-serve signup, no call. |
 
 Every button carries the ad's `utm_*`, `gclid` and `fbclid` parameters through
 to its destination, and the lead email includes them. PostHog events:

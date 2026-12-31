@@ -15,7 +15,7 @@ import { Pill } from "@/components/ui/Pill";
 import { Reveal } from "@/components/ui/Reveal";
 import { Container, SectionLabel } from "@/components/ui/Container";
 import { FaqList } from "@/components/ui/FaqList";
-import { PhoneMockup } from "@/components/mockups/PhoneMockup";
+import { ScreenCard, screens } from "@/components/site/Screens";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import {
@@ -69,7 +69,7 @@ const benefits = [
   },
   {
     icon: Bell,
-    title: "Never miss an assignment",
+    title: "Told as soon as it’s yours",
     description:
       "Get notified the moment a builder assigns you work, so you can schedule it before it stacks up.",
   },
@@ -126,7 +126,7 @@ export default function ForSubcontractorsPage() {
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
               <Reveal>
-                <Pill color="violet">For subcontractors</Pill>
+                <Pill color="brand">For subcontractors</Pill>
               </Reveal>
               <Reveal delay={60}>
                 <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
@@ -160,7 +160,9 @@ export default function ForSubcontractorsPage() {
             </div>
 
             <Reveal delay={140} className="flex justify-center lg:justify-end">
-              <PhoneMockup />
+              <div className="w-full max-w-[420px]">
+                <ScreenCard shot={screens.subJob} />
+              </div>
             </Reveal>
           </div>
         </Container>
@@ -185,7 +187,7 @@ export default function ForSubcontractorsPage() {
                 className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
               >
                 <Card interactive className="h-full p-6 sm:p-7">
-                  <IconBox icon={b.icon} accent="violet" />
+                  <IconBox icon={b.icon} accent="brand" />
                   <h3 className="mt-4 text-lg font-semibold text-slate-900">
                     {b.title}
                   </h3>
@@ -206,7 +208,7 @@ export default function ForSubcontractorsPage() {
             <Card className="overflow-hidden p-0">
               <div className="grid gap-8 p-8 sm:p-10 lg:grid-cols-2 lg:items-center">
                 <div>
-                  <Pill color="violet">Always free</Pill>
+                  <Pill color="brand">Always free</Pill>
                   <h2 className="mt-5 text-2xl font-semibold tracking-tight text-slate-900">
                     Free for subcontractors. No catch.
                   </h2>
@@ -224,7 +226,7 @@ export default function ForSubcontractorsPage() {
                   {subIncludes.map((f) => (
                     <li key={f} className="flex gap-3">
                       <CheckCircle2
-                        className="mt-0.5 h-5 w-5 shrink-0 text-violet-600"
+                        className="mt-0.5 h-5 w-5 shrink-0 text-brass-dark"
                         aria-hidden="true"
                       />
                       <span className="text-sm text-slate-700">{f}</span>

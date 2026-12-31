@@ -38,10 +38,10 @@ export const brand = {
    * Change it here or nowhere.
    */
   definition:
-    "Afterkey is a post-closing software platform for residential home builders and remodelers that runs their warranty callbacks: homeowners submit requests with photos in the builder’s branded portal, each request goes straight to the subcontractor assigned to that trade on that home, and the builder is notified, not asked.",
+    "Afterkey is software that turns a home builder’s or remodeler’s subs into their own home service business after closing. Homeowners ask for repairs, maintenance and warranty callbacks under the builder’s name, the builder’s sub does the work, and the builder’s markup goes on every paid job.",
   /** The second sentence — what it's for. */
   purpose:
-    "Builders and remodelers use Afterkey after the keys are handed over so callbacks stop running through their cell phone: every request has a sub, a response clock and a record, and anything that isn’t warranty is priced and approved by the homeowner before the work is charged.",
+    "Builders and remodelers use Afterkey after the keys are handed over to stay the first call at every home they’ve built and to earn on the work those homes need. Afterkey handles the scheduling, reminders and payment, so the builder isn’t the one relaying messages between the homeowner and the sub.",
   /**
    * White-labeling is a top-tier selling point, not a footnote: the homeowner
    * experience carries the builder's business, not Afterkey's. State it high
@@ -91,8 +91,8 @@ export const adLanding = {
   path: "/start",
   videoUrl: "/videos/afterkey-demo.mp4",
   videoDuration: "1:15",
-  videoPoster: "/images/hero-colonial-dusk.webp",
-  bookCallUrl: "https://cal.com/joseph-kelly-afterkey/demo",
+  videoPoster: "/art/video-poster.webp",
+  bookCallUrl: "https://cal.com/afterkey/demo",
 } as const;
 
 /**
@@ -110,6 +110,8 @@ export const trial = {
   headline: "Free for 30 days",
   /** The full promise. Featured on /pricing and echoed in /terms. */
   body: "Try it free for 30 days. You put a card on file at signup, and nothing is charged for your subscription until day 31. Cancel anytime before then and you pay nothing.",
+  /** Right under the main button, wherever a page opens with it. */
+  cardNote: "Card required, nothing charged until day 31.",
   /** What the trial doesn't cover. Shown wherever `body` is. */
   fine: "Texting ($29 a month) and paid AI plans aren’t part of the free trial. They bill at their normal price if you turn them on.",
   /** When the plan is first charged. */
@@ -144,8 +146,14 @@ export function builderNameFrom(raw: unknown): string | null {
 }
 
 /** The standard label for the primary call to action. */
-// The CTA continues the headline's story; never "Get started" / "Learn more".
-export const primaryCta = "Set up your first home";
+// Owner decision, Dec 31 2026. Never "Get started" / "Learn more".
+export const primaryCta = "Start your free 30 days";
+
+/** The second button everywhere: three quick questions, then the calendar. */
+export const demoCta = {
+  label: "Book a 15-minute demo",
+  href: "/start/book",
+} as const;
 
 /* ------------------------------------------------------------------ */
 /* Pricing — the numbers are final. Every price on the site reads      */
@@ -267,16 +275,8 @@ export const pricing = {
  */
 export const processingLine = `There’s no platform fee on homeowner payments — you pay only processing, at our published flat rates: ${pricing.processing.bankPercent}% for bank (ACH) payments, ${pricing.processing.cardPercent}% + ${pricing.processing.cardFixedCents}¢ for cards. Those are Afterkey’s all-in rates and include every Stripe processing and payout fee.`;
 
-/**
- * The one competitive comparison allowed on the site: Buildertrend's
- * monthly price for its warranty features. Never a per-transaction rate
- * comparison against anyone. Re-check the figure before each launch.
- */
-export const competitorAnchor = {
-  name: "Buildertrend",
-  monthlyFrom: 829,
-  what: "warranty features",
-} as const;
+/** The same facts in one sentence, for tight spots. */
+export const processingShort = `No platform fee on homeowner payments, only processing: ${pricing.processing.bankPercent}% by bank, ${pricing.processing.cardPercent}% + ${pricing.processing.cardFixedCents}¢ by card.`;
 
 /**
  * The smallest plan that fits a number of active homes, or null above
@@ -318,26 +318,141 @@ export const onboarding = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* The frame: Afterkey is the direct line between homeowners and subs   */
-/* (headline, owner decision, Dec 30 2026). The site sells CALLBACKS.   */
-/* The builder stops being the relay between the homeowner and the sub: */
-/* requests come in with photos, go straight to the sub for that trade, */
-/* run on a response clock, and only come back to the builder when      */
-/* something needs him. Billable repairs ride on the same flow.         */
+/* The frame (owner decision, Dec 31 2026): Afterkey turns a builder's  */
+/* subs into his own home service business and keeps him in the picture */
+/* at every home he's built. Paid repairs and one-off maintenance jobs  */
+/* lead; callbacks are one part of it and never the headline. Monthly   */
+/* plans stay hidden.                                                   */
 /* ------------------------------------------------------------------ */
 
 export const thesis = {
   /** The H1 on the home page and /start. */
-  headline: "The direct line between your homeowners and your subs.",
+  headline: "Turn your subs into your own home service business",
   /** The line under it, on both. */
   subhead:
-    "A callback goes from the homeowner to the right sub, with photos and a clock on it. Paid work goes the same way, with your markup on top. You step in when something needs you.",
-  /** Supporting line only — never the H1. */
-  supporting: "You’re told, not called.",
+    "Homeowners book the work through you, your subs do it, and you earn on every paid job. Afterkey handles the scheduling, reminders and payment.",
   /** The one-sentence version of the whole shift. */
   short:
-    "Afterkey takes callbacks off your phone: homeowners submit requests with photos, each one goes straight to the sub for that trade, and you’re only pulled in when something needs you.",
+    "Homeowners ask you for the work, your sub gets the job, the homeowner approves a price with your markup in it, and the payment splits between you and the sub. Warranty callbacks go straight to the right sub too, and stay free.",
 } as const;
+
+/**
+ * One paid job, start to finish: the outlet job on the home page, with real
+ * screens from the demo company. The numbers are the ones on those screens,
+ * so change them only with the screenshots.
+ */
+export const paidJob = {
+  subPrice: 360,
+  markup: 108,
+  processing: 5.93,
+  bankPrice: 473.93,
+  cardPrice: 485.29,
+} as const;
+
+export type JobStep = {
+  title: string;
+  body: string;
+  image: { src: string; width: number; height: number; alt: string };
+};
+
+export const jobSteps: JobStep[] = [
+  {
+    title: "The homeowner asks you",
+    body: "Under your company name, and straight to your electrician.",
+    image: {
+      src: "/screens/homeowner-request.webp",
+      width: 1170,
+      height: 1318,
+      alt: "The homeowner’s portal under the name Harbor Ridge Homes. They ask for two outdoor outlets and the request is assigned to Bright Line Electric.",
+    },
+  },
+  {
+    title: "Your sub gets the job",
+    body: "The address, the request and who to call. No app, no login.",
+    image: {
+      src: "/screens/sub-job-link.webp",
+      width: 1070,
+      height: 1369,
+      alt: "The electrician’s job page: the address, the homeowner’s name and phone number, and the request for two outdoor outlets.",
+    },
+  },
+  {
+    title: "They approve the price",
+    body: "Nothing is charged until the work is done.",
+    image: {
+      src: "/screens/homeowner-price.webp",
+      width: 1070,
+      height: 822,
+      alt: "The homeowner sees the price before any work happens: $473.93 by bank or $485.29 by card.",
+    },
+  },
+  {
+    title: "Everybody gets paid",
+    body: `Paid by bank: $${paidJob.subPrice} to your sub, $${paidJob.markup} to you, $${paidJob.processing} for processing.`,
+    image: {
+      src: "/screens/job-paid.webp",
+      width: 1070,
+      height: 646,
+      alt: "The builder’s view of the paid job: the homeowner pays $473.93, the sub gets $360, and the builder keeps about $108.",
+    },
+  },
+];
+
+/**
+ * What the small jobs could add up to. Arithmetic on inputs the builder
+ * controls, labeled as an example everywhere it appears. Owner approved the
+ * numbers on Dec 31 2026: the markup is the outlet job's, so a reader can
+ * trace it.
+ */
+export const earningsExample = (() => {
+  const homes = 25;
+  const jobsPerHome = 2;
+  const markup = paidJob.markup;
+  const plan = planFor(homes) ?? pricing.plans[pricing.plans.length - 1];
+  const yearly = homes * jobsPerHome * markup;
+  const afterkeyYearly = plan.price * 12;
+  return {
+    homes,
+    jobsPerHome,
+    markup,
+    yearly,
+    planPrice: plan.price,
+    planHomes: plan.homes,
+    afterkeyYearly,
+    left: yearly - afterkeyYearly,
+  };
+})();
+
+/**
+ * The bigger job from the same homeowner, under the earnings example. The
+ * prices are Joe's own (Dec 31 2026): a basement is about $175,000 and can
+ * pass $250,000. That is the full price of the job, never the builder's
+ * markup, and it is never added to the yearly example above it. He hasn't
+ * given a typical markup, so no profit figure appears.
+ */
+export const biggerJob = {
+  title: "Then there’s the basement",
+  body: "The homeowner who asked you for two outlets already knows where to ask when it’s time for the basement, the deck or the addition. That could be your next full job, from someone who already has your work in their house.",
+  price: 175000,
+  high: 250000,
+};
+
+/**
+ * The jobsite photo beside the builder line, sent by Joe for the homepage
+ * (Dec 31 2026). Homepage only, and never with anyone's name. Null keeps the
+ * whole band off the page.
+ */
+export const founderPhoto: null | {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+} = {
+  src: "/photos/jobsite.webp",
+  width: 1432,
+  height: 1074,
+  alt: "Three men on a building site, next to a yellow bulldozer",
+};
 
 export type CallbackPoint = {
   id: "straight-to-sub" | "clock" | "status" | "after-hours" | "billable";
@@ -844,22 +959,22 @@ export const featureGroups: FeatureGroup[] = [
     accent: "brand",
     status: "live",
     label: "Callbacks",
-    title: "Warranty callbacks, out of your phone and onto a record",
+    title: "Callbacks that don’t run through your phone",
     summary:
-      "Every request lands in one queue with a clock on it, routes to the right sub, and the homeowner and the sub talk directly from there. You see everything and touch nothing you don’t want to.",
+      "A callback goes straight to the sub for that trade, with photos and a deadline, and he and the homeowner work it out from there. If he goes quiet, he gets reminded, and then you hear about it.",
     points: [
       {
-        title: "SLA tracking on every request",
+        title: "A deadline on every request",
         description:
           "Each request carries acknowledge and schedule targets you set per priority — two hours for an urgent one, days for a punch-list item. You see what’s on time and what’s slipping before the homeowner does.",
       },
       {
-        title: "Automated email reminders",
+        title: "Reminders that go out on their own",
         description:
           "Reminders go out on their own: the sub hears before his response deadline and every few hours after he misses it, and you get escalated when it’s missed. Email is included free, forever. You stop being the relay, and the job still gets closed and billed.",
       },
       {
-        title: "Photo documentation",
+        title: "Photos before and after",
         description:
           "Photos attach to the request from submission through completion, so the record shows the condition before and after the work. You never eat a second trip over a “nobody came.”",
       },
@@ -904,21 +1019,53 @@ export const featureGroups: FeatureGroup[] = [
     icon: BadgeCheck,
     accent: "brand",
     status: "live",
-    label: "White label",
-    title: "Your brand on everything the homeowner touches",
+    label: "Your name on it",
+    title: "Your name in front of the homeowner",
     summary:
-      "Afterkey is white-labeled. Your logo, your colors, and your business name lead the homeowner experience — Afterkey stays in the background.",
+      "Afterkey is white-labeled, so the portal, the emails and the receipts lead with your logo, your colors and your company name. Ours stays small.",
     points: whiteLabelPoints,
+  },
+  {
+    id: "maintenance-jobs",
+    icon: CalendarClock,
+    accent: "brand",
+    status: "live",
+    label: "Maintenance jobs",
+    title: "A reminder that turns into a paid job",
+    summary:
+      "The homeowner gets a reminder when something at the house is due. If they want you to take care of it, they say so, and it goes to your sub as a paid job.",
+    points: [
+      {
+        title: "“Yes, handle it for me”",
+        description:
+          "Turn on the offer for a reminder and the homeowner can answer “Yes, handle it for me” or “I’ll do it myself.” One job at a time, with nothing to sign up for.",
+      },
+      {
+        title: "Your price, seen first",
+        description:
+          "Set a price for the job and the homeowner sees it, then puts a card or bank account on file before the job is booked. Leave the price open and they get one to approve before any work happens. Either way, they’re charged after the work is done.",
+      },
+      {
+        title: "Services they can ask for",
+        description:
+          "List the work you want to offer, like gutter cleaning or an HVAC tune-up, with your price on it. The homeowner requests it from the same portal they use for everything else.",
+      },
+      {
+        title: "Warranty stays separate",
+        description:
+          "Maintenance is upkeep, so it’s paid work. Warranty repairs stay free for the homeowner.",
+      },
+    ],
   },
   {
     id: "ai-binder",
     icon: Sparkles,
     accent: "violet",
     status: "live",
-    label: "AI Home Binder",
-    title: "Maintenance intelligence that shows its sources",
+    label: "Home binder",
+    title: "A maintenance schedule from the home’s own manuals",
     summary:
-      "Upload a home’s documents and Afterkey proposes the maintenance schedule for you — with the source on every line: the document you uploaded, or a verified entry in Afterkey’s shared appliance library. A line without one is marked “needs source.” Every reminder goes out with your name on it.",
+      "Upload a home’s manuals and AI drafts the maintenance schedule, with the source on every line. You check it before the homeowner sees anything. If there’s no source for something, it says so.",
     points: [
       {
         title: "Documents in, schedule out",
@@ -952,8 +1099,8 @@ export const featureGroups: FeatureGroup[] = [
     icon: HardHat,
     accent: "amber",
     status: "live",
-    label: "Subcontractors",
-    title: "Dispatch, ratings, and cost intelligence",
+    label: "Your subs",
+    title: "See who shows up, and what they cost you",
     summary:
       "Assign the right trade, see who actually showed up, and learn what each sub really costs you across every home you’ve built.",
     points: [
@@ -973,7 +1120,7 @@ export const featureGroups: FeatureGroup[] = [
           "Rate performance job by job and watch the pattern build. The sub who generates callbacks on one home is usually generating them on ten — you find out while it’s still one.",
       },
       {
-        title: "Cost intelligence",
+        title: "What each sub costs you",
         description:
           "What each trade and each sub costs you per job, and what each home has cost and earned — the numbers you need before you renegotiate a rate, and before you set a markup that holds.",
       },
@@ -984,10 +1131,10 @@ export const featureGroups: FeatureGroup[] = [
     icon: FileCheck2,
     accent: "emerald",
     status: "live",
-    label: "Compliance",
-    title: "Subcontractor compliance, tracked and flagged",
+    label: "Insurance and licenses",
+    title: "Know whose insurance is about to run out",
     summary:
-      "Define the documents you require, let subs upload them, and see at a glance whose coverage is current, expiring, or lapsed — with a stop-and-acknowledge when you dispatch a sub whose paperwork isn’t.",
+      "Set the documents you require, let your subs upload them, and see who’s current and who isn’t. If you send out a sub whose paperwork has lapsed, Afterkey stops you first.",
     points: [
       {
         title: "You define what’s required",
@@ -1016,10 +1163,10 @@ export const featureGroups: FeatureGroup[] = [
     icon: FileClock,
     accent: "amber",
     status: "live",
-    label: "Billable repairs",
-    title: "Paid repairs, with your markup, paid out automatically",
+    label: "Paid work",
+    title: "Paid jobs, with your markup on them",
     summary:
-      "Today a homeowner calls, you send a sub, the sub bills direct, and you coordinated the whole thing for free. On Afterkey the sub quotes it, your markup goes on top, the homeowner approves and pays in your portal, and the money lands in your account.",
+      "Today the homeowner calls, you send a sub, he bills them direct, and you set the whole thing up for free. On Afterkey the sub quotes it, your markup goes on top, and the homeowner approves and pays in your portal.",
     points: [
       {
         title: "Warranty or billable, decided up front",
@@ -1047,9 +1194,9 @@ export const featureGroups: FeatureGroup[] = [
           "If a homeowner pays a repair by check, cash, or bank transfer, mark the invoice paid and they get an emailed receipt. The record stays complete either way.",
       },
       {
-        title: "Handyman and odd jobs too",
+        title: "Any small job, not just repairs",
         description:
-          "Hang the TV, fix the fence gate, service the boiler — any paid work beyond warranty runs through the same estimate, approval, and payout path. Every one carries your markup.",
+          "Two outlets on the patio, a new garbage disposal, a fence gate that sags. Any paid work outside the warranty runs through the same estimate, approval and payment, with your markup on it.",
       },
     ],
   },
@@ -1058,10 +1205,10 @@ export const featureGroups: FeatureGroup[] = [
     icon: PhoneCall,
     accent: "brand",
     status: smsStatus === "live" ? "live" : "coming-soon",
-    label: "SMS + Voice",
-    title: "A dedicated business line for every builder",
+    label: "Texting",
+    title: "Your own business number",
     summary:
-      "Your own dedicated business number for two-way texting matched to the right request, job texts to your subs, urgent after-hours alerts, day-of coordination, and inbound calls forwarded straight to you.",
+      "Homeowners and subs text a number that belongs to your business, and each reply lands on the right job. Calls forward to you. It’s an optional add-on.",
     points: [
       {
         title: "Your own dedicated number",
@@ -1156,12 +1303,14 @@ export const featureGroups: FeatureGroup[] = [
   },
 ];
 
-// Sales order: the callback first, then the work around it.
+// Sales order (owner decision, Dec 31 2026): the paid work first, then the
+// homeowner's side, then callbacks and everything around them.
 const featureOrder = [
+  "repair-billing",
+  "maintenance-jobs",
+  "white-label",
   "warranty",
   "subcontractors",
-  "white-label",
-  "repair-billing",
   "compliance",
   "sms",
   "setup-and-data",
@@ -1362,12 +1511,11 @@ export const comparisons: Comparison[] = [
     id: "all-in-one",
     title: "Afterkey vs. an all-in-one construction suite",
     verdict:
-      "Construction suites are built for the build — bidding, scheduling, selections, job costing. Warranty is usually a module in an expensive tier. Afterkey does one job, post-closing, and does it thoroughly.",
+      "Construction suites are built for the build — bidding, scheduling, selections, job costing. Warranty is usually one feature among dozens. Afterkey only does what comes after closing.",
     theirs: {
       label: "An all-in-one suite",
       points: [
         "Post-closing is one module among dozens",
-        "The warranty features often sit in the top pricing tier",
         "You pay for estimating and scheduling tools you may already have",
         "Implementation is a project, not an afternoon",
       ],
@@ -1375,7 +1523,7 @@ export const comparisons: Comparison[] = [
     ours: {
       label: "Afterkey",
       points: [
-        "Post-closing is the entire product: callbacks, subs, the homeowner portal, and billable repairs",
+        "What happens after closing is the entire product: paid jobs, maintenance, callbacks and the homeowner portal",
         "Every feature is on every plan — plans differ only by how many active homes they cover",
         "Runs alongside whatever you already use to build",
         "Onboarding is free",
@@ -1383,6 +1531,83 @@ export const comparisons: Comparison[] = [
     },
   },
 ];
+
+/**
+ * Afterkey next to Buildertrend (/compare/buildertrend). Everything in the
+ * `them` column comes from Buildertrend's own public pages. They no longer
+ * publish prices, so never print one. Re-read their pricing and warranty
+ * pages before changing this, and move the date in `checked`.
+ */
+export const buildertrend = {
+  answer:
+    "Buildertrend runs the job while you’re building it. Afterkey starts the day you hand over the keys: paid work at homes you’ve finished, callbacks and maintenance, done by your subs under your name. Plenty of builders could use both.",
+  checked: "Checked against Buildertrend’s public pages in December 2026.",
+  rows: [
+    {
+      label: "Made for",
+      afterkey: "The years after closing",
+      them: "Running the build: scheduling, estimating, selections, job costs and client updates",
+    },
+    {
+      label: "Work after closing",
+      afterkey:
+        "The whole product: paid jobs with your markup, maintenance jobs, callbacks and a home binder",
+      them: "A Warranty feature where clients submit claims and you schedule service appointments",
+    },
+    {
+      label: "Who gets the request",
+      afterkey:
+        "Your sub for that trade, right away. You’re told about it and can see all of it.",
+      them: "You create a service appointment on the claim and send it to the sub to accept",
+    },
+    {
+      label: "Paid jobs after closing",
+      afterkey:
+        "The sub quotes it, your markup goes on top, the homeowner approves, and the payment splits between you and the sub",
+      them: "Ask them how they’d handle a small paid job on a finished house",
+    },
+    {
+      label: "Price",
+      afterkey: `Published. From $${pricing.startingPrice} a month for up to ${pricing.plans[0].homes} homes.`,
+      them: "By quote, based on your business",
+    },
+    {
+      label: "Users",
+      afterkey: "Unlimited team members and subs",
+      them: "Unlimited users and projects",
+    },
+  ],
+  pickThem: {
+    title: "Go with Buildertrend if",
+    points: [
+      "You need scheduling, estimating and job costing for houses under construction.",
+      "You already use it, and only get a few warranty claims a year.",
+      "You want one system for the build and can live with a simpler one for what comes after.",
+    ],
+  },
+  pickUs: {
+    title: "Go with Afterkey if",
+    points: [
+      "You want to earn on homes you’ve already finished.",
+      "You want homeowners and subs to work it out without you in the middle.",
+      "You’re happy with how you run the build and don’t want to change it.",
+    ],
+  },
+  faqs: [
+    {
+      q: "Is Afterkey a Buildertrend alternative?",
+      a: "Only for what happens after closing. Afterkey doesn’t do estimating, construction scheduling or job costing. If you’re looking to replace the software you build with, it isn’t the right fit. If you want the finished homes looked after and earning, it is.",
+    },
+    {
+      q: "Can I use both?",
+      a: "Yes. Keep Buildertrend for the build and add the home to Afterkey at closing. There’s no direct sync between the two today, but you can bring homes in from a spreadsheet, up to 1,000 at a time.",
+    },
+    {
+      q: "How much does Buildertrend cost?",
+      a: "Buildertrend doesn’t list prices on its website. It gives you a quote based on your business, so ask them for a current one. Afterkey’s prices are on the pricing page.",
+    },
+  ] as Faq[],
+};
 
 /** What Afterkey is explicitly not — the honest boundary list. */
 export const notList: string[] = [
@@ -1446,59 +1671,63 @@ export type Faq = { q: string; a: string };
 export const coreFaqs: Faq[] = [
   {
     q: "What is Afterkey?",
-    a: `${brand.definition} It consists of three portals: a builder portal for homes, requests, subcontractors, response clocks, billable repairs, and payouts; a homeowner portal, under the builder’s brand, for submitting requests with photos, following their status, talking to the sub, and approving the price of any billable repair; and a subcontractor portal for assigned jobs, status and photo updates, and compliance documents.`,
+    a: `${brand.definition} Warranty repairs stay free for the homeowner.`,
   },
   {
     q: "Who is Afterkey for?",
-    a: "Afterkey is built for residential home builders, production and custom, roughly 5 to 50 homes a year, and for residential remodelers who do additions, extensions, and whole-house renovations. Both hand a homeowner the keys at the end of the job and then take the callbacks for months or years after. Afterkey is for the ones who want those callbacks off their cell phone: sent straight to the right sub, on a clock, with a record, and billed when they aren’t warranty. The builder or remodeler is the paying customer. Subcontractors use Afterkey free, and homeowners never pay Afterkey; they pay the builder only for billable repairs they approve.",
+    a: "Home builders, custom and production, and remodelers who do additions, extensions and whole-house renovations. If you hand a homeowner the keys at the end of a job and want the work that comes after, it’s for you. You pay for Afterkey. Subs use it free, and homeowners only pay you, for the jobs they approve.",
+  },
+  {
+    q: "How does a builder make money with Afterkey?",
+    a: `You add your markup to the jobs your finished homes keep needing. On a $${paidJob.subPrice} outlet job with a $${paidJob.markup} markup, a homeowner paying by bank pays $${paidJob.bankPrice}: $${paidJob.subPrice} to your sub, $${paidJob.markup} to you, and $${paidJob.processing} for processing. You set the markup, and there’s no platform fee.`,
   },
   {
     q: "Does Afterkey work for remodelers?",
-    a: "Yes. A remodeler hands over the keys at the end of every job, often to the same street of clients year after year, and the callbacks that follow run the same way they do for new construction. Each client’s home goes in as a home, with your warranty dates on it. The homeowner gets a portal under your name, requests go straight to the sub for that trade, and anything outside your warranty is priced with your markup and paid through your portal.",
+    a: "Yes. You hand over the keys at the end of every job, and that house keeps needing work too. Add each client’s home with your warranty dates on it, and they get a portal under your name for repairs, maintenance and callbacks.",
   },
   {
     q: "How much does Afterkey cost?",
-    a: `Afterkey is priced by plan size: one flat monthly price for the number of active homes you cover — ${planSummary}, with a custom plan above ${pricing.customAbove}. Every plan includes unlimited team members and unlimited subcontractors; there are no per-user fees and nothing is billed per home. Archived homes (read-only history) are free and don’t count toward your plan. You can change plans any time from Billing. Optional AI and texting add-ons are priced on the pricing page. There is no platform fee on homeowner payments; the only cost on a repair a homeowner pays through Afterkey is payment processing, at Afterkey’s published flat rates, also on the pricing page. Afterkey never sets or caps the markup you charge on a repair. Onboarding is free. New accounts get a 30-day free trial: a card goes on file at signup, your plan is free for 30 days, and you can cancel anytime before day 31 and pay nothing.`,
+    a: `From $${pricing.startingPrice} a month for up to ${pricing.plans[0].homes} active homes. It’s ${pricing.plans.slice(1).map((p, i, all) => `${i === all.length - 1 ? "and " : ""}$${p.price} for up to ${p.homes}`).join(", ")}, with unlimited team and subs and no contract. The first 30 days are free with a card on file. Texting and AI plans are optional extras.`,
   },
   {
     q: "What happens when a homeowner submits a request after hours?",
-    a: "It is sent at once, any hour of any day: the assigned sub gets the email and the job link, and you get an email and an in-app alert. What happens next depends on the priority and one setting. With “Handle urgent requests after hours” on, which is the default, an urgent request’s response clock starts right away, so if the sub doesn’t respond in time he is nudged and you are escalated overnight. With it off, an urgent request is still sent at once and its clock starts when you open. Normal and low-priority requests are queued for your next opening. With the texting add-on, the sub also gets a text and urgent requests text the escalation phone you save; without it, after-hours alerts reach you by email. The homeowner is told what happens next based on your own response targets, and an urgent request always tells them to shut off what they safely can and call for help first.",
+    a: "It goes out right away, any hour. Your sub gets an email with the job link, and you get an email and an alert in the app. On an urgent request the deadline starts at once too, so he’s reminded and you’re told overnight if he doesn’t answer. You can turn that off, and then the deadline starts when you open. Normal requests wait for your next opening. With the texting add-on, the sub gets a text and urgent requests text you.",
   },
   {
     q: "If requests go straight to the sub, how do I know what’s happening?",
-    a: "You are notified of every request as it comes in, and every message, status update, and photo is on the request for you to see. If a sub misses his response target, you are escalated. Each morning at 7 the Daily Brief email lists, house by house, the follow-ups Afterkey sent for you the day before, what changed, the open jobs, and what needs you. You step in when something needs you instead of relaying every message.",
+    a: "You’re told about every request as it comes in, and you can read every message, update and photo. If a sub misses his deadline, you hear about it. Each morning at 7 you also get one email with what changed, what’s open, and what needs you.",
   },
   {
     q: "How does paid repair work get billed and paid?",
-    a: "The sub quotes the job and your markup is added on top. The homeowner approves the estimate in their portal, which also puts a card or bank account on file; nothing is charged yet. When the work is done — the sub confirms on site that the quote still covers it, and completion photos are required — the homeowner approves the finished job, or the review window passes (24 hours by default), and the saved payment method is charged. The payment splits as it lands: the sub’s share goes straight to the sub’s bank and the rest, your markup included, to your account, at Afterkey’s published processing rates with no platform fee. If a sub hasn’t linked a bank yet, you pay him as you do today and Afterkey keeps his invoice on the record. The charge can never exceed the amount the homeowner approved.",
+    a: "The homeowner approves the price first, and their card or bank account goes on file. Nothing is charged until the work is done and the photos are in. Then they approve the finished job, or your review window passes (24 hours by default), and the payment goes through. The sub’s share goes to his bank and the rest to you. It’s never more than they approved. If a sub hasn’t linked a bank yet, you pay him the way you do today.",
   },
   {
     q: "Who decides whether a request is warranty or billable?",
-    a: "Every request is classified warranty or billable automatically when it comes in, from the home’s warranty dates (plus any per-trade extension you set); a home with no warranty date on file defaults to warranty, never to a bill. The sub cannot change it: if the “leak” turns out to be a hose bib left open, he flags it, you decide, and the homeowner is told. You can also convert a request yourself at any time. Nothing billable is ever charged until the homeowner has approved the price. Warranty work stays warranty, billable work gets billed, and nobody argues about which is which after the fact.",
+    a: "You do. Each request is marked from the home’s warranty dates when it comes in, and if there’s no date on file it counts as warranty. Your sub can flag one he disagrees with, but only you can change it. Nothing billable is charged until the homeowner approves the price.",
   },
   {
     q: "What does the AI in Afterkey actually do?",
-    a: "Afterkey’s AI does four things: it extracts appliances (brand, model, serial, warranty) from uploaded invoices, spec sheets, and photos; it extracts the maintenance tasks a manual prescribes, citing the document; it reads a sub’s paper invoice; and, on homes where the builder turns on Ask Billie, it answers the homeowner’s questions from that home’s own records, citing them. Appliances already in Afterkey’s verified appliance library get their schedule from the library, cited by entry, at no charge. A maintenance interval always comes from one of those two sources; an appliance with neither is marked “needs source.” The builder reviews the proposed list, removes or edits lines, and saves it; nothing reaches a homeowner before that. Emergencies never go to the AI. It does not close requests, price or approve a repair, or say what a warranty covers.",
+    a: "Mostly paperwork. It reads a home’s manuals and drafts the maintenance schedule, with the source on every line, and you check it before the homeowner sees anything. It also pulls appliance details from invoices and photos, and reads a sub’s paper invoice. If you turn on Ask Billie for a home, it answers the homeowner’s questions from that home’s own records. It never closes a request, sets a price, or says what a warranty covers, and emergencies never go to it.",
   },
   {
     q: "Is my data safe with Afterkey?",
-    a: "Builder, homeowner, and subcontractor data is separated by role, so each party sees only what applies to them: homeowners see their own home, and subcontractors see only the jobs assigned to them. Uploaded photos and documents are kept in private storage with no public links: each file opens only for the people that home or job belongs to, and links sent by email or text expire. Afterkey does not sell or trade customer data. Homeowner payments are processed by a PCI-compliant payment processor, and Afterkey does not store card numbers. Documents uploaded to a home’s binder belong to the builder and the homeowner, and are used to build that home’s maintenance record.",
+    a: "Everyone sees only what’s theirs: homeowners see their own home, and subs see only the jobs you’ve given them. Photos and documents are in private storage with no public links. Card numbers go to a PCI-compliant payment processor, and Afterkey never stores them. We don’t sell your data.",
   },
   {
     q: "How is Afterkey different from a general CRM?",
-    a: "A CRM is organized around leads, deals, and a pipeline that ends when a sale closes. Afterkey is organized around homes, service requests, and subcontractors, and begins at the moment a CRM would finish. Afterkey understands warranty periods, appliances, and maintenance intervals; it dispatches subcontractors by trade and tracks their insurance and license expirations; and it gives the homeowner a portal of their own. Afterkey is also priced by the number of active homes you cover, with unlimited users, rather than per seat.",
+    a: "A CRM is for winning the sale and stops when the deal closes. Afterkey starts there. It’s built around homes, jobs and subs, so it knows about warranty dates, appliances and insurance certificates, and it gives the homeowner a portal. It’s also priced by how many homes you cover, not by user.",
   },
   {
     q: "Is Afterkey white-labeled?",
-    a: "Yes. Afterkey is white-labeled, and the branding is the builder’s throughout. Builders upload their own logo and set their brand colors in settings, and those carry across the homeowner portal. The builder’s business name appears on the portal, on every email notification, on payment receipts, and on the handoff binder given to the homeowner. Builders on the SMS add-on get a dedicated business number that homeowners text directly. A few specifics worth stating plainly: homeowners reach the portal through branded links rather than a custom domain of the builder’s own; every email carries the builder’s business name in the From line — “Your Company (via Afterkey)” — but is sent from Afterkey’s address; payment receipts and the handoff binder carry a small “Powered by Afterkey” line; and the sign-in screen, the terms, and the privacy policy are Afterkey’s. The brand that leads the homeowner experience is the builder’s.",
+    a: "Yes. Your logo, colors and company name lead the portal, the emails, the receipts and the home binder. Ours still shows in a few places: emails come from “Your Company (via Afterkey),” receipts and the binder say “Powered by Afterkey,” and the sign-in screen and terms are ours. Homeowners open the portal from a link you send, not from a web address of your own.",
   },
   {
     q: "How do homeowners use Afterkey?",
-    a: "Homeowners get access to a browser-based portal, white-labeled under the builder's business — there is no app to download. They submit warranty and service requests with photos, talk directly with the sub assigned to the job, approve the price of any billable repair before they are charged, see the documents and maintenance reminders for their home, and see the full service history of the house. Warranty work is never charged.",
+    a: "In a browser on any phone, with no app to download. They ask for work or report a problem with photos, talk to the sub, approve the price of anything billable, and find their home’s documents, reminders and history. Warranty work is never charged.",
   },
   {
     q: "Do subcontractors have to pay for Afterkey?",
-    a: "No. Subcontractors use Afterkey free. They open each job from a link — no app, no login — update status from the jobsite, upload the completion photos every job requires, and keep compliance documents such as general liability, workers’ compensation, auto insurance, trade licenses, and W-9s current. Once they link a bank, their share of paid work is sent to them automatically. Every Afterkey plan includes unlimited subcontractors, so adding trades never increases the bill.",
+    a: "No, subs use it free. They open each job from a link, with no app and no login, and post their photos when it’s done. Once a sub links his bank, his share of paid work goes there automatically. Unlimited subs are in every plan.",
   },
   {
     q: "Does Afterkey find new subcontractors for me?",
@@ -1506,11 +1735,11 @@ export const coreFaqs: Faq[] = [
   },
   {
     q: "What is an “active home”?",
-    a: "An active home is a home you are actively serving on Afterkey: the homeowner can submit requests, subs get dispatched, and the record keeps growing. Active homes are what count toward your plan, and a home counts the same regardless of its age. An archived home is free and doesn’t count: it is read-only, with the full history and binder preserved, and you can reactivate it any time, which counts it toward your plan again.",
+    a: "A finished home you’re covering now: the homeowner can send requests and your subs get the jobs. Active homes are the only thing that counts toward your plan. Archive a home and it’s free, with its history kept. You can bring it back any time.",
   },
   {
     q: "How long does it take to get started with Afterkey?",
-    a: "Onboarding is free: you subscribe, add your homes and subcontractors, and start logging requests the same day. Every new account starts with a 30-day free trial on your real homes, not a sandbox: your plan is free for 30 days, and you can cancel anytime before day 31 and pay nothing. Existing homes come in all at once from a spreadsheet (up to 1,000 at a time), or one at a time; upload a home’s documents and Afterkey extracts the appliances and proposes the maintenance schedule for you to review and save.",
+    a: "You can add your homes and subs and take a request the same day. Bring homes in from a spreadsheet, up to 1,000 at a time, or add them one by one. Setup is free, and nothing goes to a homeowner until you invite them.",
   },
   {
     q: "Does Afterkey pay my subcontractors?",
@@ -1526,15 +1755,15 @@ export const coreFaqs: Faq[] = [
   },
   {
     q: "Does Afterkey register appliances with the manufacturer?",
-    a: "Afterkey keeps the list and your team or your sub fills in the form. Every appliance in the home’s binder goes on one registration list with its model number, serial number, install date and the home’s address ready to copy, and a link to the manufacturer’s page where we have one. By default heating, cooling and water heaters go to the sub you have on file for them, by a link with no login. Your team keeps the rest, and you can change who does any of them. Reminders go out while items are still open, and the confirmation number and proof are saved in the homeowner’s binder. Registering doesn’t guarantee coverage; the manufacturer’s own terms decide that.",
+    a: "No, a person still fills in the maker’s form, but Afterkey makes it quick. Each home gets one list with the model, serial number and install date ready to copy. Heating, cooling and water heaters go to the sub who installed them, and the rest stays with your team. The confirmation is saved in the homeowner’s binder. Registering doesn’t guarantee coverage; the maker’s own terms decide that.",
   },
   {
     q: "Can homeowners report a problem by scanning a QR code?",
-    a: "Yes. Builders print QR stickers for each home, six to a page, and put them by the water heater, electrical panel, sinks and garage; the same code is on the handoff packet. The homeowner scans one with their phone camera to report a problem with a photo or open their home binder. Anyone else who scans it, like a guest or a later owner, only sees the builder’s name and phone number. The codes never expire.",
+    a: "Yes. Print stickers for each home and put them by the water heater, the panel and the sinks. The homeowner scans one to report a problem or open their binder. Anyone else who scans it sees only your name and phone number.",
   },
   {
     q: "How does the sub get into the home?",
-    a: "Every request asks the homeowner whether someone will be home, whether it’s OK to come in if no one is, about pets, and for any gate, lockbox or alarm code. Homeowners can save their answers once and change them for a single visit. The assigned sub sees them on the job page while the job is open; codes are never sent by email or text, and the sub stops seeing them once the job is closed. The builder can see and edit them on the home’s page.",
+    a: "Every request asks whether someone will be home, whether it’s OK to come in, about pets, and for any gate or lockbox code. The sub sees the answers on the job page while the job is open. Codes are never emailed or texted, and he stops seeing them once the job is closed.",
   },
   {
     q: "Can Afterkey help me get Google reviews?",
@@ -1542,7 +1771,7 @@ export const coreFaqs: Faq[] = [
   },
   {
     q: "What happens when one of my homes is sold?",
-    a: "You change the homeowner on the home in one step. The previous owner’s login loses access right away and any card or bank account saved on the home is removed. You can invite the new owner in the same step, and they start with a clean portal: the binder, maintenance schedule and documents you share, but none of the previous owner’s requests or messages. You keep the full history.",
+    a: "You switch the home to the new owner in one step. The old owner’s login and saved card are removed, and the new owner starts with a clean portal and the home’s binder. They don’t see the last owner’s requests or messages. You keep the full history.",
   },
   {
     q: "Do scheduled visits show up in Google or Apple Calendar?",
@@ -1558,7 +1787,7 @@ export const coreFaqs: Faq[] = [
   },
   {
     q: "Can I cancel Afterkey at any time?",
-    a: "Yes. Afterkey is month-to-month with no contracts and no termination fees. New accounts start with a 30-day free trial: close your account from Billing before day 31 and your subscription is never charged. Cancel after that and your account works until the end of the month you’ve paid for; that month isn’t refunded. Your rate is locked for 24 months from your first charge; after that, any increase requires 60 days’ notice, takes effect at your next billing cycle, and is never applied mid-term or retroactively.",
+    a: "Yes. It’s month to month, with no contract and no cancellation fee. Close your account before day 31 and your plan is never charged. After that, it keeps working until the end of the month you’ve paid for, and that month isn’t refunded.",
   },
 ];
 
@@ -1660,22 +1889,174 @@ export type UseCase = {
   problem: { title: string; points: string[] };
   solution: { title: string; points: { title: string; description: string }[] };
   faqs: Faq[];
+  /** A real screen for the page, by name (src/components/site/Screens.tsx). */
+  screen: "paid" | "price" | "callback" | "subJob" | "services" | "maintenance";
 };
 
 export const useCases: UseCase[] = [
   {
+    slug: "home-service-business",
+    icon: Wallet,
+    accent: "brand",
+    navLabel: "Earning after closing",
+    title: "Making money from homes you’ve finished",
+    h1: "How home builders make money after closing",
+    metaTitle: "How Home Builders Make Money After Closing",
+    metaDescription:
+      "The house keeps needing work after you hand over the keys. How builders and remodelers can run those jobs through their own subs, with a markup on each one.",
+    lede: "The simplest way for a home builder to earn after closing is to take on the paid jobs the house keeps needing. The homeowner asks you, your own sub does the work, and your markup goes on top of his price. Afterkey is the software that runs those jobs under your name.",
+    screen: "paid",
+    problem: {
+      title: "Where that money goes now",
+      points: [
+        "The homeowner searches online for a handyman, and you never hear about the job.",
+        "They call you, you send your electrician, and he bills them direct. You set it all up for free.",
+        "Nobody in your office has time to schedule, chase and collect on a $400 job.",
+        "When they’re ready to finish the basement, they call whoever has been in the house lately.",
+      ],
+    },
+    solution: {
+      title: "How it runs on Afterkey",
+      points: [
+        {
+          title: "The homeowner asks in one place",
+          description:
+            "Your portal carries your name, logo and colors. They can describe a job, or pick a service you’ve listed with a price on it.",
+        },
+        {
+          title: "Your sub gets it right away",
+          description:
+            "The request goes straight to your sub for that trade, with the address, the photos and the homeowner’s number. He opens it from a link, with no app and no login.",
+        },
+        {
+          title: "Your markup is in the price",
+          description:
+            "The sub quotes the job and your markup goes on top. The homeowner sees one price for paying by bank and one for paying by card, and approves it before any work happens.",
+        },
+        {
+          title: "The payment splits by itself",
+          description:
+            "They’re charged after the work is done. The sub’s share goes to his bank once he’s linked it, and the rest goes to you. You don’t send an invoice or write a check.",
+        },
+        {
+          title: "Reminders bring in the next job",
+          description:
+            "When the furnace is due for service, the homeowner hears from you and can answer “Yes, handle it for me.”",
+        },
+        {
+          title: "You’re still there for the big one",
+          description:
+            "A homeowner who asks you about the gutters knows where to ask about the addition.",
+        },
+      ],
+    },
+    faqs: [
+      {
+        q: "How much can a builder make on small jobs after closing?",
+        a: `It depends on how many homes you’ve finished, how often they ask, and the markup you set. As an example, not a promise: ${earningsExample.homes} finished homes, ${earningsExample.jobsPerHome} paid jobs a year at each, and a $${earningsExample.markup} markup on each job comes to $${earningsExample.yearly.toLocaleString("en-US")} a year after your subs are paid. Afterkey’s plan for up to ${earningsExample.planHomes} homes is $${earningsExample.planPrice} a month, or $${earningsExample.afterkeyYearly.toLocaleString("en-US")} a year, which leaves $${earningsExample.left.toLocaleString("en-US")}.`,
+      },
+      {
+        q: "What kinds of jobs work best?",
+        a: "The ones your subs already do: outlets and fixtures, plumbing repairs, gutter cleaning, HVAC service, drywall and paint touch-ups, a fence gate that sags. Anything outside your warranty that a homeowner would otherwise look for online.",
+      },
+      {
+        q: "Do I need to hire anyone?",
+        a: "No. The work goes to the subs you already use, and Afterkey handles the scheduling, reminders and payment. Your plan includes unlimited subs and team members.",
+      },
+      {
+        q: "Does this work for remodelers?",
+        a: "Yes. A remodeler hands a homeowner the keys at the end of every job, and that house keeps needing work too. Add the home, and the homeowner gets the same portal under your name.",
+      },
+      {
+        q: "Do I need a license for repair and maintenance work?",
+        a: "Rules for home improvement work differ by state, and sometimes by county or city, and a new-home builder’s license doesn’t always cover it. Check what applies where you work, and make sure your insurance and your subs’ insurance cover the jobs you take on.",
+      },
+    ],
+  },
+  {
+    slug: "repairs-after-warranty",
+    icon: FileClock,
+    accent: "brand",
+    navLabel: "Repairs after the warranty",
+    title: "Charging for repairs after the warranty",
+    h1: "Charging for repairs after the warranty ends",
+    metaTitle: "Charging for Repairs After the Builder Warranty Ends",
+    metaDescription:
+      "When a repair is no longer yours to cover, it’s a paid job. How builders and remodelers can price it, get it approved first, and keep warranty work free.",
+    lede: "Once a repair is outside your warranty, it’s a paid job like any other: your sub’s price, plus your markup, approved by the homeowner before the work starts. The hard part is having that conversation without a fight. Afterkey marks each request warranty or billable when it comes in, and the homeowner sees the price before anything happens.",
+    screen: "price",
+    problem: {
+      title: "Why builders end up doing it for free",
+      points: [
+        "Nobody checked the warranty date until the sub was already in the driveway.",
+        "You didn’t want to argue over $200, so you ate it. Then the next one was $600.",
+        "The homeowner heard about the cost after the work was done.",
+        "The sub billed them direct, and you spent an hour setting it up.",
+      ],
+    },
+    solution: {
+      title: "How it runs on Afterkey",
+      points: [
+        {
+          title: "It’s marked when it comes in",
+          description:
+            "Each request is marked warranty or billable from the dates you put on the home, including any longer coverage by trade. If there’s no date on file, it counts as warranty, so nobody gets a surprise.",
+        },
+        {
+          title: "You make the call",
+          description:
+            "If your sub gets there and finds a hose bib somebody left open all winter, he can flag it. He can’t change it. You decide, and the homeowner is told.",
+        },
+        {
+          title: "The price comes before the work",
+          description:
+            "The sub quotes it, your markup goes on, and the homeowner approves it in your portal. Their card or bank account goes on file, and nothing is charged yet.",
+        },
+        {
+          title: "Never more than they approved",
+          description:
+            "If the job turns out to be bigger, they get a new price to approve first. They’re charged when the work is done and the photos are in.",
+        },
+        {
+          title: "Warranty work stays free",
+          description:
+            "A warranty repair goes to the sub the same way, and the homeowner never pays for it.",
+        },
+      ],
+    },
+    faqs: [
+      {
+        q: "Can a builder charge for repairs after the warranty expires?",
+        a: "In general, yes. Work that isn’t covered by your warranty is a new job, and you can price it like one. What you still owe depends on your written warranty and your state’s law, and some states give homeowners longer coverage for structural or hidden defects. If a repair could fall into that group, check with your attorney before you charge for it.",
+      },
+      {
+        q: "How much markup should a builder put on a repair?",
+        a: "That’s up to you, and Afterkey never sets it. Start from what it costs you to stand behind the job, then look at what homeowners near you pay for the same work.",
+      },
+      {
+        q: "What if the homeowner says it should be covered?",
+        a: "The request has the warranty date, the photos and every message on it, so you’re both looking at the same thing. You can switch a request between warranty and billable yourself at any time, and the homeowner is told when you do.",
+      },
+      {
+        q: "Who gets paid, and when?",
+        a: "The homeowner’s saved card or bank account is charged after they approve the finished job, or after your review window passes, which is 24 hours unless you change it. The sub’s share goes to his bank once he’s linked it, and the rest goes to you, less processing if you’ve chosen to cover that yourself.",
+      },
+    ],
+  },
+  {
     slug: "warranty-service-requests",
+    screen: "callback",
     icon: ClipboardCheck,
     accent: "brand",
-    navLabel: "Warranty & service requests",
-    title: "Warranty and service request management",
-    h1: "Service request software built for builder warranty work",
+    navLabel: "Warranty callbacks",
+    title: "Managing warranty callbacks",
+    h1: "Warranty callbacks that don’t run through your phone",
     metaTitle: "Punch List & Service Request Software for Home Builders",
     metaDescription:
       "Track every warranty request, punch list item, and service call in one queue with SLA clocks, automated reminders, and photo documentation. See pricing.",
-    lede: "Afterkey is service request software for residential home builders. Every warranty request, punch list item, and post-closing service call lands in a single queue with a response clock, an assigned subcontractor, and a timestamped record that stays attached to the home.",
+    lede: "Afterkey is punch list and service request software for home builders. A callback goes from the homeowner straight to the sub for that trade, with photos and a deadline. If he goes quiet, he gets reminded, and then you hear about it. Everything stays on the home’s record.",
     problem: {
-      title: "What warranty requests look like without a system",
+      title: "What callbacks look like without it",
       points: [
         "Requests arrive by text, voicemail, and email, and the only queue is somebody’s memory.",
         "Nobody knows which requests are stale until a homeowner escalates.",
@@ -1685,7 +2066,7 @@ export const useCases: UseCase[] = [
       ],
     },
     solution: {
-      title: "What Afterkey does about it",
+      title: "How it runs on Afterkey",
       points: [
         {
           title: "One queue, with a clock on every request",
@@ -1736,6 +2117,7 @@ export const useCases: UseCase[] = [
   },
   {
     slug: "subcontractor-management",
+    screen: "subJob",
     icon: HardHat,
     accent: "amber",
     navLabel: "Subcontractor management",
@@ -1744,7 +2126,7 @@ export const useCases: UseCase[] = [
     metaTitle: "Subcontractor Management Software for Home Builders",
     metaDescription:
       "Dispatch subs by trade, track day-of arrival, rate performance, and gate assignments on current insurance and licenses. See how Afterkey protects builders.",
-    lede: "Afterkey is subcontractor management software for residential home builders. It dispatches work to your existing subcontractor roster by trade, tracks day-of arrival and completion, rates performance across every home, and blocks — or knowingly logs — any assignment to a sub whose insurance or license has lapsed.",
+    lede: "Afterkey is subcontractor management software for residential home builders. It dispatches work to your existing subcontractor roster by trade, tracks day-of arrival and completion, rates performance across every home, and blocks or logs any assignment to a sub whose insurance or license has lapsed.",
     problem: {
       title: "Where sub dispatch breaks down",
       points: [
@@ -1756,7 +2138,7 @@ export const useCases: UseCase[] = [
       ],
     },
     solution: {
-      title: "What Afterkey does about it",
+      title: "How it runs on Afterkey",
       points: [
         {
           title: "Assign by trade, with the history attached",
@@ -1797,12 +2179,13 @@ export const useCases: UseCase[] = [
   },
   {
     slug: "homeowner-portal",
+    screen: "services",
     icon: Users,
     accent: "emerald",
     navLabel: "Homeowner portal",
     title: "The homeowner portal",
     h1: "A builder homeowner portal your buyers will actually use",
-    metaTitle: "Builder Homeowner Portal Software | Afterkey",
+    metaTitle: "Homeowner Portal Software for Builders",
     metaDescription:
       "Give buyers a browser-based portal to submit requests, track status, message you, and see their home’s maintenance schedule and service history.",
     lede: "Afterkey gives every home you build a homeowner portal: a browser-based place where your buyer submits warranty requests with photos, tracks each one through to completion, messages you directly, and sees the maintenance schedule and full service history for their home. There is no app to download.",
@@ -1817,7 +2200,7 @@ export const useCases: UseCase[] = [
       ],
     },
     solution: {
-      title: "What Afterkey does about it",
+      title: "How it runs on Afterkey",
       points: [
         {
           title: "Requests come in structured, with photos",
@@ -1863,15 +2246,16 @@ export const useCases: UseCase[] = [
   },
   {
     slug: "home-maintenance-reminders",
+    screen: "maintenance",
     icon: CalendarClock,
     accent: "violet",
     navLabel: "Maintenance reminders",
-    title: "AI-built maintenance schedules and reminders",
+    title: "Maintenance reminders that bring in work",
     h1: "Home maintenance reminder software for builders",
     metaTitle: "Home Maintenance Reminder Software for Home Builders",
     metaDescription:
       "Afterkey builds each home’s maintenance schedule from its own documents, cites every source, and reminds homeowners automatically. See how it works.",
-    lede: "Afterkey is home maintenance reminder software for residential home builders. It reads a home’s own documents — owner’s manuals, spec sheets, invoices — proposes the maintenance schedule for that specific house, cites the source behind every interval, and sends the reminders to the homeowner automatically once the builder confirms the schedule.",
+    lede: "Afterkey is home maintenance reminder software for residential home builders. It reads a home’s own manuals, drafts a maintenance schedule for you to check, and shows the source on every line. Then it reminds the homeowner when something is due, and they can hand the job to you.",
     problem: {
       title: "Why builders stop giving homeowners maintenance guidance",
       points: [
@@ -1883,7 +2267,7 @@ export const useCases: UseCase[] = [
       ],
     },
     solution: {
-      title: "What Afterkey does about it",
+      title: "How it runs on Afterkey",
       points: [
         {
           title: "The schedule builds itself from the home’s documents",
