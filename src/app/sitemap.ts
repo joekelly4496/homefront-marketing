@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
+import { visiblePosts } from "@/lib/blog";
 import { useCases } from "@/lib/content";
 
 /**
@@ -10,8 +11,8 @@ import { useCases } from "@/lib/content";
 const UPDATED = "2026-12-31";
 
 /**
- * Indexable routes only. /login is noindexed and deliberately absent — listing
- * a page you have asked crawlers not to index is a conflicting signal.
+ * Indexable routes only. /login is in: the app's own sign-in screens are
+ * noindex, so this is the one Google should show for "afterkey login".
  */
 const routes: {
   path: string;
@@ -21,6 +22,7 @@ const routes: {
   updated?: string;
 }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },
+  { path: "/how-it-works", priority: 0.9, changeFrequency: "monthly" },
   { path: "/features", priority: 0.9, changeFrequency: "monthly" },
   { path: "/pricing", priority: 0.9, changeFrequency: "monthly" },
   { path: "/use-cases", priority: 0.8, changeFrequency: "monthly" },
@@ -35,6 +37,23 @@ const routes: {
   { path: "/compare/buildertrend", priority: 0.7, changeFrequency: "monthly" },
   { path: "/for-subcontractors", priority: 0.6, changeFrequency: "monthly" },
   { path: "/for-homeowners", priority: 0.6, changeFrequency: "monthly" },
+  ...(visiblePosts.length > 0
+    ? [
+        {
+          path: "/blog",
+          priority: 0.7,
+          changeFrequency: "weekly" as const,
+          updated: visiblePosts[0].date,
+        },
+      ]
+    : []),
+  ...visiblePosts.map((post) => ({
+    path: `/blog/${post.slug}`,
+    priority: 0.7,
+    changeFrequency: "monthly" as const,
+    updated: post.date,
+  })),
+  { path: "/login", priority: 0.6, changeFrequency: "yearly" },
   { path: "/about", priority: 0.5, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.5, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.2, changeFrequency: "yearly", updated: "2026-11-09" },

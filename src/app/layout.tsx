@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { visiblePosts } from "@/lib/blog";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { ContactWidget } from "@/components/ContactWidget";
@@ -86,12 +87,12 @@ export default function RootLayout({
           Skip to content
         </a>
         <JsonLd data={siteGraph} />
-        <Navigation />
+        <Navigation showBlog={visiblePosts.length > 0} />
         <main id="main">{children}</main>
         {/* Ad landing pages carry their own minimal footer and no
             floating widget: one page, one decision. */}
         <HideOnLanding>
-          <Footer />
+          <Footer showBlog={visiblePosts.length > 0} />
           <ContactWidget />
         </HideOnLanding>
         <ReplayConsent />

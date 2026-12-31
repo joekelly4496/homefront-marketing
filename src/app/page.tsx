@@ -109,6 +109,14 @@ export default function HomePage() {
             Real screens from the app, using our made-up demo company, Harbor
             Ridge Homes.
           </p>
+          <p className="mt-6 text-lg">
+            <Link
+              href="/how-it-works"
+              className="font-semibold text-ink underline decoration-brass decoration-2 underline-offset-4"
+            >
+              See how the rest of it works
+            </Link>
+          </p>
         </Container>
       </section>
 

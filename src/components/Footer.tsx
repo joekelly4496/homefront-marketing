@@ -7,6 +7,7 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
     {
       heading: "Product",
       links: [
+        { href: "/how-it-works", label: "How it works" },
         { href: "/features", label: "Features" },
         { href: "/pricing", label: "Pricing" },
         { href: "/compare", label: "Compare" },
@@ -24,11 +25,11 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
       })),
     },
     {
-      heading: "Portals",
+      heading: "Sign in",
       links: [
         { href: loginUrls.builder, label: "Builder login" },
         { href: loginUrls.homeowner, label: "Homeowner login" },
-        { href: loginUrls.sub, label: "Subcontractor login" },
+        { href: loginUrls.sub, label: "Sub login" },
         { href: signupHref, label: "Create an account" },
       ],
     },
@@ -36,6 +37,7 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
       heading: "Company",
       links: [
         { href: "/about", label: "About" },
+        { href: "/blog", label: "Blog" },
         { href: "/contact", label: "Contact" },
         { href: "/privacy", label: "Privacy" },
         { href: "/terms", label: "Terms" },
@@ -43,7 +45,7 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
     },
   ];
 
-export default function Footer() {
+export default function Footer({ showBlog }: { showBlog: boolean }) {
   return (
     <footer className="bg-panel text-paper">
       <div className="mx-auto max-w-[1320px] px-5 py-14 sm:px-10 sm:py-16">
@@ -69,7 +71,7 @@ export default function Footer() {
                 {col.heading}
               </h2>
               <ul className="mt-4 space-y-3">
-                {col.links.map((link) => (
+                {col.links.filter((l) => showBlog || l.href !== "/blog").map((link) => (
                   <li key={link.href + link.label}>
                     <Link
                       href={link.href}

@@ -126,6 +126,9 @@ creates legal, carrier, or credibility exposure:
 | --- | --- |
 | `/` | warranty and home service software for home builders |
 | `/features` | home builder warranty management software |
+| `/how-it-works` | how Afterkey works |
+| `/login` | Afterkey login (the app’s own sign-in screens are noindex) |
+| `/blog/<slug>` | one builder problem each, in his words |
 | `/use-cases/home-service-business` | how home builders make money after closing |
 | `/use-cases/repairs-after-warranty` | charging for repairs after the builder warranty |
 | `/compare/buildertrend` | Buildertrend alternative (after closing) |
