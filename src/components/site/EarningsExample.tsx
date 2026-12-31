@@ -83,9 +83,9 @@ export function EarningsExample() {
               {money(biggerJob.price)}
             </p>
             <p className="mt-3 max-w-[600px] text-pretty text-lg leading-normal text-mist sm:text-xl">
-              is what one finished basement can run on Long Island, and some
-              pass {money(biggerJob.high)}. That’s the full price of the job,
-              before your subs and materials.
+              is what one finished basement can run, and some pass{" "}
+              {money(biggerJob.high)}. That’s the full price of the job, before
+              your subs and materials.
             </p>
           </div>
         </div>

@@ -314,7 +314,7 @@ content.ts and must not be rendered anywhere else.
 
 - The builder's typical markup on a big job. `biggerJob` shows only the full
   price Joe gave (about $175,000 for a basement, some past $250,000), never a
-  profit.
+  profit, and never tied to Long Island (Joe, Dec 31 2026).
 - Customer quotes: none yet. Leave the space out until there's a real one.
 
 ## The look (owner decision, Dec 31 2026)
