@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
 import { visiblePosts } from "@/lib/blog";
+import { guides } from "@/lib/guides";
 import { useCases } from "@/lib/content";
 
 /**
@@ -52,6 +53,12 @@ const routes: {
     priority: 0.7,
     changeFrequency: "monthly" as const,
     updated: post.date,
+  })),
+  ...guides.map((g) => ({
+    path: `/guides/${g.slug}`,
+    priority: 0.8,
+    changeFrequency: "monthly" as const,
+    updated: g.checked,
   })),
   { path: "/login", priority: 0.6, changeFrequency: "yearly" },
   { path: "/about", priority: 0.5, changeFrequency: "yearly" },

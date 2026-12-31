@@ -1,4 +1,5 @@
 import { visiblePosts } from "@/lib/blog";
+import { guides } from "@/lib/guides";
 import { absoluteUrl } from "@/lib/site";
 import {
   brand,
@@ -67,6 +68,12 @@ Afterkey is used after a home closes, not during construction. It is organized a
 
 What Afterkey is not:
 ${notList.map((n) => `- ${n}`).join("\n")}`,
+)}
+${section(
+  "State warranty guides for builders",
+  guides
+    .map((g) => `- [${g.h1}](${absoluteUrl(`/guides/${g.slug}`)}): ${g.answer} (General information, checked ${g.checked}; not legal advice.)`)
+    .join("\n"),
 )}
 ${visiblePosts.length > 0 ? section(
   "From the blog",

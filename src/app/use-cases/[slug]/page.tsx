@@ -15,6 +15,7 @@ import {
   webPageSchema,
 } from "@/lib/schema";
 import { visiblePosts } from "@/lib/blog";
+import { guides } from "@/lib/guides";
 import { useCases, findUseCase } from "@/lib/content";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -177,6 +178,17 @@ export default async function UseCasePage({ params }: Params) {
                     className="block py-4 text-lg font-semibold text-ink underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-brass sm:text-xl"
                   >
                     {post.title}
+                  </Link>
+                </li>
+              ))}
+            {slug === "warranty-service-requests" &&
+              guides.map((g) => (
+                <li key={g.slug} className="border-t border-rule">
+                  <Link
+                    href={`/guides/${g.slug}`}
+                    className="block py-4 text-lg font-semibold text-ink underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-brass sm:text-xl"
+                  >
+                    {g.h1}
                   </Link>
                 </li>
               ))}
