@@ -374,6 +374,12 @@ voice, imagery and page craft; run the humanizer pass on every visible word.
 - `/login` is the ONE sign-in page Google should show: the app's own sign-in
   screens are noindex, so keep this one indexable, in the sitemap and out of
   robots.txt. "Sign in" shows in the header on every size, phones included.
+- **State guides** (`src/lib/guides.ts`, `/guides/<slug>`, Dec 31 2026): what a
+  builder owes after closing, one page per state (New York, New Jersey), never
+  one per town. Joe published them without an attorney's review, so never write
+  or imply that one looked at them. Every line comes from the official text
+  linked on the page: re-read those sources before changing a word, then update
+  `checked`. Always keep "general information, not legal advice".
 - **Blog** (`src/lib/blog.ts`, bodies in `src/content/blog/`): one post a week
   about one builder problem: what it costs him and how Afterkey handles it,
   never a free fix. JOE APPROVES EVERY POST. A new post is `approved: false`,

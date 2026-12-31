@@ -226,6 +226,31 @@ export function blogPostSchema(post: {
   };
 }
 
+/** A state guide: an article with the date it was last checked. */
+export function articleSchema(a: {
+  path: string;
+  title: string;
+  description: string;
+  date: string;
+}) {
+  const url = absoluteUrl(a.path);
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: a.title,
+    description: a.description,
+    datePublished: a.date,
+    dateModified: a.date,
+    url,
+    mainEntityOfPage: url,
+    image: absoluteUrl("/opengraph-image.png"),
+    author: { "@id": organizationId },
+    publisher: { "@id": organizationId },
+    isPartOf: { "@id": websiteId },
+    inLanguage: "en-US",
+  };
+}
+
 /** Wraps nodes into a single @graph document. */
 export function graph(nodes: object[]) {
   return { "@context": "https://schema.org", "@graph": nodes };

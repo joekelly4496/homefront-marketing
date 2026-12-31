@@ -129,6 +129,8 @@ creates legal, carrier, or credibility exposure:
 | `/how-it-works` | how Afterkey works |
 | `/login` | Afterkey login (the app’s own sign-in screens are noindex) |
 | `/blog/<slug>` | one builder problem each, in his words |
+| `/guides/new-york-new-home-warranty` | New York new home warranty (builder side) |
+| `/guides/new-jersey-new-home-warranty` | New Jersey new home warranty (builder side) |
 | `/use-cases/home-service-business` | how home builders make money after closing |
 | `/use-cases/repairs-after-warranty` | charging for repairs after the builder warranty |
 | `/compare/buildertrend` | Buildertrend alternative (after closing) |

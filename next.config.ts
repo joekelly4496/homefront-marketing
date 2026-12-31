@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
       { source: "/signin", destination: "/login", permanent: false },
       { source: "/sign-in", destination: "/login", permanent: false },
       { source: "/log-in", destination: "/login", permanent: false },
+      { source: "/guides", destination: "/blog", permanent: false },
       // Memberships are hidden (owner decision, Nov 22 2026: the site sells
       // callbacks only). Temporary so the page can come back later; the
       // source in src/app/memberships stays but is never reached.

@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
 import type { Faq } from "@/lib/content";
 import Middleman from "@/content/blog/middleman";
+import SomebodyElsesTruck from "@/content/blog/somebody-elses-truck";
+import WhichTuesday from "@/content/blog/which-tuesday";
 
 /**
  * The blog. One post a week, each about one problem builders really have:
@@ -50,6 +52,58 @@ const posts: Post[] = [
       {
         q: "Will my homeowner think she’s been handed off?",
         a: "The portal has your name, logo and colors on it, and the person who shows up is the sub you chose. Receipts carry a small “Powered by Afterkey” line. What she notices is that she asked you for something and it got done.",
+      },
+    ],
+  },
+  {
+    slug: "sub-wont-come-back-to-finish",
+    title: "He said Tuesday. Which Tuesday?",
+    metaTitle: "When a Sub Won’t Come Back to Fix a Callback",
+    metaDescription:
+      "He’s a good sub, he’s been paid, and he keeps saying Tuesday. What a sub who won’t come back costs a builder, and how to quit being the reminder.",
+    answer:
+      "A good sub stops coming back because he’s been paid, he’s on another job, and nothing happens when he misses the day he gave you. It changes when the visit has a deadline, the homeowner can see it, and something other than you keeps after him.",
+    date: "2027-01-07",
+    approved: false,
+    Body: WhichTuesday,
+    faqs: [
+      {
+        q: "What if my sub ignores the reminders too?",
+        a: "Then you hear about it, with the house, the job and how late it is, and you decide what to do. Afterkey can’t make somebody show up. It makes sure you know he didn’t, before the homeowner has to tell you.",
+      },
+      {
+        q: "Does he get reminders at night?",
+        a: "Not for ordinary work. Unless you change it, those wait for your business hours. Urgent requests go out right away, at any hour.",
+      },
+      {
+        q: "Does the homeowner see that he’s late?",
+        a: "She sees the day and window he picked, and whether he’s on his way or running late. The reminders and alerts about missed deadlines go to him and to you.",
+      },
+    ],
+  },
+  {
+    slug: "past-clients-hiring-other-contractors",
+    title: "Whose truck is that in their driveway?",
+    metaTitle: "Why Past Clients Hire Another Contractor",
+    metaDescription:
+      "You built the house, they loved you, and someone else is building the deck. Why past clients don’t call their builder back, and how to be who they ask.",
+    answer:
+      "Past clients often hire someone else because it never crossed their mind to ask you, and it can start with a small job they didn’t want to bother you about. Builders keep that work by being the easiest one to ask, for small jobs too, and by having their own subs do it.",
+    date: "2027-01-14",
+    approved: false,
+    Body: SomebodyElsesTruck,
+    faqs: [
+      {
+        q: "Won’t small jobs take up all my time?",
+        a: "They would if you ran each one by phone. Here the request, the price, the visit and the payment go between the homeowner and your sub, with your markup on it. You can look in whenever you want, and you’re told when something needs you.",
+      },
+      {
+        q: "What if they already have my electrician’s number?",
+        a: "Some will call him, and you can’t stop that. The portal gives them a reason not to: the price is in writing before he starts, they pay after it’s done, and it’s all on the house’s record under your name.",
+      },
+      {
+        q: "Does this work for remodelers?",
+        a: "Yes. A finished kitchen or addition is a house you know with a client who trusts you. Add it the same way, and they get the same portal.",
       },
     ],
   },

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
+import { guides } from "@/lib/guides";
 import { brand, signupHref, loginUrls, useCases } from "@/lib/content";
 
 const columns: { heading: string; links: { href: string; label: string }[] }[] =
@@ -19,10 +20,16 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
     },
     {
       heading: "What it’s for",
-      links: useCases.map((u) => ({
-        href: `/use-cases/${u.slug}`,
-        label: u.navLabel,
-      })),
+      links: [
+        ...useCases.map((u) => ({
+          href: `/use-cases/${u.slug}`,
+          label: u.navLabel,
+        })),
+        ...guides.map((g) => ({
+          href: `/guides/${g.slug}`,
+          label: g.navLabel,
+        })),
+      ],
     },
     {
       heading: "Sign in",
