@@ -7,6 +7,7 @@ import { ClosingCta } from "@/components/site/ClosingCta";
 import { CtaPair } from "@/components/site/CtaPair";
 import { HouseArt } from "@/components/site/HouseArt";
 import { PaidJobSteps } from "@/components/site/PaidJobSteps";
+import { FounderBand } from "@/components/site/FounderBand";
 import { EarningsExample } from "@/components/site/EarningsExample";
 import { PhoneScreen, ScreenCard, screens } from "@/components/site/Screens";
 import { homeDescription, homeTitle } from "@/lib/home-seo";
@@ -56,7 +57,7 @@ export default function HomePage() {
           <Container size="7xl" className="relative z-10 pt-12 sm:pt-16 lg:pb-16 lg:pt-[84px]">
             <div className="max-w-[690px] lg:max-w-[47vw] xl:max-w-[690px]">
               <p className="text-base font-medium text-brass sm:text-[17px]">
-                For home builders and remodelers
+                Built by a Long Island home builder, for builders and remodelers
               </p>
               <h1 className="mt-3.5 text-balance text-[clamp(2.65rem,12vw,4.25rem)] font-semibold leading-[.98] text-paper sm:mt-[18px] lg:text-[clamp(3.4rem,5.55vw,5rem)] lg:leading-[.96]">
                 {thesis.headline}
@@ -65,8 +66,8 @@ export default function HomePage() {
                 {thesis.subhead}
               </p>
               <CtaPair className="mt-7 sm:mt-8" />
-              <p className="mt-[18px] text-[15px] text-mist sm:text-base">
-                From ${pricing.startingPrice} a month. No contracts.
+              <p className="mt-2 text-base text-mist">
+                From ${pricing.startingPrice} a month after that. No contracts.
               </p>
             </div>
           </Container>
@@ -90,6 +91,8 @@ export default function HomePage() {
         </div>
         <div className="relative h-0.5 bg-[#8593ac] lg:mb-[28px] lg:mt-[-30px]" />
       </section>
+
+      <FounderBand />
 
       {/* 2. How one paid job runs, in real screens. */}
       <section id="how-it-works" className="scroll-mt-16 bg-paper">

@@ -18,7 +18,6 @@ import {
   commitments,
   demoCta,
   pricingFaqs,
-  trial,
   smsStatus,
 } from "@/lib/content";
 
@@ -115,8 +114,9 @@ export default function PricingPage() {
             count.
           </p>
           <CtaPair className="mt-9" />
-          <p className="mt-5 max-w-[620px] text-base leading-normal text-mist">
-            {trial.short} Month to month, no contracts.
+          <p className="mt-2 max-w-[620px] text-base leading-normal text-mist">
+            Cancel anytime before then and you pay nothing. Month to month, no
+            contracts.
           </p>
         </Container>
       </section>

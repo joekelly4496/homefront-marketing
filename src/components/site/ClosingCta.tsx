@@ -26,7 +26,7 @@ export function ClosingCta({
           <p className="mt-[18px] max-w-[620px] text-lg leading-normal text-[#d5dbe6] sm:text-xl">
             {trial.body}
           </p>
-          <CtaPair className="mt-7" />
+          <CtaPair className="mt-7" note={false} />
           <p className="mt-5 max-w-[620px] text-[15px] leading-normal text-mist">
             {trial.fine}
           </p>

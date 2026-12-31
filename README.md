@@ -124,7 +124,7 @@ creates legal, carrier, or credibility exposure:
 
 | Route | Primary keyword |
 | --- | --- |
-| `/` | home service software for builders |
+| `/` | warranty and home service software for home builders |
 | `/features` | home builder warranty management software |
 | `/use-cases/home-service-business` | how home builders make money after closing |
 | `/use-cases/repairs-after-warranty` | charging for repairs after the builder warranty |

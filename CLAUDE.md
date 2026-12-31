@@ -310,6 +310,13 @@ content.ts and must not be rendered anywhere else.
 - Memberships, maintenance plans the builder sells, win-back, one-time
   proposals or plan quotes (hidden, Nov 22 2026; see HIDDEN above).
 
+## Waiting on Joe (never invent these)
+
+- `founderPhoto`: the band under the headline appears only once a photo is
+  set. His standing rule is no photo of him, so he has to say yes first.
+- `biggerJob.job`: a typical basement, deck or addition (sub cost and markup).
+- Customer quotes: none yet. Leave the space out until there's a real one.
+
 ## The look (owner decision, Dec 31 2026)
 
 - Midnight `#0C131F`, navy `#1A2332`, gold `#D3AE62` (`#86671F` for gold text

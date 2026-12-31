@@ -1,5 +1,5 @@
 import { Container } from "@/components/ui/Container";
-import { earningsExample as ex } from "@/lib/content";
+import { biggerJob, earningsExample as ex } from "@/lib/content";
 
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
@@ -72,6 +72,24 @@ export function EarningsExample() {
               <dd className="whitespace-nowrap">{money(ex.left)} a year</dd>
             </div>
           </dl>
+          <div className="mt-12 border-l-2 border-brass pl-6 sm:mt-14 sm:pl-8">
+            <h3 className="text-[26px] font-semibold leading-tight tracking-[-0.02em] sm:text-[32px]">
+              {biggerJob.title}
+            </h3>
+            <p className="mt-3 max-w-[600px] text-pretty text-lg leading-normal text-mist sm:text-xl">
+              {biggerJob.body}
+            </p>
+            {biggerJob.job && (
+              <p className="mt-4 text-lg text-paper sm:text-xl">
+                Example: {biggerJob.job.name}, {money(biggerJob.job.subCost)} in
+                subs and materials,{" "}
+                <span className="font-semibold text-brass">
+                  {money(biggerJob.job.markup)} markup
+                </span>
+                .
+              </p>
+            )}
+          </div>
         </div>
       </Container>
     </section>

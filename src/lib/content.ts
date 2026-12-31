@@ -38,7 +38,7 @@ export const brand = {
    * Change it here or nowhere.
    */
   definition:
-    "Afterkey is a post-closing software platform for residential home builders and remodelers that turns their subs into a home service business. Homeowners request repairs and maintenance in a portal under the builder’s name, each request goes straight to the builder’s subcontractor for that trade, and the builder’s markup goes on every paid job. Warranty callbacks run the same way, free to the homeowner.",
+    "Afterkey is software that turns a home builder’s or remodeler’s subs into their own home service business after closing. Homeowners ask for repairs, maintenance and warranty callbacks under the builder’s name, the builder’s sub does the work, and the builder’s markup goes on every paid job.",
   /** The second sentence — what it's for. */
   purpose:
     "Builders and remodelers use Afterkey after the keys are handed over to stay the first call at every home they’ve built and to earn on the work those homes need. Afterkey handles the scheduling, reminders and payment, so the builder isn’t the one relaying messages between the homeowner and the sub.",
@@ -110,6 +110,8 @@ export const trial = {
   headline: "Free for 30 days",
   /** The full promise. Featured on /pricing and echoed in /terms. */
   body: "Try it free for 30 days. You put a card on file at signup, and nothing is charged for your subscription until day 31. Cancel anytime before then and you pay nothing.",
+  /** Right under the main button, wherever a page opens with it. */
+  cardNote: "Card required, nothing charged until day 31.",
   /** What the trial doesn't cover. Shown wherever `body` is. */
   fine: "Texting ($29 a month) and paid AI plans aren’t part of the free trial. They bill at their normal price if you turn them on.",
   /** When the plan is first charged. */
@@ -420,6 +422,28 @@ export const earningsExample = (() => {
     left: yearly - afterkeyYearly,
   };
 })();
+
+/**
+ * The bigger job from the same homeowner, under the earnings example. Real
+ * numbers only: `job` stays null until Joe gives a typical basement or
+ * addition, and until then the page makes the point without a figure.
+ */
+export const biggerJob = {
+  title: "Then there’s the basement",
+  body: "The homeowner who asked you for two outlets already knows where to ask when it’s time for the basement, the deck or the addition. That could be your next full job, from someone who already has your work in their house.",
+  job: null as null | { name: string; subCost: number; markup: number },
+};
+
+/**
+ * Joe's photo beside the builder line. Null keeps the whole band off the
+ * page: his standing rule is no photo of him on anything until he says so.
+ */
+export const founderPhoto = null as null | {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+};
 
 export type CallbackPoint = {
   id: "straight-to-sub" | "clock" | "status" | "after-hours" | "billable";
@@ -1638,63 +1662,63 @@ export type Faq = { q: string; a: string };
 export const coreFaqs: Faq[] = [
   {
     q: "What is Afterkey?",
-    a: `${brand.definition} It consists of three portals: a builder portal for homes, requests, subcontractors, response clocks, billable repairs, and payouts; a homeowner portal, under the builder’s brand, for submitting requests with photos, following their status, talking to the sub, and approving the price of any billable repair; and a subcontractor portal for assigned jobs, status and photo updates, and compliance documents.`,
+    a: `${brand.definition} Warranty repairs stay free for the homeowner.`,
   },
   {
     q: "Who is Afterkey for?",
-    a: "Afterkey is built for residential home builders, custom and production, and for residential remodelers who do additions, extensions, and whole-house renovations. Both hand a homeowner the keys at the end of the job, and the house keeps needing work for years after. Afterkey is for the ones who want that work to come through them: requested under their name, done by their subs, and paid with their markup on it, with warranty callbacks handled in the same place. The builder or remodeler is the paying customer. Subcontractors use Afterkey free, and homeowners never pay Afterkey; they pay the builder only for billable repairs they approve.",
+    a: "Home builders, custom and production, and remodelers who do additions, extensions and whole-house renovations. If you hand a homeowner the keys at the end of a job and want the work that comes after, it’s for you. You pay for Afterkey. Subs use it free, and homeowners only pay you, for the jobs they approve.",
   },
   {
     q: "How does a builder make money with Afterkey?",
-    a: `On the small jobs a finished house keeps needing. A homeowner asks for the work in your portal, your sub quotes it, your markup goes on top, and the homeowner approves the price before anything is charged. When the job is done and paid, the sub’s share goes to him and your markup goes to you. On a $${paidJob.subPrice} outlet job with a $${paidJob.markup} markup, a homeowner paying by bank pays $${paidJob.bankPrice}: $${paidJob.subPrice} to the sub, $${paidJob.markup} to you, and $${paidJob.processing} for payment processing. You set the markup, and Afterkey takes no platform fee.`,
+    a: `You add your markup to the jobs your finished homes keep needing. On a $${paidJob.subPrice} outlet job with a $${paidJob.markup} markup, a homeowner paying by bank pays $${paidJob.bankPrice}: $${paidJob.subPrice} to your sub, $${paidJob.markup} to you, and $${paidJob.processing} for processing. You set the markup, and there’s no platform fee.`,
   },
   {
     q: "Does Afterkey work for remodelers?",
-    a: "Yes. A remodeler hands over the keys at the end of every job, often to the same street of clients year after year, and the callbacks that follow run the same way they do for new construction. Each client’s home goes in as a home, with your warranty dates on it. The homeowner gets a portal under your name, requests go straight to the sub for that trade, and anything outside your warranty is priced with your markup and paid through your portal.",
+    a: "Yes. You hand over the keys at the end of every job, and that house keeps needing work too. Add each client’s home with your warranty dates on it, and they get a portal under your name for repairs, maintenance and callbacks.",
   },
   {
     q: "How much does Afterkey cost?",
-    a: `Afterkey is priced by plan size: one flat monthly price for the number of active homes you cover — ${planSummary}, with a custom plan above ${pricing.customAbove}. Every plan includes unlimited team members and unlimited subcontractors; there are no per-user fees and nothing is billed per home. Archived homes (read-only history) are free and don’t count toward your plan. You can change plans any time from Billing. Optional AI and texting add-ons are priced on the pricing page. There is no platform fee on homeowner payments; the only cost on a repair a homeowner pays through Afterkey is payment processing, at Afterkey’s published flat rates, also on the pricing page. Afterkey never sets or caps the markup you charge on a repair. Onboarding is free. New accounts get a 30-day free trial: a card goes on file at signup, your plan is free for 30 days, and you can cancel anytime before day 31 and pay nothing.`,
+    a: `From $${pricing.startingPrice} a month for up to ${pricing.plans[0].homes} active homes. It’s ${pricing.plans.slice(1).map((p, i, all) => `${i === all.length - 1 ? "and " : ""}$${p.price} for up to ${p.homes}`).join(", ")}, with unlimited team and subs and no contract. The first 30 days are free with a card on file. Texting and AI plans are optional extras.`,
   },
   {
     q: "What happens when a homeowner submits a request after hours?",
-    a: "It is sent at once, any hour of any day: the assigned sub gets the email and the job link, and you get an email and an in-app alert. What happens next depends on the priority and one setting. With “Handle urgent requests after hours” on, which is the default, an urgent request’s response clock starts right away, so if the sub doesn’t respond in time he is nudged and you are escalated overnight. With it off, an urgent request is still sent at once and its clock starts when you open. Normal and low-priority requests are queued for your next opening. With the texting add-on, the sub also gets a text and urgent requests text the escalation phone you save; without it, after-hours alerts reach you by email. The homeowner is told what happens next based on your own response targets, and an urgent request always tells them to shut off what they safely can and call for help first.",
+    a: "It goes out right away, any hour. Your sub gets an email with the job link, and you get an email and an alert in the app. On an urgent request the deadline starts at once too, so he’s reminded and you’re told overnight if he doesn’t answer. You can turn that off, and then the deadline starts when you open. Normal requests wait for your next opening. With the texting add-on, the sub gets a text and urgent requests text you.",
   },
   {
     q: "If requests go straight to the sub, how do I know what’s happening?",
-    a: "You are notified of every request as it comes in, and every message, status update, and photo is on the request for you to see. If a sub misses his response target, you are escalated. Each morning at 7 the Daily Brief email lists, house by house, the follow-ups Afterkey sent for you the day before, what changed, the open jobs, and what needs you. You step in when something needs you instead of relaying every message.",
+    a: "You’re told about every request as it comes in, and you can read every message, update and photo. If a sub misses his deadline, you hear about it. Each morning at 7 you also get one email with what changed, what’s open, and what needs you.",
   },
   {
     q: "How does paid repair work get billed and paid?",
-    a: "The sub quotes the job and your markup is added on top. The homeowner approves the estimate in their portal, which also puts a card or bank account on file; nothing is charged yet. When the work is done — the sub confirms on site that the quote still covers it, and completion photos are required — the homeowner approves the finished job, or the review window passes (24 hours by default), and the saved payment method is charged. The payment splits as it lands: the sub’s share goes straight to the sub’s bank and the rest, your markup included, to your account, at Afterkey’s published processing rates with no platform fee. If a sub hasn’t linked a bank yet, you pay him as you do today and Afterkey keeps his invoice on the record. The charge can never exceed the amount the homeowner approved.",
+    a: "The homeowner approves the price first, and their card or bank account goes on file. Nothing is charged until the work is done and the photos are in. Then they approve the finished job, or your review window passes (24 hours by default), and the payment goes through. The sub’s share goes to his bank and the rest to you. It’s never more than they approved. If a sub hasn’t linked a bank yet, you pay him the way you do today.",
   },
   {
     q: "Who decides whether a request is warranty or billable?",
-    a: "Every request is classified warranty or billable automatically when it comes in, from the home’s warranty dates (plus any per-trade extension you set); a home with no warranty date on file defaults to warranty, never to a bill. The sub cannot change it: if the “leak” turns out to be a hose bib left open, he flags it, you decide, and the homeowner is told. You can also convert a request yourself at any time. Nothing billable is ever charged until the homeowner has approved the price. Warranty work stays warranty, billable work gets billed, and nobody argues about which is which after the fact.",
+    a: "You do. Each request is marked from the home’s warranty dates when it comes in, and if there’s no date on file it counts as warranty. Your sub can flag one he disagrees with, but only you can change it. Nothing billable is charged until the homeowner approves the price.",
   },
   {
     q: "What does the AI in Afterkey actually do?",
-    a: "Afterkey’s AI does four things: it extracts appliances (brand, model, serial, warranty) from uploaded invoices, spec sheets, and photos; it extracts the maintenance tasks a manual prescribes, citing the document; it reads a sub’s paper invoice; and, on homes where the builder turns on Ask Billie, it answers the homeowner’s questions from that home’s own records, citing them. Appliances already in Afterkey’s verified appliance library get their schedule from the library, cited by entry, at no charge. A maintenance interval always comes from one of those two sources; an appliance with neither is marked “needs source.” The builder reviews the proposed list, removes or edits lines, and saves it; nothing reaches a homeowner before that. Emergencies never go to the AI. It does not close requests, price or approve a repair, or say what a warranty covers.",
+    a: "Mostly paperwork. It reads a home’s manuals and drafts the maintenance schedule, with the source on every line, and you check it before the homeowner sees anything. It also pulls appliance details from invoices and photos, and reads a sub’s paper invoice. If you turn on Ask Billie for a home, it answers the homeowner’s questions from that home’s own records. It never closes a request, sets a price, or says what a warranty covers, and emergencies never go to it.",
   },
   {
     q: "Is my data safe with Afterkey?",
-    a: "Builder, homeowner, and subcontractor data is separated by role, so each party sees only what applies to them: homeowners see their own home, and subcontractors see only the jobs assigned to them. Uploaded photos and documents are kept in private storage with no public links: each file opens only for the people that home or job belongs to, and links sent by email or text expire. Afterkey does not sell or trade customer data. Homeowner payments are processed by a PCI-compliant payment processor, and Afterkey does not store card numbers. Documents uploaded to a home’s binder belong to the builder and the homeowner, and are used to build that home’s maintenance record.",
+    a: "Everyone sees only what’s theirs: homeowners see their own home, and subs see only the jobs you’ve given them. Photos and documents are in private storage with no public links. Card numbers go to a PCI-compliant payment processor, and Afterkey never stores them. We don’t sell your data.",
   },
   {
     q: "How is Afterkey different from a general CRM?",
-    a: "A CRM is organized around leads, deals, and a pipeline that ends when a sale closes. Afterkey is organized around homes, service requests, and subcontractors, and begins at the moment a CRM would finish. Afterkey understands warranty periods, appliances, and maintenance intervals; it dispatches subcontractors by trade and tracks their insurance and license expirations; and it gives the homeowner a portal of their own. Afterkey is also priced by the number of active homes you cover, with unlimited users, rather than per seat.",
+    a: "A CRM is for winning the sale and stops when the deal closes. Afterkey starts there. It’s built around homes, jobs and subs, so it knows about warranty dates, appliances and insurance certificates, and it gives the homeowner a portal. It’s also priced by how many homes you cover, not by user.",
   },
   {
     q: "Is Afterkey white-labeled?",
-    a: "Yes. Afterkey is white-labeled, and the branding is the builder’s throughout. Builders upload their own logo and set their brand colors in settings, and those carry across the homeowner portal. The builder’s business name appears on the portal, on every email notification, on payment receipts, and on the handoff binder given to the homeowner. Builders on the SMS add-on get a dedicated business number that homeowners text directly. A few specifics worth stating plainly: homeowners reach the portal through branded links rather than a custom domain of the builder’s own; every email carries the builder’s business name in the From line — “Your Company (via Afterkey)” — but is sent from Afterkey’s address; payment receipts and the handoff binder carry a small “Powered by Afterkey” line; and the sign-in screen, the terms, and the privacy policy are Afterkey’s. The brand that leads the homeowner experience is the builder’s.",
+    a: "Yes. Your logo, colors and company name lead the portal, the emails, the receipts and the home binder. Ours still shows in a few places: emails come from “Your Company (via Afterkey),” receipts and the binder say “Powered by Afterkey,” and the sign-in screen and terms are ours. Homeowners open the portal from a link you send, not from a web address of your own.",
   },
   {
     q: "How do homeowners use Afterkey?",
-    a: "Homeowners get access to a browser-based portal, white-labeled under the builder's business — there is no app to download. They submit warranty and service requests with photos, talk directly with the sub assigned to the job, approve the price of any billable repair before they are charged, see the documents and maintenance reminders for their home, and see the full service history of the house. Warranty work is never charged.",
+    a: "In a browser on any phone, with no app to download. They ask for work or report a problem with photos, talk to the sub, approve the price of anything billable, and find their home’s documents, reminders and history. Warranty work is never charged.",
   },
   {
     q: "Do subcontractors have to pay for Afterkey?",
-    a: "No. Subcontractors use Afterkey free. They open each job from a link — no app, no login — update status from the jobsite, upload the completion photos every job requires, and keep compliance documents such as general liability, workers’ compensation, auto insurance, trade licenses, and W-9s current. Once they link a bank, their share of paid work is sent to them automatically. Every Afterkey plan includes unlimited subcontractors, so adding trades never increases the bill.",
+    a: "No, subs use it free. They open each job from a link, with no app and no login, and post their photos when it’s done. Once a sub links his bank, his share of paid work goes there automatically. Unlimited subs are in every plan.",
   },
   {
     q: "Does Afterkey find new subcontractors for me?",
@@ -1702,11 +1726,11 @@ export const coreFaqs: Faq[] = [
   },
   {
     q: "What is an “active home”?",
-    a: "An active home is a home you are actively serving on Afterkey: the homeowner can submit requests, subs get dispatched, and the record keeps growing. Active homes are what count toward your plan, and a home counts the same regardless of its age. An archived home is free and doesn’t count: it is read-only, with the full history and binder preserved, and you can reactivate it any time, which counts it toward your plan again.",
+    a: "A finished home you’re covering now: the homeowner can send requests and your subs get the jobs. Active homes are the only thing that counts toward your plan. Archive a home and it’s free, with its history kept. You can bring it back any time.",
   },
   {
     q: "How long does it take to get started with Afterkey?",
-    a: "Onboarding is free: you subscribe, add your homes and subcontractors, and start logging requests the same day. Every new account starts with a 30-day free trial on your real homes, not a sandbox: your plan is free for 30 days, and you can cancel anytime before day 31 and pay nothing. Existing homes come in all at once from a spreadsheet (up to 1,000 at a time), or one at a time; upload a home’s documents and Afterkey extracts the appliances and proposes the maintenance schedule for you to review and save.",
+    a: "You can add your homes and subs and take a request the same day. Bring homes in from a spreadsheet, up to 1,000 at a time, or add them one by one. Setup is free, and nothing goes to a homeowner until you invite them.",
   },
   {
     q: "Does Afterkey pay my subcontractors?",
@@ -1722,15 +1746,15 @@ export const coreFaqs: Faq[] = [
   },
   {
     q: "Does Afterkey register appliances with the manufacturer?",
-    a: "Afterkey keeps the list and your team or your sub fills in the form. Every appliance in the home’s binder goes on one registration list with its model number, serial number, install date and the home’s address ready to copy, and a link to the manufacturer’s page where we have one. By default heating, cooling and water heaters go to the sub you have on file for them, by a link with no login. Your team keeps the rest, and you can change who does any of them. Reminders go out while items are still open, and the confirmation number and proof are saved in the homeowner’s binder. Registering doesn’t guarantee coverage; the manufacturer’s own terms decide that.",
+    a: "No, a person still fills in the maker’s form, but Afterkey makes it quick. Each home gets one list with the model, serial number and install date ready to copy. Heating, cooling and water heaters go to the sub who installed them, and the rest stays with your team. The confirmation is saved in the homeowner’s binder. Registering doesn’t guarantee coverage; the maker’s own terms decide that.",
   },
   {
     q: "Can homeowners report a problem by scanning a QR code?",
-    a: "Yes. Builders print QR stickers for each home, six to a page, and put them by the water heater, electrical panel, sinks and garage; the same code is on the handoff packet. The homeowner scans one with their phone camera to report a problem with a photo or open their home binder. Anyone else who scans it, like a guest or a later owner, only sees the builder’s name and phone number. The codes never expire.",
+    a: "Yes. Print stickers for each home and put them by the water heater, the panel and the sinks. The homeowner scans one to report a problem or open their binder. Anyone else who scans it sees only your name and phone number.",
   },
   {
     q: "How does the sub get into the home?",
-    a: "Every request asks the homeowner whether someone will be home, whether it’s OK to come in if no one is, about pets, and for any gate, lockbox or alarm code. Homeowners can save their answers once and change them for a single visit. The assigned sub sees them on the job page while the job is open; codes are never sent by email or text, and the sub stops seeing them once the job is closed. The builder can see and edit them on the home’s page.",
+    a: "Every request asks whether someone will be home, whether it’s OK to come in, about pets, and for any gate or lockbox code. The sub sees the answers on the job page while the job is open. Codes are never emailed or texted, and he stops seeing them once the job is closed.",
   },
   {
     q: "Can Afterkey help me get Google reviews?",
@@ -1738,7 +1762,7 @@ export const coreFaqs: Faq[] = [
   },
   {
     q: "What happens when one of my homes is sold?",
-    a: "You change the homeowner on the home in one step. The previous owner’s login loses access right away and any card or bank account saved on the home is removed. You can invite the new owner in the same step, and they start with a clean portal: the binder, maintenance schedule and documents you share, but none of the previous owner’s requests or messages. You keep the full history.",
+    a: "You switch the home to the new owner in one step. The old owner’s login and saved card are removed, and the new owner starts with a clean portal and the home’s binder. They don’t see the last owner’s requests or messages. You keep the full history.",
   },
   {
     q: "Do scheduled visits show up in Google or Apple Calendar?",
@@ -1754,7 +1778,7 @@ export const coreFaqs: Faq[] = [
   },
   {
     q: "Can I cancel Afterkey at any time?",
-    a: "Yes. Afterkey is month-to-month with no contracts and no termination fees. New accounts start with a 30-day free trial: close your account from Billing before day 31 and your subscription is never charged. Cancel after that and your account works until the end of the month you’ve paid for; that month isn’t refunded. Your rate is locked for 24 months from your first charge; after that, any increase requires 60 days’ notice, takes effect at your next billing cycle, and is never applied mid-term or retroactively.",
+    a: "Yes. It’s month to month, with no contract and no cancellation fee. Close your account before day 31 and your plan is never charged. After that, it keeps working until the end of the month you’ve paid for, and that month isn’t refunded.",
   },
 ];
 

@@ -1,10 +1,12 @@
 import { pricing } from "@/lib/content";
 
 /**
- * The home page's search title and description. "Home service software for
- * builders" is the page's own query; /features keeps "home builder warranty
- * software" and must not lose it.
+ * The home page's search title and description. Leading with "home service
+ * software" alone would bring in plumbers and HVAC companies looking for
+ * scheduling tools, so it opens with warranty and names home builders (owner
+ * decision, Dec 31 2026). /features also targets "home builder warranty
+ * software": watch both in Search Console.
  */
 export const homeTitle =
-  "Home Service Software for Builders & Remodelers | Afterkey";
-export const homeDescription = `Turn your subs into your own home service business. Homeowners book repairs and maintenance through you, your subs do the work, you earn. From $${pricing.startingPrice}/month.`;
+  "Warranty & Home Service Software for Home Builders | Afterkey";
+export const homeDescription = `Turn your subs into your own home service business. For builders and remodelers: warranty callbacks, paid repairs and maintenance. From $${pricing.startingPrice}/month.`;

@@ -91,7 +91,7 @@ export default async function AdLandingPage({ searchParams }: Props) {
         >
           <div className="max-w-[690px] lg:max-w-[56%]">
             <p className="text-base font-medium text-brass">
-              For home builders and remodelers
+              Built by a Long Island home builder, for builders and remodelers
             </p>
             <h1 className="mt-3.5 text-balance text-[clamp(2.65rem,12vw,4rem)] font-semibold leading-[.98] lg:text-[clamp(3.2rem,5.2vw,4.75rem)]">
               {thesis.headline}
@@ -104,8 +104,8 @@ export default async function AdLandingPage({ searchParams }: Props) {
             </div>
             <p className="mt-[18px] max-w-[500px] text-base text-mist">
               {trialFirst
-                ? trial.short
-                : `From $${pricing.startingPrice} a month. No contracts.`}
+                ? `${trial.cardNote} Cancel anytime before then.`
+                : "The free trial needs a card, and nothing is charged until day 31."}
             </p>
           </div>
         </Container>
