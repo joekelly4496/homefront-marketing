@@ -90,7 +90,6 @@ export function AdVideo({
             if (posthog.__loaded) posthog.capture("ad_video_play");
           }}
           className="group absolute inset-0 h-full w-full"
-          aria-label={`Play video: ${title}`}
         >
           <Image
             src={poster}
@@ -106,6 +105,7 @@ export function AdVideo({
               <Play className="ml-1 h-8 w-8" fill="currentColor" aria-hidden="true" />
             </span>
             <span className="text-sm font-semibold text-paper">
+              <span className="sr-only">Play video: </span>
               {title}
               {duration ? <span className="ml-2 text-paper/70">{duration}</span> : null}
             </span>

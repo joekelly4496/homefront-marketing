@@ -127,7 +127,7 @@ export function ContactForm() {
             htmlFor="contact-phone"
             className="mb-1.5 block text-sm font-medium text-slate-700"
           >
-            Phone <span className="font-normal text-slate-400">(optional)</span>
+            Phone <span className="font-normal text-slate-500">(optional)</span>
           </label>
           <input
             id="contact-phone"
@@ -147,7 +147,7 @@ export function ContactForm() {
           className="mb-1.5 block text-sm font-medium text-slate-700"
         >
           Homes you close per year{" "}
-          <span className="font-normal text-slate-400">(optional)</span>
+          <span className="font-normal text-slate-500">(optional)</span>
         </label>
         <select id="contact-homes" name="homes" className={inputCls} defaultValue="">
           <option value="">Choose one</option>

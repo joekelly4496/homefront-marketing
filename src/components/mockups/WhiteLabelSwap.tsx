@@ -46,7 +46,7 @@ export function WhiteLabelSwap({ className = "" }: { className?: string }) {
             </span>
           </div>
           <div className="p-3.5">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
               Your request
             </p>
             <div className="mt-1.5 rounded-xl border border-slate-200 p-2.5">

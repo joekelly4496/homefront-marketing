@@ -297,7 +297,12 @@ export default function PricingPage() {
             </p>
           </Reveal>
           <Reveal delay={80} className="mx-auto mt-10 max-w-3xl">
-            <div className="overflow-x-auto rounded-2xl border border-slate-200">
+            <div
+              className="overflow-x-auto rounded-2xl border border-slate-200"
+              role="region"
+              aria-label="Monthly cost table"
+              tabIndex={0}
+            >
               <table className="w-full min-w-[560px] text-left text-sm">
                 <caption className="sr-only">
                   Monthly Afterkey cost by number of active homes, with and

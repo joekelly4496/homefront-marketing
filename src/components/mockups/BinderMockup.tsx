@@ -93,7 +93,7 @@ export function BinderMockup({ className = "" }: { className?: string }) {
 
         {/* The footnotes — the whole point of the drawing */}
         <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 px-3 py-2.5">
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+          <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
             Sources
           </p>
           <p className="flex items-center gap-1.5 text-[10px] text-slate-600">

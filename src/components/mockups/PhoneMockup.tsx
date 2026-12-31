@@ -33,7 +33,7 @@ export function PhoneMockup({ className = "" }: { className?: string }) {
 
       <div className="p-4">
         <div className="mb-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+          <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
             Your home
           </p>
           <p className="text-sm font-semibold text-slate-900">
@@ -45,7 +45,7 @@ export function PhoneMockup({ className = "" }: { className?: string }) {
         </div>
 
         {/* open request */}
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
           Your request
         </p>
         <div className="rounded-xl border border-slate-200 p-2.5">
@@ -89,7 +89,7 @@ export function PhoneMockup({ className = "" }: { className?: string }) {
         </div>
 
         {/* maintenance item with citation */}
-        <p className="mb-2 mt-3 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+        <p className="mb-2 mt-3 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
           Maintenance
         </p>
         <div className="rounded-xl bg-emerald-50 px-2.5 py-2">
