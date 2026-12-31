@@ -87,12 +87,12 @@ export default function RootLayout({
           Skip to content
         </a>
         <JsonLd data={siteGraph} />
-        <Navigation showBlog={visiblePosts.length > 0} />
+        <Navigation showBlog={visiblePosts().length > 0} />
         <main id="main">{children}</main>
         {/* Ad landing pages carry their own minimal footer and no
             floating widget: one page, one decision. */}
         <HideOnLanding>
-          <Footer showBlog={visiblePosts.length > 0} />
+          <Footer showBlog={visiblePosts().length > 0} />
           <ContactWidget />
         </HideOnLanding>
         <ReplayConsent />

@@ -12,10 +12,14 @@ const title = "Blog for Home Builders and Remodelers";
 const description =
   "One problem at a time that builders run into after they hand over the keys: what it costs, and what to do about it.";
 
+/** Hourly, so an approved post appears on its day (src/lib/blog.ts). */
+export const revalidate = 3600;
+
 export const metadata = pageMetadata({ title, description, path: "/blog" });
 
 export default function BlogPage() {
-  if (visiblePosts.length === 0) notFound();
+  const posts = visiblePosts();
+  if (posts.length === 0) notFound();
 
   return (
     <>
@@ -35,7 +39,7 @@ export default function BlogPage() {
       <section className="bg-paper">
         <Container size="7xl" className="py-14 sm:py-20">
           <ul>
-            {visiblePosts.map((post) => (
+            {posts.map((post) => (
               <li key={post.slug} className="border-t border-rule last:border-b">
                 <Link
                   href={`/blog/${post.slug}`}

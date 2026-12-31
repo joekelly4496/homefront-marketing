@@ -11,7 +11,9 @@ import WhichTuesday from "@/content/blog/which-tuesday";
  *
  * JOE APPROVES EVERY POST. A new post starts with `approved: false`, which
  * shows it on preview links (marked as a draft) and nowhere on the live site.
- * Set it to true only after he says yes, and set `date` to that day.
+ * Set it to true only after he says yes. An approved post goes live by itself
+ * on its `date` (New York time): every page that lists posts sets
+ * `revalidate = 3600`, so allow up to an hour or so after midnight.
  */
 export type Post = {
   slug: string;
@@ -20,7 +22,7 @@ export type Post = {
   metaDescription: string;
   /** The short answer: under the headline, and what AI tools quote. */
   answer: string;
-  /** YYYY-MM-DD, the day it went live. */
+  /** YYYY-MM-DD, the day it goes live. */
   date: string;
   approved: boolean;
   Body: ComponentType;
@@ -64,7 +66,7 @@ const posts: Post[] = [
     answer:
       "A good sub stops coming back because he’s been paid, he’s on another job, and nothing happens when he misses the day he gave you. It changes when the visit has a deadline, the homeowner can see it, and something other than you keeps after him.",
     date: "2027-01-07",
-    approved: false,
+    approved: true,
     Body: WhichTuesday,
     faqs: [
       {
@@ -90,7 +92,7 @@ const posts: Post[] = [
     answer:
       "Past clients often hire someone else because it never crossed their mind to ask you, and it can start with a small job they didn’t want to bother you about. Builders keep that work by being the easiest one to ask, for small jobs too, and by having their own subs do it.",
     date: "2027-01-14",
-    approved: false,
+    approved: true,
     Body: SomebodyElsesTruck,
     faqs: [
       {
@@ -111,13 +113,22 @@ const posts: Post[] = [
 
 const isLiveSite = process.env.VERCEL_ENV === "production";
 
-/** Newest first. Drafts are left out on the live site. */
-export const visiblePosts = posts
-  .filter((p) => p.approved || !isLiveSite)
-  .sort((a, b) => b.date.localeCompare(a.date));
+/** Today in New York, YYYY-MM-DD. */
+const today = () =>
+  new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+
+/**
+ * Newest first. The live site leaves out drafts and posts whose day hasn't
+ * come. Call it while rendering, never at the top of a file: the answer
+ * changes with the date.
+ */
+export const visiblePosts = () =>
+  posts
+    .filter((p) => !isLiveSite || (p.approved && p.date <= today()))
+    .sort((a, b) => b.date.localeCompare(a.date));
 
 export const findPost = (slug: string) =>
-  visiblePosts.find((p) => p.slug === slug);
+  visiblePosts().find((p) => p.slug === slug);
 
 /** "December 31, 2026" */
 export const postDate = (iso: string) =>

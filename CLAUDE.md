@@ -383,8 +383,10 @@ voice, imagery and page craft; run the humanizer pass on every visible word.
 - **Blog** (`src/lib/blog.ts`, bodies in `src/content/blog/`): one post a week
   about one builder problem: what it costs him and how Afterkey handles it,
   never a free fix. JOE APPROVES EVERY POST. A new post is `approved: false`,
-  which shows it on previews marked "Draft" and nowhere on the live site; the
-  Blog link itself is hidden until one post is approved. No personal byline.
+  which shows it on previews marked "Draft" and nowhere on the live site. Once
+  approved, it goes live by itself on its `date` (New York time, within about an
+  hour); call `visiblePosts()` while rendering, never at the top of a file. No
+  personal byline.
 - **Demo video** (`demoVideo` in content.ts, Dec 31 2026): homepage,
   `/how-it-works` and `/start`. One paid job, real screens, Joe's own recorded
   voice, never an AI voice. The voice says no dollar amounts: the screens do,
