@@ -17,6 +17,10 @@ export function LandingFooter() {
             Terms
           </Link>{" "}
           ·{" "}
+          <Link href="/login" className="hover:text-paper">
+            Sign in
+          </Link>{" "}
+          ·{" "}
           <a href={`mailto:${brand.email}`} className="hover:text-paper">
             {brand.email}
           </a>

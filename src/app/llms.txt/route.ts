@@ -1,3 +1,4 @@
+import { visiblePosts } from "@/lib/blog";
 import { absoluteUrl } from "@/lib/site";
 import {
   brand,
@@ -67,6 +68,12 @@ Afterkey is used after a home closes, not during construction. It is organized a
 What Afterkey is not:
 ${notList.map((n) => `- ${n}`).join("\n")}`,
 )}
+${visiblePosts.length > 0 ? section(
+  "From the blog",
+  visiblePosts
+    .map((p) => `- [${p.title}](${absoluteUrl(`/blog/${p.slug}`)}): ${p.answer}`)
+    .join("\n"),
+) : ""}
 ${section(
   "How a paid job runs on Afterkey",
   `${thesis.short}

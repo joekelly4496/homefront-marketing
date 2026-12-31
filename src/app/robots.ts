@@ -6,8 +6,6 @@ import { siteUrl } from "@/lib/site";
  * crawlers are both welcome — being quotable by ChatGPT, Perplexity, and
  * Google's AI surfaces is a goal, not a risk, so the reputable AI agents are
  * named explicitly rather than left to inherit the wildcard.
- *
- * /login is excluded: it is a sign-in doorway with no search value.
  */
 const aiCrawlers = [
   "GPTBot",
@@ -28,11 +26,10 @@ const aiCrawlers = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: "/login" },
+      { userAgent: "*", allow: "/" },
       ...aiCrawlers.map((userAgent) => ({
         userAgent,
         allow: "/",
-        disallow: "/login",
       })),
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

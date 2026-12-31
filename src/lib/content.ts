@@ -398,6 +398,97 @@ export const jobSteps: JobStep[] = [
   },
 ];
 
+/** /how-it-works. The four steps in the middle of the page are `jobSteps`. */
+export const howItWorks = {
+  /** The quotable answer, under the h1. */
+  answer:
+    "Add your homes and the subs you already use. When a homeowner needs something, the job goes straight to the right sub under your company’s name. You see all of it, and your markup is on every paid job.",
+  setup: [
+    {
+      title: "Add your homes",
+      body: "One at a time, or up to 1,000 from a spreadsheet. Nothing goes out to anybody until you say so.",
+    },
+    {
+      title: "Add your subs",
+      body: "Pick who does the plumbing, the electric, the HVAC. They pay nothing, and there’s no app to download.",
+    },
+    {
+      title: "Invite your homeowners",
+      body: "They get a portal with your name, logo and colors on it. It opens in a browser, so there’s no app for them either.",
+    },
+  ],
+  kinds: [
+    {
+      title: "Work they want done",
+      body: "They describe a job, or pick a service you’ve listed with a price on it.",
+      screen: "services",
+    },
+    {
+      title: "Something that’s due",
+      body: "A reminder says the HVAC needs its tune-up. They tap “Yes, handle it for me.”",
+      screen: "maintenance",
+    },
+    {
+      title: "Something that broke",
+      body: "A callback goes to the right sub with a deadline on it. Warranty repairs stay free for them.",
+      screen: "callback",
+    },
+  ] as { title: string; body: string; screen: "services" | "maintenance" | "callback" }[],
+  quiet:
+    "Every request has a deadline that you set. If your sub misses it, he gets reminded. If he still doesn’t answer, you hear about it, so you’re stepping in on the one job that needs you.",
+  people: [
+    {
+      who: "The homeowner",
+      does: [
+        "Sends the request, with photos",
+        "Talks to your sub in one thread",
+        "Approves the price before any paid work",
+        "Approves the finished job",
+      ],
+    },
+    {
+      who: "Your sub",
+      does: [
+        "Opens the job from a link",
+        "Quotes it and settles a day with the homeowner",
+        "Taps “on my way” or “running late”",
+        "Sends photos when it’s done",
+      ],
+    },
+    {
+      who: "You",
+      does: [
+        "Set the markup, the deadlines and who gets which trade",
+        "Decide what’s warranty and what’s billable",
+        "Read any message, any time",
+        "Get one email at 7 each morning with what needs you",
+      ],
+    },
+  ],
+  faqs: [
+    {
+      q: "Do homeowners or subs need to download an app?",
+      a: "No. Homeowners use a portal in their browser with your company’s name on it. Subs open each job from a link in an email, and don’t need a login to do it. With the texting add-on they can get that link by text too.",
+    },
+    {
+      q: "When does the homeowner pay?",
+      a: "After the work is done. They approve the price first, which puts a card or bank account on file. Once the photos are in, they approve the finished job, or your review window passes (24 hours by default), and the payment goes through. It’s never more than they approved.",
+    },
+    {
+      q: "How does my sub get paid?",
+      a: "On a paid job, his share goes to his bank account once he’s linked it, and the rest goes to you. If he hasn’t linked a bank yet, you pay him the way you do today.",
+    },
+    {
+      q: "Can I add homes I finished years ago?",
+      a: "Yes. Add any home you’ve finished and invite the homeowner. Put in the warranty dates, and a request that comes in after they’ve passed is marked billable. You can always change it.",
+    },
+    {
+      q: "Do I have to change how I run the build?",
+      a: "No. Afterkey starts at closing. Keep whatever you use for estimating, scheduling and job costs, and add the home when you hand over the keys.",
+    },
+  ] as Faq[],
+};
+
 /**
  * What the small jobs could add up to. Arithmetic on inputs the builder
  * controls, labeled as an example everywhere it appears. Owner approved the

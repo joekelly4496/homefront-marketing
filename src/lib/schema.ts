@@ -201,6 +201,31 @@ export function webPageSchema({
   };
 }
 
+/** A blog post. The author is the company: no personal byline on the site. */
+export function blogPostSchema(post: {
+  slug: string;
+  title: string;
+  metaDescription: string;
+  date: string;
+}) {
+  const url = absoluteUrl(`/blog/${post.slug}`);
+  return {
+    "@type": "BlogPosting",
+    "@id": `${url}#post`,
+    headline: post.title,
+    description: post.metaDescription,
+    datePublished: post.date,
+    dateModified: post.date,
+    url,
+    mainEntityOfPage: url,
+    image: absoluteUrl("/opengraph-image.png"),
+    author: { "@id": organizationId },
+    publisher: { "@id": organizationId },
+    isPartOf: { "@id": websiteId },
+    inLanguage: "en-US",
+  };
+}
+
 /** Wraps nodes into a single @graph document. */
 export function graph(nodes: object[]) {
   return { "@context": "https://schema.org", "@graph": nodes };

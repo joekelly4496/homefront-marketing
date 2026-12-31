@@ -369,6 +369,16 @@ voice, imagery and page craft; run the humanizer pass on every visible word.
   features" section — update it whenever availability changes.
 - SEO: `pageMetadata()` on every page, one primary keyword per page (table in
   README), JSON-LD from `src/lib/schema.ts`.
+- `/how-it-works` is its own page (Dec 31 2026): setup, the paid job, the three
+  kinds of request, a quiet sub, who does what. Copy in `howItWorks`.
+- `/login` is the ONE sign-in page Google should show: the app's own sign-in
+  screens are noindex, so keep this one indexable, in the sitemap and out of
+  robots.txt. "Sign in" shows in the header on every size, phones included.
+- **Blog** (`src/lib/blog.ts`, bodies in `src/content/blog/`): one post a week
+  about one builder problem: what it costs him and how Afterkey handles it,
+  never a free fix. JOE APPROVES EVERY POST. A new post is `approved: false`,
+  which shows it on previews marked "Draft" and nowhere on the live site; the
+  Blog link itself is hidden until one post is approved. No personal byline.
 - `/start` is the ad landing page (noindex); `/welcome` is the page builders
   send homeowners (noindex). Details in README.
   The `/start` headline and subhead are the home page's (`thesis`).

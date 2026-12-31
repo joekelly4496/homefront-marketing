@@ -9,14 +9,15 @@ import { Logo } from "@/components/ui/Logo";
 import { buttonVariants } from "@/components/ui/Button";
 import { signupHref, primaryCta, demoCta, loginUrls } from "@/lib/content";
 
-const navLinks = [
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/features", label: "Features" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/about", label: "About" },
-];
-
-export default function Navigation() {
+/** `showBlog` is false until a post is live, so the menu never leads nowhere. */
+export default function Navigation({ showBlog }: { showBlog: boolean }) {
+  const navLinks = [
+    { href: "/how-it-works", label: "How it works" },
+    { href: "/features", label: "Features" },
+    { href: "/pricing", label: "Pricing" },
+    ...(showBlog ? [{ href: "/blog", label: "Blog" }] : []),
+    { href: "/about", label: "About" },
+  ];
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
@@ -95,10 +96,18 @@ export default function Navigation() {
             </Link>
           </div>
 
+          {/* Phones: signing in is one tap, not hidden in the menu */}
+          <Link
+            href="/login"
+            className="-mr-7 ml-auto px-2 py-2.5 text-base font-medium text-[#d5dbe6] lg:hidden"
+          >
+            Sign in
+          </Link>
+
           {/* Mobile toggle */}
           <button
             type="button"
-            className="-mr-2.5 ml-auto inline-flex h-11 w-11 items-center justify-center text-paper lg:hidden"
+            className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center text-paper lg:hidden"
             onClick={() => setIsOpen((v) => !v)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
