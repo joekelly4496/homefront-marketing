@@ -31,11 +31,11 @@ const sections: LegalSection[] = [
   },
   {
     heading: "Billing and payments",
-    body: `Builder subscription fees are billed monthly and consist of a monthly plan fee for the plan you select, set by the number of active homes it covers, together with any optional add-ons you enable. Metered features are billed against the allowances described on our pricing page, subject to any spending ceiling you set. Where applicable, homeowner subscription and service billing is processed through our payment processor. ${brand.name} charges no platform fee on homeowner payments; payment processing is charged at the published flat rates shown on our pricing page (currently ${pricing.processing.bankPercent}% for bank payments and ${pricing.processing.cardPercent}% plus $0.30 for card payments), which are all-in rates that include payment processing and payout costs. Fees are non-refundable except as required by law.`,
+    body: `Builder subscription fees are billed monthly, with the plan fee charged in advance, and consist of a monthly plan fee for the plan you select, set by the number of active homes it covers, together with any optional add-ons you enable. Metered features are billed against the allowances described on our pricing page, subject to any spending ceiling you set. Texting and paid AI are billed after the month they were used in, on the next bill. Moving to a bigger plan charges the difference for the days left in the month already paid for, shown before you confirm; moving to a smaller plan starts with the next bill. Where applicable, homeowner subscription and service billing is processed through our payment processor. ${brand.name} charges no platform fee on homeowner payments; payment processing is charged at the published flat rates shown on our pricing page (currently ${pricing.processing.bankPercent}% for bank payments and ${pricing.processing.cardPercent}% plus $0.30 for card payments), which are all-in rates that include payment processing and payout costs. Fees are non-refundable except as required by law.`,
   },
   {
     heading: "Free trial",
-    body: `New ${brand.name} builder accounts start with a ${trial.days}-day free trial when a payment method is saved at signup. During the trial the monthly plan fee is not charged. Optional add-ons (text messaging and paid AI plans), their usage charges, and processing on homeowner payments are not part of the trial and are charged at their normal prices if used. Unless you close your account before the trial ends, your subscription continues automatically at the then-current monthly rates, billed to the saved payment method; the first invoice covers only the days after the trial. We email you 7 days and 1 day before the trial ends. One trial per business.`,
+    body: `New ${brand.name} builder accounts start with a ${trial.days}-day free trial when a payment method is saved at signup. During the trial the monthly plan fee is not charged. Optional add-ons (text messaging and paid AI plans), their usage charges, and processing on homeowner payments are not part of the trial and are charged at their normal prices if used. Unless you close your account before the day the trial ends, your subscription continues automatically at the then-current monthly rates, billed to the saved payment method. The plan fee is charged on the day the trial ends and on the same day each month after that, in advance. We email you 7 days and 1 day before the trial ends. One trial per business.`,
   },
   {
     heading: "Price changes",
@@ -43,7 +43,7 @@ const sections: LegalSection[] = [
   },
   {
     heading: "Cancellation",
-    body: "You may cancel your subscription at any time. Upon cancellation, your account remains active until the end of your current billing period. There are no contracts and no cancellation fees.",
+    body: "You may cancel your subscription at any time. If you cancel during the free trial, your account closes right away and the plan fee is not charged. If you cancel after that, your account works until the end of the month you’ve paid for, and that month isn’t refunded. Texting and paid AI used up to the day your account closes are still billed. There are no contracts and no cancellation fees.",
   },
   {
     heading: "Contact",
