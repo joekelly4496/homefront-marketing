@@ -1,9 +1,10 @@
 import { buttonVariants } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { AdVideo } from "@/components/AdVideo";
 import { TrackedCta } from "@/components/TrackedCta";
 import { StickyCta } from "@/components/StickyCta";
+import { DemoVideo } from "@/components/site/DemoVideo";
 import { PaidJobSteps } from "@/components/site/PaidJobSteps";
+import { PhoneScreen, screens } from "@/components/site/Screens";
 import { HouseArt } from "@/components/site/HouseArt";
 import { LandingFooter } from "@/components/LandingFooter";
 import { pageMetadata } from "@/lib/seo";
@@ -29,8 +30,6 @@ export const metadata = pageMetadata({
   path: adLanding.path,
   noIndex: true,
 });
-
-const videoTitle = "Watch one callback, start to finish";
 
 type Cta = { href: string; label: string; cta: string };
 
@@ -122,7 +121,8 @@ export default async function AdLandingPage({ searchParams }: Props) {
             Say a homeowner wants two outlets on the patio, a year after
             closing.
           </p>
-          <PaidJobSteps className="mt-10 sm:mt-14" />
+          <DemoVideo priority className="mt-9 sm:mt-12" />
+          <PaidJobSteps className="mt-14 sm:mt-20" />
           <p className="mt-9 text-[15px] text-slate-600 sm:text-base">
             Real screens from the app, using our made-up demo company, Harbor
             Ridge Homes.
@@ -130,7 +130,7 @@ export default async function AdLandingPage({ searchParams }: Props) {
         </Container>
       </section>
 
-      {/* Callbacks, with the video that shows one */}
+      {/* Callbacks, one small part */}
       <section className="bg-ink text-paper">
         <Container size="7xl" className="py-16 sm:py-28">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
@@ -144,14 +144,8 @@ export default async function AdLandingPage({ searchParams }: Props) {
                 homeowner.
               </p>
             </div>
-            <div className="lg:col-span-7">
-              <AdVideo
-                url={adLanding.videoUrl}
-                poster={adLanding.videoPoster}
-                title={videoTitle}
-                duration={adLanding.videoDuration}
-                fallback={null}
-              />
+            <div className="flex justify-center lg:col-span-7">
+              <PhoneScreen shot={screens.callback} width={320} cut={520} />
             </div>
           </div>
 

@@ -48,12 +48,17 @@ export function AdVideo({
   poster,
   title,
   duration,
+  captions,
+  priority = false,
   fallback,
 }: {
   url: string;
   poster: string;
   title: string;
   duration?: string;
+  /** Path to a .vtt file. Viewers turn captions on from the player. */
+  captions?: string;
+  priority?: boolean;
   fallback: ReactNode;
 }) {
   const source = parseVideoUrl(url);
@@ -80,7 +85,16 @@ export function AdVideo({
             autoPlay
             playsInline
             className="absolute inset-0 h-full w-full object-cover"
-          />
+          >
+            {captions ? (
+              <track
+                kind="captions"
+                src={captions}
+                srcLang="en"
+                label="English"
+              />
+            ) : null}
+          </video>
         )
       ) : (
         <button
@@ -95,20 +109,23 @@ export function AdVideo({
             src={poster}
             alt=""
             fill
-            priority
-            sizes="(min-width: 1024px) 896px, 100vw"
-            className="photo object-cover"
+            priority={priority}
+            sizes="(min-width: 1280px) 1240px, 100vw"
+            className="object-cover"
           />
-          <span className="absolute inset-0 bg-ink/45 transition-colors group-hover:bg-ink/35" />
-          <span className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-brass text-ink shadow-lg transition-transform group-hover:scale-105">
-              <Play className="ml-1 h-8 w-8" fill="currentColor" aria-hidden="true" />
+          <span className="absolute inset-0 bg-ink/20 transition-colors group-hover:bg-ink/10" />
+          <span className="absolute inset-0 flex items-center justify-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brass text-ink shadow-lg transition-transform group-hover:scale-105 sm:h-24 sm:w-24">
+              <Play className="ml-1 h-7 w-7 sm:h-9 sm:w-9" fill="currentColor" aria-hidden="true" />
             </span>
-            <span className="rounded-[6px] bg-ink px-3.5 py-2 text-base font-semibold text-paper">
+          </span>
+          {/* Sits in the strip under the houses in the poster. */}
+          <span className="absolute inset-x-0 bottom-0 flex h-[19%] items-center justify-between px-4 text-base font-semibold text-paper sm:px-8 sm:text-xl">
+            <span>
               <span className="sr-only">Play video: </span>
               {title}
-              {duration ? <span className="ml-2 text-paper/70">{duration}</span> : null}
             </span>
+            {duration ? <span className="text-paper/70">{duration}</span> : null}
           </span>
         </button>
       )}

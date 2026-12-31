@@ -201,6 +201,32 @@ export function webPageSchema({
   };
 }
 
+/** The demo video, described once on the page that is about it. */
+export function videoSchema(
+  v: {
+    name: string;
+    description: string;
+    url: string;
+    poster: string;
+    date: string;
+    seconds: number;
+  },
+  path: string,
+) {
+  return {
+    "@type": "VideoObject",
+    "@id": `${absoluteUrl(path)}#video`,
+    name: v.name,
+    description: v.description,
+    thumbnailUrl: absoluteUrl(v.poster),
+    uploadDate: `${v.date}T12:00:00-05:00`,
+    duration: `PT${v.seconds}S`,
+    contentUrl: absoluteUrl(v.url),
+    publisher: { "@id": organizationId },
+    inLanguage: "en-US",
+  };
+}
+
 /** A blog post. The author is the company: no personal byline on the site. */
 export function blogPostSchema(post: {
   slug: string;

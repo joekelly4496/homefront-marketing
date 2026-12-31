@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
 import { ClosingCta } from "@/components/site/ClosingCta";
 import { CtaPair } from "@/components/site/CtaPair";
+import { DemoVideo } from "@/components/site/DemoVideo";
 import { PaidJobSteps } from "@/components/site/PaidJobSteps";
 import { PhoneScreen, ScreenCard, screens } from "@/components/site/Screens";
 import { pageMetadata } from "@/lib/seo";
@@ -12,10 +13,11 @@ import {
   graph,
   breadcrumbSchema,
   faqPageSchema,
+  videoSchema,
   webPageSchema,
 } from "@/lib/schema";
 import { findPost } from "@/lib/blog";
-import { howItWorks as how } from "@/lib/content";
+import { demoVideo, howItWorks as how } from "@/lib/content";
 
 const title = "How Afterkey Works, Start to Finish";
 const description =
@@ -37,6 +39,7 @@ export default function HowItWorksPage() {
   const pageGraph = graph([
     webPageSchema({ name: title, description, path }),
     breadcrumbSchema([{ name: "How it works", path }]),
+    videoSchema(demoVideo, path),
     faqPageSchema(how.faqs),
   ]);
 
@@ -83,7 +86,8 @@ export default function HowItWorksPage() {
           <p className="mt-5 max-w-[620px] text-lg leading-normal text-mist sm:text-xl">
             This one wants two outlets on the patio, a year after closing.
           </p>
-          <PaidJobSteps on="dark" className="mt-10 sm:mt-14" />
+          <DemoVideo className="mt-9 sm:mt-12" />
+          <PaidJobSteps on="dark" className="mt-14 sm:mt-20" />
           <p className="mt-9 text-[15px] text-mist sm:mt-12 sm:text-base">
             Real screens from the app, using our made-up demo company, Harbor
             Ridge Homes.
