@@ -21,6 +21,9 @@ import { useCases, findUseCase } from "@/lib/content";
 type Params = { params: Promise<{ slug: string }> };
 
 /** Every page is rendered at build time. */
+/** Hourly, for the list of blog posts (src/lib/blog.ts). */
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return useCases.map((useCase) => ({ slug: useCase.slug }));
 }
@@ -171,7 +174,7 @@ export default async function UseCasePage({ params }: Params) {
           </h2>
           <ul className="mt-6 grid gap-x-12 sm:grid-cols-2">
             {slug === "warranty-service-requests" &&
-              visiblePosts.map((post) => (
+              visiblePosts().map((post) => (
                 <li key={post.slug} className="border-t border-rule">
                   <Link
                     href={`/blog/${post.slug}`}

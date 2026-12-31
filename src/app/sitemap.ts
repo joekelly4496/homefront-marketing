@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
-import { visiblePosts } from "@/lib/blog";
+import { visiblePosts, type Post } from "@/lib/blog";
 import { guides } from "@/lib/guides";
 import { useCases } from "@/lib/content";
 
@@ -11,17 +11,19 @@ import { useCases } from "@/lib/content";
  */
 const UPDATED = "2026-12-31";
 
-/**
- * Indexable routes only. /login is in: the app's own sign-in screens are
- * noindex, so this is the one Google should show for "afterkey login".
- */
-const routes: {
+type Route = {
   path: string;
   priority: number;
   changeFrequency: "weekly" | "monthly" | "yearly";
   /** The day the page's content last really changed, when it isn't `UPDATED`. */
   updated?: string;
-}[] = [
+};
+
+/**
+ * Indexable routes only. /login is in: the app's own sign-in screens are
+ * noindex, so this is the one Google should show for "afterkey login".
+ */
+const routes = (posts: Post[]): Route[] => [
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/how-it-works", priority: 0.9, changeFrequency: "monthly" },
   { path: "/features", priority: 0.9, changeFrequency: "monthly" },
@@ -38,17 +40,17 @@ const routes: {
   { path: "/compare/buildertrend", priority: 0.7, changeFrequency: "monthly" },
   { path: "/for-subcontractors", priority: 0.6, changeFrequency: "monthly" },
   { path: "/for-homeowners", priority: 0.6, changeFrequency: "monthly" },
-  ...(visiblePosts.length > 0
+  ...(posts.length > 0
     ? [
         {
           path: "/blog",
           priority: 0.7,
           changeFrequency: "weekly" as const,
-          updated: visiblePosts[0].date,
+          updated: posts[0].date,
         },
       ]
     : []),
-  ...visiblePosts.map((post) => ({
+  ...posts.map((post) => ({
     path: `/blog/${post.slug}`,
     priority: 0.7,
     changeFrequency: "monthly" as const,
@@ -67,10 +69,13 @@ const routes: {
   { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
 ];
 
+/** Hourly, so an approved post appears on its day (src/lib/blog.ts). */
+export const revalidate = 3600;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // absoluteUrl normalizes '' to '/', matching the canonical tag exactly.
   // A sitemap URL that differs from its page's canonical is a wasted signal.
-  return routes.map((route) => ({
+  return routes(visiblePosts()).map((route) => ({
     url: absoluteUrl(route.path || "/"),
     lastModified: route.updated ?? UPDATED,
     changeFrequency: route.changeFrequency,

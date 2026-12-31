@@ -10,11 +10,14 @@ import { findPost, postDate, visiblePosts } from "@/lib/blog";
 
 type Params = { params: Promise<{ slug: string }> };
 
-/** Only the posts that exist at build time. Anything else is a 404. */
-export const dynamicParams = false;
+/**
+ * Hourly, so an approved post appears on its day (src/lib/blog.ts). Until then,
+ * and for any address that isn't a post, the page is a 404.
+ */
+export const revalidate = 3600;
 
 export function generateStaticParams() {
-  return visiblePosts.map((post) => ({ slug: post.slug }));
+  return visiblePosts().map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: Params) {
@@ -34,7 +37,7 @@ export default async function BlogPostPage({ params }: Params) {
   if (!post) notFound();
 
   const path = `/blog/${post.slug}`;
-  const others = visiblePosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const others = visiblePosts().filter((p) => p.slug !== post.slug).slice(0, 3);
   const { Body } = post;
 
   return (

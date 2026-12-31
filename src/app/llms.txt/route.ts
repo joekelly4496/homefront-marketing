@@ -30,6 +30,8 @@ import {
  * at /llms.txt as text/plain.
  */
 export const dynamic = "force-static";
+/** Hourly, so an approved post appears on its day (src/lib/blog.ts). */
+export const revalidate = 3600;
 
 function section(heading: string, body: string) {
   return `## ${heading}\n\n${body.trim()}\n`;
@@ -75,9 +77,9 @@ ${section(
     .map((g) => `- [${g.h1}](${absoluteUrl(`/guides/${g.slug}`)}): ${g.answer} (General information, checked ${g.checked}; not legal advice.)`)
     .join("\n"),
 )}
-${visiblePosts.length > 0 ? section(
+${visiblePosts().length > 0 ? section(
   "From the blog",
-  visiblePosts
+  visiblePosts()
     .map((p) => `- [${p.title}](${absoluteUrl(`/blog/${p.slug}`)}): ${p.answer}`)
     .join("\n"),
 ) : ""}
